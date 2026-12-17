@@ -1,68 +1,72 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>士官長正規班入學測驗 — 多科整合智慧刷題系統</title>
+<title>士官晉任本職測驗題庫 — 海軍陸戰隊步兵（499題）線上刷題系統</title>
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f8f5f0;
     --card: #ffffff;
-    --card-soft: #f8fafc;
-    --primary: #1e40af;
-    --primary-hover: #1d4ed8;
-    --primary-soft: #eff6ff;
-    --primary-border: #dbeafe;
-    --accent: #0f766e;
-    --text: #0f172a;
-    --text-sub: #334155;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --input-bg: #ffffff;
-    --input-border: #cbd5e1;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
-    --success-text: #14532d;
+    --card-inner: #f3efe8;
+    --header-bg: linear-gradient(135deg, #5c2d16 0%, #3b1c0e 100%);
+    --text: #1c1917;
+    --text-sub: #57534e;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --input-bg: #fafaf9;
+    --input-border: #d6d3d1;
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --accent-btn-bg: #d97706;
+    --accent-btn-text: #ffffff;
+    --accent-soft: #fef3c7;
+    --accent-border: #f59e0b;
+    --blue-num: #0284c7;
+    --red-num: #dc2626;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-border: #86efac;
+    --green-text: #166534;
     --danger: #dc2626;
     --danger-bg: #fef2f2;
-    --danger-text: #7f1d1d;
-    --badge-bg: #e2e8f0;
-    --badge-text: #334155;
-    --badge-blue-bg: #dbeafe;
-    --badge-blue-text: #1e40af;
-    --badge-red-bg: #fee2e2;
-    --badge-red-text: #b91c1c;
-    --radius: 14px;
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --danger-border: #fca5a5;
+    --danger-text: #991b1b;
+    --badge-new-bg: #0f766e;
+    --cta-bg: linear-gradient(135deg, #9a3412 0%, #7c2d12 100%);
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
   }
   html.dark {
-    --bg: #020617;
-    --card: #0f172a;
-    --card-soft: #1e293b;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --primary-soft: #172554;
-    --primary-border: #1e3a8a;
-    --accent: #14b8a6;
-    --text: #f1f5f9;
+    --bg: #0f1623;
+    --card: #161f2e;
+    --card-inner: #111827;
+    --header-bg: linear-gradient(135deg, #431d10 0%, #2d120a 100%);
+    --text: #f3f4f6;
     --text-sub: #cbd5e1;
     --muted: #94a3b8;
-    --border: #1e293b;
-    --input-bg: #1e293b;
-    --input-border: #334155;
-    --success: #22c55e;
-    --success-bg: #052e16;
-    --success-text: #86efac;
+    --border: #253247;
+    --input-bg: #1c2431;
+    --input-border: #9a4a2a;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --accent-btn-bg: #eab308;
+    --accent-btn-text: #1c1917;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --accent-border: #b45309;
+    --blue-num: #38bdf8;
+    --red-num: #fb7185;
+    --green: #22c55e;
+    --green-bg: rgba(20, 83, 45, 0.35);
+    --green-border: #15803d;
+    --green-text: #86efac;
     --danger: #ef4444;
-    --danger-bg: #450a0a;
+    --danger-bg: rgba(127, 29, 29, 0.35);
+    --danger-border: #991b1b;
     --danger-text: #fca5a5;
-    --badge-bg: #1e293b;
-    --badge-text: #cbd5e1;
-    --badge-blue-bg: #1e3a8a;
-    --badge-blue-text: #bfdbfe;
-    --badge-red-bg: #7f1d1d;
-    --badge-red-text: #fecaca;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --badge-new-bg: #0d9488;
+    --cta-bg: linear-gradient(135deg, #7c3826 0%, #5e271a 100%);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; }
   body {
@@ -74,414 +78,530 @@
     transition: background-color 0.2s, color 0.2s;
   }
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    background: var(--header-bg);
     color: #fff;
-    padding: 16px 20px 14px;
+    padding: 16px 16px 14px;
     position: sticky;
     top: 0;
-    z-index: 20;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+    z-index: 30;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .header-inner {
-    max-width: 1040px;
+    max-width: 760px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
   }
-  .brand h1 {
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
     margin: 0;
     font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #fef3c7;
   }
-  .brand p {
+  .brand-text p {
     margin: 2px 0 0;
     font-size: 0.8rem;
-    color: #cbd5e1;
+    color: rgba(254, 243, 199, 0.78);
   }
-  .header-right {
+  .header-nav {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
   }
-  .subject-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .subj-btn {
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-    padding: 6px 13px;
-    border-radius: 999px;
+  .nav-btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(0,0,0,0.22);
+    color: #fef3c7;
+    padding: 7px 14px;
+    border-radius: 10px;
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     transition: all .15s;
   }
-  .subj-btn:hover { background: rgba(255,255,255,0.22); }
-  .subj-btn.active {
-    background: #fff;
-    color: #1e3a8a;
-    border-color: #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  .nav-btn:hover { background: rgba(255,255,255,0.12); }
+  .nav-btn.active {
+    background: var(--accent-btn-bg);
+    color: var(--accent-btn-text);
+    border-color: var(--accent-btn-bg);
   }
-  .subj-count {
-    font-size: 0.74rem;
-    opacity: 0.82;
-    margin-left: 4px;
-  }
-  .theme-toggle {
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(255,255,255,0.12);
-    color: #fde68a;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+  .nav-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: all .15s;
-  }
-  .theme-toggle:hover { background: rgba(255,255,255,0.25); }
-  main {
-    max-width: 1040px;
-    margin: 20px auto 60px;
-    padding: 0 16px;
-  }
-  .nav-pills {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-  }
-  .nav-pill {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 9px 16px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .nav-pill:hover { border-color: var(--muted); }
-  .nav-pill.active {
-    background: var(--primary);
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(220, 38, 38, 0.9);
     color: #fff;
-    border-color: var(--primary);
+    font-size: 0.74rem;
+    font-weight: 800;
   }
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    padding: 20px;
-    margin-bottom: 16px;
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.22);
+    color: #fcd34d;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
   }
+  .theme-btn:hover { background: rgba(255,255,255,0.15); }
+  main {
+    max-width: 760px;
+    margin: 18px auto 48px;
+    padding: 0 14px;
+  }
+  .hidden { display: none !important; }
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .stat-box {
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
   }
   .stat-val {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary);
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.15;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
   }
-  html.dark .stat-val { color: #60a5fa; }
-  .stat-lbl {
+  .stat-val .unit {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+  .val-amber { color: var(--accent); }
+  .val-blue { color: var(--blue-num); }
+  .val-red { color: var(--red-num); }
+  .stat-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    width: 0%;
+    transition: width .3s ease;
+  }
+  .stat-foot {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-sub);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .link-btn:hover { color: var(--danger); }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-desc {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .step-label {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+  .count-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 12px;
+    padding: 4px 14px;
+    max-width: 240px;
+  }
+  .count-input-wrap input {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 900;
+    width: 100%;
+    text-align: center;
+    padding: 8px 4px;
+    outline: none;
+    font-family: inherit;
+  }
+  .count-input-wrap span {
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-left: 4px;
+  }
+  .quick-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text-sub);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .chip-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  select.styled-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+  }
+  select.styled-select:focus { border-color: var(--accent); }
+  .quick-special {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .quick-special .lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .btn-pill-teal {
+    border: 1px solid rgba(20, 184, 166, 0.5);
+    background: rgba(13, 148, 136, 0.14);
+    color: #5eead4;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html:not(.dark) .btn-pill-teal { color: #0f766e; background: #ccfbf1; }
+  .btn-pill-red {
+    border: 1px solid rgba(244, 63, 94, 0.5);
+    background: rgba(190, 18, 60, 0.16);
+    color: #fda4af;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html:not(.dark) .btn-pill-red { color: #be123c; background: #ffe4e6; }
+  .new-tag {
+    display: inline-block;
+    background: var(--badge-new-bg);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .setting-box {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 18px;
+  }
+  .setting-box-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #2563eb;
+    flex-shrink: 0;
+  }
+  .check-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .check-sub {
     font-size: 0.8rem;
     color: var(--muted);
     margin-top: 2px;
   }
-  .form-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-  label.field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-sub);
-  }
-  input[type="number"], input[type="text"], select {
-    padding: 9px 12px;
-    border: 1px solid var(--input-border);
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    background: var(--input-bg);
-    color: var(--text);
-  }
-  .checks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 12px 0 18px;
-  }
-  .checks label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    user-select: none;
-    color: var(--text-sub);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: none;
+  .info-green-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
     border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 0.95rem;
-    font-weight: 700;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+  .btn-cta {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--cta-bg);
+    color: #fef3c7;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: all .15s;
+    box-shadow: 0 6px 18px rgba(124, 45, 18, 0.35);
+    transition: transform .1s, filter .15s;
   }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-hover); }
-  .btn-outline {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--input-border);
-  }
-  .btn-outline:hover { background: var(--card-soft); }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
-  .quiz-header {
+  .btn-cta:hover { filter: brightness(1.08); }
+  .btn-cta:active { transform: scale(0.99); }
+  .quiz-topbar {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .progress-bar {
-    height: 8px;
-    background: var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--primary);
-    width: 0%;
-    transition: width .25s ease;
-  }
-  .q-meta {
-    display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 8px;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .badge {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    background: var(--badge-bg);
-    color: var(--badge-text);
-  }
-  .badge-blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); }
-  .badge-red { background: var(--badge-red-bg); color: var(--badge-red-text); }
-  .q-text-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 6px 0 10px;
-  }
-  .q-text {
-    font-size: 1.12rem;
-    font-weight: 700;
-    white-space: pre-wrap;
-    flex: 1;
-  }
-  .tts-icon-btn {
-    flex-shrink: 0;
-    border: 1px solid var(--input-border);
-    background: var(--card-soft);
-    color: var(--primary);
-    border-radius: 8px;
-    padding: 4px 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all .15s;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-  }
-  .tts-icon-btn:hover {
-    background: var(--primary-soft);
-    border-color: var(--primary);
-    transform: scale(1.06);
-  }
-  html.dark .tts-icon-btn { color: #60a5fa; }
-  .q-zh {
-    background: var(--card-soft);
-    border-left: 3px solid var(--accent);
-    padding: 8px 12px;
-    font-size: 0.92rem;
+    background: var(--card-inner);
+    border: 1px solid var(--border);
     color: var(--text-sub);
-    margin-bottom: 12px;
-    border-radius: 0 8px 8px 0;
+  }
+  .badge-amber { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  .badge-green { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+  .badge-red { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+  .q-text {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 12px 0 16px;
+    line-height: 1.6;
   }
   .opts {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin: 14px 0;
-  }
-  .opt-row {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
   }
   .opt-btn {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     text-align: left;
-    padding: 12px 14px;
+    padding: 13px 14px;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
+    border-radius: 12px;
+    background: var(--card-inner);
     color: var(--text);
     cursor: pointer;
     font-size: 0.96rem;
+    font-family: inherit;
     transition: all .12s;
-    flex: 1;
   }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-  .opt-btn.selected {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-  .opt-btn.correct {
-    border-color: var(--success);
-    background: var(--success-bg);
-    color: var(--success-text);
-  }
-  .opt-btn.wrong {
-    border-color: var(--danger);
-    background: var(--danger-bg);
-    color: var(--danger-text);
-  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green-text); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger-text); }
   .opt-key {
-    font-weight: 800;
-    min-width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: var(--card-soft);
-    color: var(--text);
+    min-width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    font-weight: 800;
+    font-size: 0.86rem;
     flex-shrink: 0;
   }
-  .opt-zh {
-    display: block;
-    font-size: 0.83rem;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .hidden { display: none !important; }
-  .toolbar {
+  .quiz-nav-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .btn-sec {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sec:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-pri {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-btn-bg);
+    color: var(--accent-btn-text);
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .res-banner {
+    text-align: center;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    margin-bottom: 16px;
+  }
+  .res-score {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
   }
   .bank-item {
     border: 1px solid var(--border);
-    border-radius: 10px;
+    background: var(--card-inner);
+    border-radius: 12px;
     padding: 12px 14px;
     margin-bottom: 10px;
-    background: var(--card);
   }
-  .bank-item .ans-line {
+  .ans-line {
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px dashed var(--border);
     font-size: 0.88rem;
-    color: var(--success);
     font-weight: 700;
+    color: var(--green);
   }
-  .ans-blur {
-    filter: blur(6px);
-    user-select: none;
-    cursor: pointer;
-    transition: filter .15s;
+  .ans-blur { filter: blur(6px); cursor: pointer; user-select: none; }
+  .ans-blur.revealed { filter: none; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
   }
-  .ans-blur:hover, .ans-blur.revealed { filter: none; }
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--muted);
+  .toolbar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
   }
-  .result-banner {
-    text-align: center;
-    padding: 20px;
-    border-radius: 12px;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-    margin-bottom: 16px;
-  }
-  .result-score {
-    font-size: 2.6rem;
-    font-weight: 900;
-    color: var(--primary);
-  }
-  html.dark .result-score { color: #60a5fa; }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   th, td {
-    padding: 9px 10px;
+    padding: 9px 8px;
     border-bottom: 1px solid var(--border);
     text-align: left;
   }
-  th {
-    background: var(--card-soft);
-    font-weight: 700;
-    color: var(--text-sub);
+  th { color: var(--muted); font-weight: 700; }
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 10px 16px 28px;
   }
 </style>
 </head>
@@ -489,99 +609,141 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <h1>士官長正規班入學測驗 — 多科整合智慧刷題系統</h1>
-      <p>各科獨立紀錄・三重智慧權重抽題・選項隨機洗牌</p>
+    <div class="brand-row">
+      <div class="brand-icon">戰</div>
+      <div class="brand-text">
+        <h1>115年度士官晉任本職測驗題庫</h1>
+        <p>類別：海軍——步兵（陸戰隊步兵，全499題）線上刷題系統</p>
+      </div>
     </div>
-    <div class="header-right">
-      <div class="subject-tabs" id="subject-tabs"></div>
-      <button class="theme-toggle" id="btn-theme-toggle" title="切換明亮／深色模式">🌙</button>
+    <div class="header-nav">
+      <button class="nav-btn active" data-view="home">測驗設定</button>
+      <button class="nav-btn" data-view="history">測驗紀錄 <span class="nav-badge" id="nav-hist-badge">0</span></button>
+      <button class="nav-btn" data-view="bank">題庫總覽</button>
+      <button class="theme-btn" id="btn-theme" title="切換明亮／深色模式">☀️</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="nav-pills" id="nav-pills">
-    <button class="nav-pill active" data-view="home">⚙️ 測驗設定</button>
-    <button class="nav-pill" data-view="bank">📚 題庫總覽</button>
-    <button class="nav-pill" data-view="history">📊 紀錄與錯題排行</button>
-  </div>
-
-  <!-- Home / Setup View -->
+  <!-- Home / Setup -->
   <section id="view-home">
-    <div class="card">
-      <div class="stats-grid" id="stats-grid"></div>
-      <div id="home-empty-bank" class="empty-state hidden">
-        <h3>「本職題庫」目前尚未匯入題目</h3>
-        <p>後續補充題庫資料後，即可與其他三科共用相同的測驗設定、智慧抽題、題庫總覽與錯題排行功能。</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-lbl">題庫覆蓋率（已練 / 總數）</div>
+        <div class="stat-val val-amber"><span id="st-seen">0</span> / <span id="st-total">499</span> <span class="unit" id="st-cov">(0%)</span></div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="st-cov-bar"></div></div>
+        <div class="stat-foot" id="st-unseen-txt">尚有 499 題未曾出現</div>
       </div>
-      <div id="home-config">
-        <div class="form-row">
-          <label class="field">
-            起始題號
-            <input type="number" id="cfg-start" min="1" value="1">
-          </label>
-          <label class="field">
-            結束題號
-            <input type="number" id="cfg-end" min="1" value="100">
-          </label>
-          <label class="field">
-            抽考題數（可客製化輸入）
-            <input type="number" id="cfg-count" min="1" value="25">
-          </label>
-          <label class="field">
-            抽題模式
-            <select id="cfg-mode">
-              <option value="smart">三重智慧權重（未練・少出・高錯題優先）</option>
-              <option value="random">純隨機抽題</option>
-              <option value="wrong">僅抽歷史錯題</option>
-              <option value="seq">依題號順序</option>
-            </select>
-          </label>
-        </div>
-        <div class="checks">
-          <label><input type="checkbox" id="opt-shuffle" checked> 隨機調換 A/B/C/D 選項順序</label>
-          <label><input type="checkbox" id="opt-keep-bottom" checked> 鎖定「以上皆是 / 以上皆非」置底</label>
-          <label><input type="checkbox" id="opt-instant" checked> 即時對答案（取消則為模擬考交卷批改）</label>
-          <label id="wrap-opt-zh" class="hidden"><input type="checkbox" id="opt-show-zh" checked> 預設顯示英文中文翻譯</label>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-primary" id="btn-start-quiz">🚀 產生考卷並開始測驗</button>
-          <button class="btn btn-outline" id="btn-quick-10">快速 10 題</button>
-          <button class="btn btn-outline" id="btn-quick-50">模擬 50 題</button>
+      <div class="stat-card">
+        <div class="stat-lbl">平均每題出題次數</div>
+        <div class="stat-val val-blue"><span id="st-avg-seen">0.0</span> <span class="unit">次</span></div>
+        <div class="stat-foot" style="margin-top:14px;" id="st-total-runs">累計測驗 0 次</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">歷史平均分數</div>
+        <div class="stat-val"><span id="st-avg-score">--</span> <span class="unit">分</span></div>
+        <div class="stat-foot" style="margin-top:14px;">系統自動保存於本機</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">待加強錯題數</div>
+        <div class="stat-val val-red"><span id="st-wrong-cnt">0</span> <span class="unit">題</span></div>
+        <div class="stat-foot" style="margin-top:14px;"><button class="link-btn" id="btn-reset-stats">重置練習統計</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🎖️ 建立本職線上測驗考卷</h2>
+      <p class="panel-desc">涵蓋海軍陸戰隊步兵士官晉任本職題庫（易 249 題・中 150 題・難 100 題，原檔缺第 218 題，實收 499 題），結合「未曾出現・低出現次數・高錯誤率」三重智慧加權抽題。</p>
+
+      <label class="step-label" for="cfg-count">1. 自訂抽考題數（請直接輸入 1 ~ 499 題）：</label>
+      <div class="count-input-wrap">
+        <input type="number" id="cfg-count" min="1" max="499" value="50">
+        <span>題</span>
+      </div>
+      <div class="quick-counts">
+        <button class="chip-btn" data-count="20">20 題</button>
+        <button class="chip-btn active" data-count="50">50 題</button>
+        <button class="chip-btn" data-count="100">100 題</button>
+        <button class="chip-btn" data-count="200">200 題</button>
+      </div>
+
+      <label class="step-label" for="cfg-range">2. 測驗難度／題號範圍：</label>
+      <select class="styled-select" id="cfg-range">
+        <option value="all">全部題庫（第 1 ~ 500 題，共 499 題）</option>
+        <option value="easy">難度：易（第 1 ~ 250 題，共 249 題）</option>
+        <option value="mid">難度：中（第 251 ~ 400 題，共 150 題）</option>
+        <option value="hard">難度：難（第 401 ~ 500 題，共 100 題）</option>
+      </select>
+
+      <label class="step-label" for="cfg-mode">3. 抽題策略：</label>
+      <select class="styled-select" id="cfg-mode">
+        <option value="smart">🎯 智慧優先抽題（未練題・少出現・高錯題優先）</option>
+        <option value="unseen">🆕 僅抽未曾出現題目（優先掃除盲區）</option>
+        <option value="wrong">🔥 純錯題本複習（僅抽歷史答錯題目）</option>
+        <option value="random">🎲 完全均等隨機抽題</option>
+        <option value="seq">📖 依原始題號順序練習</option>
+      </select>
+
+      <div class="quick-special">
+        <span class="lbl">快捷專項測驗：</span>
+        <button class="btn-pill-teal" id="btn-quick-unseen"><span class="new-tag">NEW</span>立即抽考未曾出現題目</button>
+        <button class="btn-pill-red" id="btn-quick-wrong">🔥 立即純錯題本複習</button>
+      </div>
+
+      <div class="setting-box">
+        <div class="setting-box-title">智能防背誦與判題設定</div>
+        <label class="check-item">
+          <input type="checkbox" id="opt-shuffle" checked>
+          <div>
+            <div class="check-title">隨機調換選項 A、B、C、D 順序</div>
+            <div class="check-sub">每次出題動態打亂選項位置，避免養成記憶字母位置的習慣。</div>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-keep-bottom" checked>
+          <div>
+            <div class="check-title">智慧鎖定「以上皆是 / 以上皆非」置底</div>
+            <div class="check-sub">避免「以上皆是」出現在選項 A 造成語意不自然。</div>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-instant" checked>
+          <div>
+            <div class="check-title">作答後即時對答案</div>
+            <div class="check-sub">取消勾選則為模擬考模式，需於最後一題交卷後統一批改。</div>
+          </div>
+        </label>
+        <div class="info-green-box">
+          ✔ <strong>已啟用重複選項智能判別：</strong>若同一題中出現兩個相同文字的選項，只要選到與正解文字相符的任一選項，系統皆自動判為答對！
         </div>
       </div>
+
+      <button class="btn-cta" id="btn-start">🚀 產生考卷並開始測驗</button>
     </div>
   </section>
 
   <!-- Quiz View -->
   <section id="view-quiz" class="hidden">
-    <div class="card">
-      <div class="quiz-header">
-        <div>
-          <strong id="quiz-progress-text">第 1 / 25 題</strong>
-          <span class="badge badge-blue" id="quiz-subject-badge"></span>
+    <div class="panel">
+      <div class="quiz-topbar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong id="q-progress">第 1 / 50 題</strong>
+          <span class="badge" id="q-diff"></span>
+          <span class="badge badge-amber" id="q-cat"></span>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm hidden" id="btn-toggle-zh">譯 中文翻譯</button>
-          <button class="btn btn-outline btn-sm hidden" id="btn-speak-q">🔊 朗讀題目</button>
-          <button class="btn btn-outline btn-sm" id="btn-exit-quiz">結束返回</button>
-        </div>
+        <button class="btn-sec" id="btn-exit-quiz" style="padding:6px 12px; font-size:0.84rem;">結束返回</button>
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill"></div></div>
-      <div class="q-meta" id="quiz-q-meta"></div>
-      <div class="q-text-row">
-        <div class="q-text" id="quiz-q-text"></div>
-        <button class="tts-icon-btn hidden" id="btn-speak-q-inline" title="朗讀題目">🔊</button>
-      </div>
-      <div class="q-zh hidden" id="quiz-q-zh"></div>
-      <div class="opts" id="quiz-opts"></div>
-      <div id="quiz-feedback" class="hidden" style="margin:10px 0; font-weight:700;"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-outline" id="btn-prev-q">← 上一題</button>
+      <div class="stat-bar" style="margin-bottom:12px;"><div class="stat-bar-fill" id="q-bar"></div></div>
+      <div id="q-meta" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div id="q-feedback" class="hidden" style="margin-top:12px; font-weight:800; font-size:0.95rem;"></div>
+      <div class="quiz-nav-row">
+        <button class="btn-sec" id="btn-prev">← 上一題</button>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-primary" id="btn-next-q">下一題 →</button>
-          <button class="btn btn-primary hidden" id="btn-submit-quiz">✅ 交卷批改</button>
+          <button class="btn-pri" id="btn-next">下一題 →</button>
+          <button class="btn-pri hidden" id="btn-submit">✅ 交卷批改</button>
         </div>
       </div>
     </div>
@@ -589,120 +751,99 @@
 
   <!-- Result View -->
   <section id="view-result" class="hidden">
-    <div class="card">
-      <div class="result-banner">
-        <div style="color:var(--muted); font-size:0.9rem;" id="res-subtitle"></div>
-        <div class="result-score" id="res-score">0</div>
-        <div id="res-detail" style="margin-top:6px; font-weight:600;"></div>
+    <div class="panel">
+      <div class="res-banner">
+        <div id="res-sub" style="font-size:0.88rem; color:var(--text-sub);"></div>
+        <div class="res-score" id="res-score">0 分</div>
+        <div id="res-detail" style="margin-top:6px; font-weight:700;"></div>
       </div>
-      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="btn-retry-wrong">🔁 重練本次錯題</button>
-        <button class="btn btn-outline" id="btn-back-home">返回測驗設定</button>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;">
+        <button class="btn-pri" id="btn-retry-wrong">🔁 重練本次錯題</button>
+        <button class="btn-sec" id="btn-res-home">返回測驗設定</button>
       </div>
       <h3 style="margin:0 0 10px;">本次錯題清單</h3>
       <div id="res-wrong-list"></div>
     </div>
   </section>
 
+  <!-- History View -->
+  <section id="view-history" class="hidden">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h3 style="margin:0;">高頻錯題排行（TOP 30）</h3>
+        <button class="btn-sec" id="btn-clear-hist" style="color:var(--danger); border-color:var(--danger-border);">🗑️ 清空紀錄</button>
+      </div>
+      <div id="top-wrong-list"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 12px;">測驗歷史紀錄</h3>
+      <div id="hist-table-wrap"></div>
+    </div>
+  </section>
+
   <!-- Bank View -->
   <section id="view-bank" class="hidden">
-    <div class="card">
+    <div class="panel">
       <div class="toolbar">
-        <input type="text" id="bank-search" placeholder="搜尋題目或選項關鍵字…" style="flex:1; min-width:200px;">
-        <select id="bank-filter">
-          <option value="all">全部題目</option>
-          <option value="unseen">尚未練習</option>
-          <option value="wrong">有錯題紀錄</option>
+        <input type="text" id="bank-search" placeholder="搜尋題目、出處或選項關鍵字…">
+        <select class="styled-select" id="bank-diff" style="width:auto; padding:8px 10px;">
+          <option value="all">全部難度</option>
+          <option value="易">易</option>
+          <option value="中">中</option>
+          <option value="難">難</option>
         </select>
-        <label style="display:flex; align-items:center; gap:6px; font-size:0.88rem; cursor:pointer;">
-          <input type="checkbox" id="bank-hide-ans"> 隱藏答案（背誦模式）
+        <select class="styled-select" id="bank-filter" style="width:auto; padding:8px 10px;">
+          <option value="all">全部狀態</option>
+          <option value="unseen">尚未練習</option>
+          <option value="wrong">曾答錯</option>
+        </select>
+        <label style="font-size:0.86rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="bank-hide-ans"> 隱藏答案
         </label>
-        <span class="badge" id="bank-count-badge">0 題</span>
+        <span class="badge" id="bank-cnt">499 題</span>
       </div>
       <div id="bank-list"></div>
     </div>
   </section>
-
-  <!-- History & Wrong Ranking View -->
-  <section id="view-history" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <h3 style="margin:0;">高頻錯題排行（TOP 30）</h3>
-        <button class="btn btn-danger btn-sm" id="btn-reset-subject">🗑️ 重置本科紀錄</button>
-      </div>
-      <div id="top-wrong-list"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 12px;">測驗歷史紀錄</h3>
-      <div id="history-list"></div>
-    </div>
-  </section>
 </main>
 
-<script>
-const SUBJECTS = {
-  en: { key: 'en', name: '英文', hasZh: true, hasTTS: true, bank: [
-    const SUBJECT_ORDER = ['en', 'zh', 'pol', 'duty'];
-let currentSubjKey = 'en';
-let currentView = 'home';
+<footer>115年度士官晉任本職測驗題庫（海軍陸戰隊步兵，全499題）線上刷題系統 ｜ 測驗紀錄自動儲存於本機瀏覽器</footer>
 
-// Dark Mode Management
+<script>
+const BANK = [{"id": 1, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "官兵在一年內累計病假以多久為限？《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "三個月", "B": "六個月", "C": "九個月", "D": "一年"}, "ans": "B"}, {"id": 2, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "因父母、配偶死亡者，給喪假《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "20日", "B": "15日", "C": "25日", "D": "10日"}, "ans": "B"}, {"id": 3, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "志願役軍官、士官兵之慰勞假服役滿一年，自第二年起，每年應有幾日《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "五日", "B": "七日", "C": "十四日", "D": "二十一日"}, "ans": "B"}, {"id": 4, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "志願役軍官、士官、士兵之慰勞假日數，服役滿9年，自第10年起，每年《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "14天", "B": "21天", "C": "28天", "D": "30天"}, "ans": "D"}, {"id": 5, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "喪假得分次申請，但應於親屬死亡之日起幾日內請畢？《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "百日", "B": "十日", "C": "五十日", "D": "四十日"}, "ans": "A"}, {"id": 6, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "國軍女性人員分娩者，給予分娩假《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "四十二天", "B": "四十天", "C": "三十天", "D": "四十五天"}, "ans": "A"}, {"id": 7, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "現行退伍金最高基數為：《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "二十五個", "B": "五十二個", "C": "五十三個", "D": "三十五個"}, "ans": "C"}, {"id": 8, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "官兵病假第一次不得超過：《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "十五日", "B": "卅日", "C": "四十五日", "D": "三十日"}, "ans": "C"}, {"id": 9, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "本軍志願役人員外宿(散)實施時間為何(1)每日(2)週一至週四(3)週一至週五(4)以上皆否。《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "每日", "B": "週一至週四", "C": "週一至週五", "D": "以上皆否"}, "ans": "A"}, {"id": 10, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "本軍志願役人員外宿(散)實施方式為何，並獲得任職專長後，在不影響戰備(救災)、訓練任務及值勤等狀況下，實施外宿(散)。《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "完成專業驗收", "B": "任官滿1年以上", "C": "任官滿6個月以上", "D": "任官滿9個月以上"}, "ans": "A"}, {"id": 11, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "基地訓練期間不實施外宿(散)；惟有家庭照顧需要者，得檢附相關資料，經誰同意後實施。；另於夜間課程及鑑測期間不實施外宿(散)。《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "單位主官", "B": "單位副主官", "C": "上一級單位主官", "D": "上一級單位副主官"}, "ans": "A"}, {"id": 12, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "常備士官服現役不得少於?年。《陸海空軍軍官士官服役條例》", "opts": {"A": "6年", "B": "5年", "C": "3年", "D": "4年"}, "ans": "B"}, {"id": 13, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "軍官、士官再考選入軍事校院，接受軍官基礎教育畢業者，服現役最少年限應自《陸海空軍軍官士官任職條例》", "opts": {"A": "再任職之日起算", "B": "再任官之日起算", "C": "報到之日起算", "D": "入伍之日起算"}, "ans": "A"}, {"id": 14, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "志願役預備士官由學校畢業前幾天調製初任建議名冊《陸海空軍軍官士官任官條例》", "opts": {"A": "二十八", "B": "三十", "C": "四十五天", "D": "十五天"}, "ans": "A"}, {"id": 15, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "士官之初任，自何時起《陸海空軍軍官士官任官條例》", "opts": {"A": "下士", "B": "中士", "C": "上士", "D": "士官長"}, "ans": "A"}, {"id": 16, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "下士停年為何《陸海空軍軍官士官任官條例》", "opts": {"A": "1年", "B": "2年", "C": "1-2年", "D": "3年"}, "ans": "A"}, {"id": 17, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "中士停年為何《陸海空軍軍官士官任官條例》", "opts": {"A": "1年", "B": "2年", "C": "3年", "D": "4年"}, "ans": "B"}, {"id": 18, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "上士停年為何《陸海空軍軍官士官任官條例》", "opts": {"A": "1年", "B": "2年", "C": "3年", "D": "4年"}, "ans": "C"}, {"id": 19, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "不定期晉任停年屆滿前調佔上階職缺者，其晉任生效日期為停年屆滿之《陸海空軍軍官士官任官條例》", "opts": {"A": "次月一日", "B": "當月一日", "C": "當月十六日", "D": "當月十五日"}, "ans": "A"}, {"id": 20, "diff": "易", "cat": "《國軍人事教則》", "q": "部隊中人員管理包含人員管制、人員運用及?《國軍人事教則》", "opts": {"A": "人員資料", "B": "人員考核", "C": "人員訓練", "D": "深造教育"}, "ans": "B"}, {"id": 21, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "退伍下線應於退伍前日完成退伍命令發布及傳輸作業《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "10", "B": "20", "C": "30", "D": "60"}, "ans": "C"}, {"id": 22, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "兵科學校應於專長教育結訓個月內完成教育資料傳輸作業《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "2", "B": "4", "C": "6", "D": "7"}, "ans": "A"}, {"id": 23, "diff": "易", "cat": "《陸海空軍懲罰法》", "q": "士兵悔過期限最高為《陸海空軍懲罰法》", "opts": {"A": "十五天", "B": "廿天", "C": "卅天", "D": "四十天"}, "ans": "A"}, {"id": 24, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "調職人員之兵籍資料應如何處置?《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "填具兵籍資料移轉單，以密件送新服務單位", "B": "存查", "C": "交調職人員帶往", "D": "送上級機關備查"}, "ans": "A"}, {"id": 25, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "常備兵考核完成後，其退伍時將考核表隨同兵籍資料校轉所屬《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "團管區", "B": "軍管區", "C": "原公職單位參考", "D": "司令部"}, "ans": "A"}, {"id": 26, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服役未滿?年不發一次退伍金。《陸海空軍軍官士官服役條例》", "opts": {"A": "三", "B": "五", "C": "十", "D": "十五"}, "ans": "A"}, {"id": 27, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍資料一經建立裝存於資袋後，應列為《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "極機密", "B": "機密", "C": "密", "D": "普通件"}, "ans": "B"}, {"id": 28, "diff": "易", "cat": "《國軍人員出國業務作業規定》", "q": "出國人員忠貞品德考核，自發布之日起，超過因故未能成行，應重新辦理查核手續始能出國。《國軍人員出國業務作業規定》", "opts": {"A": "二年", "B": "三年", "C": "一年", "D": "一年半"}, "ans": "C"}, {"id": 29, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "軍人退伍離營後應於至戶籍所在役戶政機關辦理歸鄉報到《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "十日", "B": "十五日", "C": "一個月內", "D": "二十日"}, "ans": "B"}, {"id": 30, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "刑滿人員之回役、複補、退伍等手續均由《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "各監所", "B": "各原屬司令部", "C": "各權責單位負責", "D": "以上皆非"}, "ans": "B"}, {"id": 31, "diff": "易", "cat": "《檔案庫房溫溼度標準表》", "q": "依檔案庫房溫溼度標準表，檔案類型為紙質者，其相對溼度應為?《檔案庫房溫溼度標準表》", "opts": {"A": "60%以下", "B": "70%以下", "C": "80%以下", "D": "90%以下"}, "ans": "A"}, {"id": 32, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "士官初任採《陸海空軍軍官士官任官條例》", "opts": {"A": "不定期", "B": "定期", "C": "個案方式辦理", "D": "以上皆非"}, "ans": "B"}, {"id": 33, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "復官人員屆滿服役限齡者，復官後應依法《陸海空軍軍官士官任官條例》", "opts": {"A": "辦理預備役", "B": "除役", "C": "得回復現役", "D": "以上皆非"}, "ans": "B"}, {"id": 34, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍查證種類?依作業方式何者為非：《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "查註", "B": "發《查》證", "C": "更改", "D": "總檢"}, "ans": "D"}, {"id": 35, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍資料袋內之軍官、士官考績表保管?期滿後自行監燬《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "三年", "B": "五年", "C": "六年", "D": "八年"}, "ans": "B"}, {"id": 36, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍資料管理以入伍前、現役與時期之兵籍資料《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "退役", "B": "預備役", "C": "志願役", "D": "除役"}, "ans": "B"}, {"id": 37, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "各種異動資料保存其士兵部分，保管最近為幾年《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "十年", "B": "十五年", "C": "二十年", "D": "二十五年"}, "ans": "C"}, {"id": 38, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "新兵(生)入營應於報到__日內完成新進人員資料傳輸作業《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "1", "B": "3", "C": "5", "D": "7"}, "ans": "B"}, {"id": 39, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "士官兵晉任應於每月15日前或核定後日內完成命令發布及傳輸作業《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "1", "B": "3", "C": "5", "D": "7"}, "ans": "B"}, {"id": 40, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "調職令1日生效者，應於前一月日前完成命令發布及傳輸作業《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "10", "B": "15", "C": "20", "D": "25"}, "ans": "C"}, {"id": 41, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "士官在接受軍官基礎教育期間《陸海空軍軍官士官任官條例》", "opts": {"A": "轉換軍官年資", "B": "續辦理晉支一級", "C": "不辦理晉支", "D": "以上皆非"}, "ans": "C"}, {"id": 42, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "軍士官退伍、停役、除役、被俘戰亡及外調文職時，應予以辦理：《陸海空軍軍官士官任職條例》", "opts": {"A": "免職", "B": "停職", "C": "復職", "D": "調職"}, "ans": "A"}, {"id": 43, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "國軍人員被俘或失蹤逾三個月者《陸海空軍軍官士官任職條例》", "opts": {"A": "撤職", "B": "停役", "C": "除役", "D": "免職"}, "ans": "D"}, {"id": 44, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服現役最大年齡，依其出生年月日計算至足齡之年《陸海空軍軍官士官服役條例》", "opts": {"A": "次月1日止", "B": "當月1日止", "C": "次月16日止", "D": "當月16日止"}, "ans": "A"}, {"id": 45, "diff": "易", "cat": "《國軍人才招募各簡史》", "q": "國軍人才招募班次區分為《國軍人才招募各簡史》", "opts": {"A": "甄試", "B": "招訓", "C": "甄選自招及聯招", "D": "甄選自招"}, "ans": "A"}, {"id": 46, "diff": "易", "cat": "《兵役法》", "q": "志願士兵未服滿現役最少年限者，由國防部廢止其服志願士兵之核定，男子並依兵役法第16條第1項第1款所定役期，服常備兵《兵役法》", "opts": {"A": "現役", "B": "後備役", "C": "預備役", "D": "志願役"}, "ans": "A"}, {"id": 47, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服現役屆滿之役男，因在航海或在國外服勤時予：《陸海空軍軍官士官服役條例》", "opts": {"A": "延役", "B": "停役", "C": "退伍", "D": "依法退延期離營"}, "ans": "A"}, {"id": 48, "diff": "易", "cat": "《陸海空軍軍官士官考績條例》", "q": "年度考績績等為乙等者，按現階俸給給與《陸海空軍軍官士官考績條例》", "opts": {"A": "四分之一", "B": "三分之一", "C": "二分之一俸給總額之一次獎金", "D": "不發考績獎金"}, "ans": "D"}, {"id": 49, "diff": "易", "cat": "《陸海空軍軍官士官考績條例》", "q": "年度考績以下者，應辦理考核不適服現役。《陸海空軍軍官士官考績條例》", "opts": {"A": "乙上", "B": "乙等", "C": "丙上", "D": "丙等"}, "ans": "C"}, {"id": 50, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "年度因個人因素一次，應辦理考核不適服現役。《陸海空軍軍官士官服役條例》", "opts": {"A": "記過兩次", "B": "大過乙次", "C": "大過兩次", "D": "大過三次者"}, "ans": "C"}, {"id": 51, "diff": "易", "cat": "《國軍團體意外保險作業實施規定》", "q": "國軍團體保險給付因公死亡最高《國軍團體意外保險作業實施規定》", "opts": {"A": "一千萬", "B": "五百萬", "C": "三百五十萬", "D": "二百萬"}, "ans": "C"}, {"id": 52, "diff": "易", "cat": "《兵役法》", "q": "士兵以男子年滿之翌年徵集入伍《兵役法》", "opts": {"A": "十八歲", "B": "十九歲", "C": "二十歲", "D": "十六歲"}, "ans": "A"}, {"id": 53, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "軍士官失蹤逾必須辦理停役《陸海空軍軍官士官服役條例》", "opts": {"A": "一個月", "B": "二個月", "C": "三個月", "D": "四個月"}, "ans": "C"}, {"id": 54, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "停役原因消滅或依陸海空軍懲罰法規定撤職屆滿經考合格者辦理回役《陸海空軍軍官士官服役條例》", "opts": {"A": "三個月", "B": "六個月", "C": "一年", "D": "一年半"}, "ans": "C"}, {"id": 55, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "軍士官因案羈押逾必須辦理停役《陸海空軍軍官士官服役條例》", "opts": {"A": "一個月", "B": "二個月", "C": "三個月", "D": "六個月"}, "ans": "C"}, {"id": 56, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服現役二十年以上或服役十五年以上年滿依服現役年資按月給與退休俸終身《陸海空軍軍官士官服役條例》", "opts": {"A": "四十五歲", "B": "五十歲", "C": "六十歲", "D": "六十五歲"}, "ans": "C"}, {"id": 57, "diff": "易", "cat": "《陸海空軍懲罰法》", "q": "士官懲罰概分為那幾種?《陸海空軍懲罰法》", "opts": {"A": "五種", "B": "六種", "C": "七種", "D": "九種"}, "ans": "D"}, {"id": 58, "diff": "易", "cat": "《國軍聘雇人員休請假規定》", "q": "國軍聘雇人員在一年內累計病假以多久為限?《國軍聘雇人員休請假規定》", "opts": {"A": "六個月", "B": "一年", "C": "一個月", "D": "九個月"}, "ans": "C"}, {"id": 59, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍表內各欄位不敷使用時，得以何種方式銜接登記《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "浮貼", "B": "實貼", "C": "不貼", "D": "就近填寫"}, "ans": "A"}, {"id": 60, "diff": "易", "cat": "《志願士兵服役條例》", "q": "志願士兵服現役不得少於年《志願士兵服役條例》", "opts": {"A": "4", "B": "3", "C": "2", "D": "1"}, "ans": "A"}, {"id": 61, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "士官轉任之權責為《陸海空軍軍官士官任官條例》", "opts": {"A": "國防部", "B": "司令部", "C": "指揮部", "D": "旅部"}, "ans": "B"}, {"id": 62, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "中士本階停年為：《陸海空軍軍官士官任職條例》", "opts": {"A": "一年半", "B": "二年", "C": "一年", "D": "三年"}, "ans": "B"}, {"id": 63, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "國軍人員出國逾期返國幾個月酌情准予復職《陸海空軍軍官士官任職條例》", "opts": {"A": "一個月", "B": "二個月", "C": "三個月", "D": "六個月"}, "ans": "D"}, {"id": 64, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "上士本階停年為：《陸海空軍軍官士官任官條例》", "opts": {"A": "一年半", "B": "二年", "C": "一年", "D": "三年"}, "ans": "D"}, {"id": 65, "diff": "易", "cat": "《國軍人事教則》", "q": "未來軍事教育之規劃必然朝國家化及方向發展《國軍人事教則》", "opts": {"A": "教育化", "B": "法制化", "C": "制度化", "D": "以上皆是"}, "ans": "B"}, {"id": 66, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "志願退伍之人員，應於幾個月前，向所隸單位提出申請。但續服現役期間申請退伍者，應於三個月前提出?《陸海空軍軍官士官服役條例》", "opts": {"A": "六", "B": "七", "C": "八", "D": "三"}, "ans": "A"}, {"id": 67, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "外宿假資格為志願役人員之居住於營區幾公里內《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "30公里", "B": "40公里", "C": "50公里", "D": "60公里"}, "ans": "C"}, {"id": 68, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服役依身分區分為軍官、士官、士兵及《陸海空軍軍官士官服役條例》", "opts": {"A": "常備役", "B": "預備役", "C": "替代役", "D": "以上皆非"}, "ans": "C"}, {"id": 69, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "女性軍士官之任職需注意考量其生活環境、體力、志願及《陸海空軍軍官士官任職條例》", "opts": {"A": "職務", "B": "專長", "C": "編制", "D": "以上皆是"}, "ans": "B"}, {"id": 70, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "預備軍官、士官服役期滿，得依軍事需要及志願，以為一期繼續服現役。《陸海空軍軍官士官服役條例》", "opts": {"A": "一至三年", "B": "二年至三年", "C": "一至五年", "D": "一至二年"}, "ans": "C"}, {"id": 71, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "國軍三項基本體能以下何者為非。《國軍體能訓測實施規定》", "opts": {"A": "扶耳屈膝仰臥起坐", "B": "俯地挺身", "C": "手榴彈投擲", "D": "三千公尺徒手跑步"}, "ans": "C"}, {"id": 72, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "國軍人員男性官兵BMI大於多少不可實施體測《國軍體能訓測實施規定》", "opts": {"A": "30", "B": "31", "C": "32", "D": "33"}, "ans": "A"}, {"id": 73, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "國軍人員女性官兵BMI大於多少不可實施體測《國軍體能訓測實施規定》", "opts": {"A": "24", "B": "25", "C": "26", "D": "27"}, "ans": "C"}, {"id": 74, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "女性同仁自懷孕至分娩後幾個月內不實施體能測驗《國軍體能訓測實施規定》", "opts": {"A": "1個月", "B": "2個月", "C": "3個月", "D": "6個月"}, "ans": "C"}, {"id": 75, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "國軍基本體能鑑測成績列入人事相關運用何者為非《國軍體能訓測實施規定》", "opts": {"A": "基礎教育", "B": "進修教育", "C": "深造教育", "D": "休假"}, "ans": "D"}, {"id": 76, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "20-24歲男子二分鐘俯地挺身成績70分需完成多少次數《國軍體能訓測實施規定》", "opts": {"A": "53", "B": "54", "C": "52", "D": "51"}, "ans": "D"}, {"id": 77, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "20~24歲男子三千公尺徒手跑步成績70分需在幾分鐘內完成《國軍體能訓測實施規定》", "opts": {"A": "14'11", "B": "13'50", "C": "13'55", "D": "14'00"}, "ans": "A"}, {"id": 78, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "20-24歲女子屈臂懸垂成績70分需達到多少秒數《國軍體能訓測實施規定》", "opts": {"A": "30", "B": "28", "C": "23", "D": "25"}, "ans": "C"}, {"id": 79, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "20-24歲男子二分鐘俯地挺身成績100分需完成多少次數《國軍體能訓測實施規定》", "opts": {"A": "80", "B": "81", "C": "82", "D": "83"}, "ans": "A"}, {"id": 80, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "20-24歲女子三千公尺徒手跑步成績100分需在幾分鐘內完成《國軍體能訓測實施規定》", "opts": {"A": "15'20", "B": "14'15", "C": "14'20", "D": "14'05"}, "ans": "A"}, {"id": 81, "diff": "易", "cat": "《國軍團體意外保險作業實施規定》", "q": "國軍團體保險所訂傷殘等級區分《國軍團體意外保險作業實施規定》", "opts": {"A": "三級", "B": "五級", "C": "六級", "D": "七級"}, "ans": "C"}, {"id": 82, "diff": "易", "cat": "《國軍團體意外保險作業實施規定》", "q": "國軍團體保險給付非因公意外死亡最高《國軍團體意外保險作業實施規定》", "opts": {"A": "一千萬", "B": "五百萬", "C": "三百五十萬", "D": "二百萬"}, "ans": "D"}, {"id": 83, "diff": "易", "cat": "《國軍團體意外保險作業實施規定》", "q": "國軍團體保險給付執行飛行、彈藥處理、潛艦訓練及水中爆破拆裝作業等任務死亡最高《國軍團體意外保險作業實施規定》", "opts": {"A": "一千萬", "B": "五百萬", "C": "三百五十萬", "D": "二百萬"}, "ans": "A"}, {"id": 84, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍射擊歸零何者為非《陸軍射擊訓練手冊》", "opts": {"A": "25公尺歸零射擊", "B": "實距離歸零射擊", "C": "300公尺歸零射擊", "D": "夜視鏡25公尺歸零射擊"}, "ans": "C"}, {"id": 85, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍射擊25公尺歸零使用幾發彈藥《陸軍射擊訓練手冊》", "opts": {"A": "6發", "B": "9發", "C": "12發", "D": "10發"}, "ans": "B"}, {"id": 86, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "合格的步槍射手分數是幾分《陸軍射擊訓練手冊》", "opts": {"A": "180分", "B": "260分", "C": "220分", "D": "300分"}, "ans": "A"}, {"id": 87, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "合格的步槍特等射手分數是幾分《陸軍射擊訓練手冊》", "opts": {"A": "180分", "B": "260分", "C": "220分", "D": "300分"}, "ans": "B"}, {"id": 88, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍三線射擊距離何者為非《陸軍射擊訓練手冊》", "opts": {"A": "300公尺", "B": "175公尺", "C": "75公尺", "D": "25公尺"}, "ans": "D"}, {"id": 89, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "第3表步槍夜間射擊彈藥發數是幾發《陸軍射擊訓練手冊》", "opts": {"A": "6發", "B": "5發", "C": "2發", "D": "7發"}, "ans": "B"}, {"id": 90, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "第3表步槍夜間射擊標靶出現方式升靶3秒閃光1~2次，降靶2秒，連續幾次《陸軍射擊訓練手冊》", "opts": {"A": "5次", "B": "4次", "C": "6次", "D": "3次"}, "ans": "A"}, {"id": 91, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "第3表步槍夜間射擊使用的標靶為何。《陸軍射擊訓練手冊》", "opts": {"A": "雙人臥姿迷彩靶", "B": "單人臥姿迷彩靶", "C": "雙人跪姿迷彩靶", "D": "單人跪姿迷彩靶"}, "ans": "D"}, {"id": 92, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "第8表步槍衝鋒射擊距離為幾公尺《陸軍射擊訓練手冊》", "opts": {"A": "300公尺", "B": "175公尺", "C": "75公尺", "D": "以上皆非"}, "ans": "D"}, {"id": 93, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "第10表步槍戰鬥射擊彈藥發數是幾發《陸軍射擊訓練手冊》", "opts": {"A": "24發", "B": "30發", "C": "20發", "D": "21發"}, "ans": "A"}, {"id": 94, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍準星調整的口訣為何。《陸軍射擊訓練手冊》", "opts": {"A": "順上逆下", "B": "順下逆上", "C": "前右後左", "D": "前左後右"}, "ans": "B"}, {"id": 95, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍表尺調整的口訣為何《陸軍射擊訓練手冊》", "opts": {"A": "順上逆下", "B": "順下逆上", "C": "前右後左", "D": "前左後右"}, "ans": "C"}, {"id": 96, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "T91步槍瞄準線與彈道第一次交會在幾公尺《陸軍射擊訓練手冊》", "opts": {"A": "25公尺", "B": "26公尺", "C": "30公尺", "D": "29公尺"}, "ans": "D"}, {"id": 97, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "T91步槍在175公尺射擊線彈著點會在瞄準線的上方幾公分《陸軍射擊訓練手冊》", "opts": {"A": "8公分", "B": "7公分", "C": "6公分", "D": "5公分"}, "ans": "A"}, {"id": 98, "diff": "易", "cat": "《國軍警衛勤務教範》", "q": "警衛勤務區分定義為何。《國軍警衛勤務教範》", "opts": {"A": "安全士官", "B": "衛哨兵", "C": "衛哨所", "D": "以上皆是"}, "ans": "D"}, {"id": 99, "diff": "易", "cat": "《國軍警衛勤務教範》", "q": "衛哨兵派遣區分《國軍警衛勤務教範》", "opts": {"A": "監護衛哨", "B": "警戒衛哨", "C": "檢查衛哨", "D": "以上皆是"}, "ans": "D"}, {"id": 100, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "各基層連隊榮譽團結會每月召開幾次《海軍政治作戰實務手冊》", "opts": {"A": "1次", "B": "2次", "C": "3次", "D": "以上皆非"}, "ans": "A"}, {"id": 101, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "各基層連隊榮譽團結會每次會議時間以幾小時為原則《海軍政治作戰實務手冊》", "opts": {"A": "3小時", "B": "2小時", "C": "1小時", "D": "以上皆非"}, "ans": "C"}, {"id": 102, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "各基層連隊榮譽團結會參加人員為何。《海軍政治作戰實務手冊》", "opts": {"A": "軍官", "B": "士官", "C": "士兵", "D": "以上皆是"}, "ans": "D"}, {"id": 103, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "各基層連隊榮譽團結會程序為何《海軍政治作戰實務手冊》", "opts": {"A": "主席致詞", "B": "推選下次會議主席", "C": "散會", "D": "以上皆是"}, "ans": "D"}, {"id": 104, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "莒光園地電視播放時間為何《海軍政治作戰實務手冊》", "opts": {"A": "每週六0810時", "B": "每週四1410時", "C": "每週五1410時", "D": "以上皆非"}, "ans": "D"}, {"id": 105, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "海軍政訓活動符合下列哪幾種《海軍政治作戰實務手冊》", "opts": {"A": "談話性政訓活動", "B": "學術性政訓活動", "C": "政論性政訓活動", "D": "以上皆是"}, "ans": "D"}, {"id": 106, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "當選國(海)軍楷模者，幾年內不得重複當選《海軍政治作戰實務手冊》", "opts": {"A": "5", "B": "4", "C": "3", "D": "以上皆非"}, "ans": "A"}, {"id": 107, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "當選國(海)軍模範團體者，幾年內不得重複當選《海軍政治作戰實務手冊》", "opts": {"A": "5", "B": "4", "C": "3", "D": "以上皆非"}, "ans": "C"}, {"id": 108, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍精神戰力週現行作法是配合哪項演習實施《海軍政治作戰實務手冊》", "opts": {"A": "聯勇", "B": "萬安", "C": "漢光", "D": "以上皆非"}, "ans": "C"}, {"id": 109, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "下列何者為單位簡易康樂器材《海軍政治作戰實務手冊》", "opts": {"A": "電視機", "B": "籃球", "C": "伴唱機", "D": "以上皆是"}, "ans": "B"}, {"id": 110, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍「1985諮詢服務專線」服務範圍為何《海軍政治作戰實務手冊》", "opts": {"A": "官兵合法權益受到損害", "B": "官兵家屬應享受優待受到侵害", "C": "官兵個人受到不當處分", "D": "以上皆是"}, "ans": "D"}, {"id": 111, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍人員於營內使用任何私人或公務用之通(資訊設備與大陸地區通信(訊)者，當事人懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "A"}, {"id": 112, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍人員與大陸地區人民通信(訊)或接觸時，談論國防事務者，當事人懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "A"}, {"id": 113, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "發現有意圖刺探、蒐集國防資訊，未主動向主官(管)或保防部門(人員)檢舉反映，經查證屬實者，當事人懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "C"}, {"id": 114, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "與大陸地區人民接觸，未主動向所屬單位保防部門完成報備程序，經查證屬實者，當事人懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "A"}, {"id": 115, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍人員於營內使用任何私人或公務用之通(資)訊設備與大陸地區通信(訊)者，單位主官懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "D"}, {"id": 116, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍人員與大陸地區人民通信(訊)或接觸時，談論國防事務者，單位主官懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "D"}, {"id": 117, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "與大陸地區人民接觸，未主動向所屬單位保防部門完成報備程序，經查證屬實者，單位主官懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "D"}, {"id": 118, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "做好保密工作是誰的責任《海軍政治作戰實務手冊》", "opts": {"A": "單位主官", "B": "單位輔導長", "C": "個人", "D": "以上皆是"}, "ans": "D"}, {"id": 119, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍官兵酒後駕駛動力交通工具，吐氣所含酒精濃度達每公升0.25毫克或血液中酒精濃度達百分之0.05以上且未肇事者，志願役懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "大過以上", "C": "記過兩次", "D": "申誡乙次"}, "ans": "B"}, {"id": 120, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍官兵酒後駕駛動力交通工具，無論吐氣所含酒精濃度或血液中酒精濃度多寡，凡因酒後駕車而肇事者，志願役懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "大過以上", "C": "大過兩次", "D": "申誡乙次"}, "ans": "C"}, {"id": 121, "diff": "易", "cat": "《國軍內務教則》", "q": "基層連隊乃具有戰鬥指揮與行政勤務責任之基本戰鬥單位。全體官兵應秉持何種團隊精神《國軍內務教則》", "opts": {"A": "生活在一起", "B": "工作在一起", "C": "戰鬥在一起", "D": "以上皆是"}, "ans": "D"}, {"id": 122, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為士兵職責《國軍內務教則》", "opts": {"A": "服從命令聽從指揮", "B": "違反軍紀要求", "C": "營內喝酒", "D": "逃避訓練"}, "ans": "A"}, {"id": 123, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為伍長職責。《國軍內務教則》", "opts": {"A": "命令班長", "B": "代理連長", "C": "指揮全伍戰鬥", "D": "以上皆是"}, "ans": "C"}, {"id": 124, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為副班長職責。《國軍內務教則》", "opts": {"A": "兼任第三伍伍長", "B": "班長不在代理班長", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 125, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為戰鬥兵科《國軍內務教則》", "opts": {"A": "步兵", "B": "化學兵", "C": "憲兵", "D": "政戰"}, "ans": "A"}, {"id": 126, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為戰鬥兵科《國軍內務教則》", "opts": {"A": "砲兵", "B": "裝甲兵", "C": "憲兵", "D": "政戰"}, "ans": "B"}, {"id": 127, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為戰鬥兵科《國軍內務教則》", "opts": {"A": "砲兵", "B": "航空兵", "C": "憲兵", "D": "政戰"}, "ans": "B"}, {"id": 128, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為戰鬥支援兵科《國軍內務教則》", "opts": {"A": "軍醫", "B": "裝甲兵", "C": "行政", "D": "政戰"}, "ans": "D"}, {"id": 129, "diff": "易", "cat": "《國軍內務教則》", "q": "士兵階級區分何者為非《國軍內務教則》", "opts": {"A": "特等兵", "B": "上等兵", "C": "一等兵", "D": "二等兵"}, "ans": "A"}, {"id": 130, "diff": "易", "cat": "《國軍內務教則》", "q": "國軍內部管理之範圍為何《國軍內務教則》", "opts": {"A": "物的管理", "B": "家長的管理", "C": "以上皆是", "D": "以上皆非"}, "ans": "A"}, {"id": 131, "diff": "易", "cat": "《國軍內務教則》", "q": "四清的時間點為何《國軍內務教則》", "opts": {"A": "2200", "B": "午休後", "C": "下午查", "D": "以上皆非"}, "ans": "D"}, {"id": 132, "diff": "易", "cat": "《國軍內務教則》", "q": "三找為何《國軍內務教則》", "opts": {"A": "找問題解決", "B": "找麻煩公開", "C": "以上皆是", "D": "以上皆非"}, "ans": "A"}, {"id": 133, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之慰勞假服役滿十四年，自第十五年起，每年應有幾日《國軍內務教則》", "opts": {"A": "二十一日", "B": "三十日", "C": "二十八", "D": "十四日"}, "ans": "B"}, {"id": 134, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之婚假自結婚日起前後幾個月內請畢《國軍內務教則》", "opts": {"A": "1個月", "B": "2個月", "C": "3個月", "D": "6個月"}, "ans": "C"}, {"id": 135, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之婚假由單位主官依據戶口名簿核予幾天《國軍內務教則》", "opts": {"A": "7天", "B": "14天", "C": "21天", "D": "28天"}, "ans": "B"}, {"id": 136, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "下列何者為軍人武德《海軍政治作戰實務手冊》", "opts": {"A": "孝", "B": "忠", "C": "愛", "D": "以上皆非"}, "ans": "D"}, {"id": 137, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍莒光日教學參加人員為何《海軍政治作戰實務手冊》", "opts": {"A": "軍官", "B": "士官", "C": "士兵", "D": "以上皆是"}, "ans": "D"}, {"id": 138, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍莒光日教學參加人員為何。《海軍政治作戰實務手冊》", "opts": {"A": "軍官家屬", "B": "士官眷屬", "C": "國軍聘僱人員", "D": "以上皆非"}, "ans": "C"}, {"id": 139, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍肝膽相照作法先以何種層級為單位實施《海軍政治作戰實務手冊》", "opts": {"A": "排", "B": "連", "C": "營", "D": "以上皆非"}, "ans": "A"}, {"id": 140, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍月會由誰主持《海軍政治作戰實務手冊》", "opts": {"A": "總統", "B": "部隊長", "C": "官兵代表", "D": "以上皆非"}, "ans": "B"}, {"id": 141, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍月會召開時間每次多久為原則《海軍政治作戰實務手冊》", "opts": {"A": "30分鐘", "B": "一天", "C": "1~2小時", "D": "以上皆非"}, "ans": "C"}, {"id": 142, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "軍人讀訓總共有幾條《海軍政治作戰實務手冊》", "opts": {"A": "8", "B": "10", "C": "12", "D": "以上皆非"}, "ans": "B"}, {"id": 143, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國防部訂頒「軍中慶祝紀念節日活動基準表」慶祝類節日為何《海軍政治作戰實務手冊》", "opts": {"A": "軍人節", "B": "國慶日", "C": "開國紀念日", "D": "以上皆是"}, "ans": "D"}, {"id": 144, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "文康活動時間可配合什麼輔教活動實施《海軍政治作戰實務手冊》", "opts": {"A": "基本教練", "B": "莒光日教學", "C": "裝備保養", "D": "戰備任務"}, "ans": "B"}, {"id": 145, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "暑期戰鬥營活動結合國防專業與軍事特色，於每年何時辦理《海軍政治作戰實務手冊》", "opts": {"A": "2至3月", "B": "6至7月", "C": "7至8月", "D": "9月以後"}, "ans": "C"}, {"id": 146, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "士官評議會組員遴選由各層級士官評議會遴選產生，且多久要重新遴選乙次《海軍政治作戰實務手冊》", "opts": {"A": "每3個月", "B": "每半年", "C": "每年", "D": "換主官時"}, "ans": "B"}, {"id": 147, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "1985官兵申訴案有下列情形之一者，得簽奉權責長官核准後，不予處理《海軍政治作戰實務手冊》", "opts": {"A": "姓名偽冒", "B": "匿名虛報或不實者", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 148, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "士官職務之任期，由何單位依需要定之《陸海空軍軍官士官任職條例》", "opts": {"A": "國防部", "B": "司令部", "C": "指揮部", "D": "行政院"}, "ans": "A"}, {"id": 149, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "軍官專業技術軍職職務之任期為何《陸海空軍軍官士官任職條例》", "opts": {"A": "2年", "B": "3年", "C": "2-4年", "D": "1年"}, "ans": "C"}, {"id": 150, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "智力測一一○至一二九分為何等第?《國軍人員分類作業程序》", "opts": {"A": "二等", "B": "三等", "C": "四等", "D": "五等"}, "ans": "A"}, {"id": 151, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "重要軍職人員及中央單位所屬一般校尉級軍官線傳由《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "國防部", "B": "各司令部", "C": "國防資訊中心辦理", "D": "以上皆是"}, "ans": "A"}, {"id": 152, "diff": "易", "cat": "《國軍人員身分證明管理要點》", "q": "當事人已退伍(離職)二個月(含)以上，始予辦理繳銷或遺失繳銷手續者，承辦人為軍官、士官或聘雇人員之處分為何《國軍人員身分證明管理要點》", "opts": {"A": "小過乙次", "B": "申誡兩次", "C": "申誡乙次", "D": "免處分"}, "ans": "B"}, {"id": 153, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "預備役區分為第一預備役、第二預備役及何役別《陸海空軍軍官士官服役條例》", "opts": {"A": "後備役", "B": "停役", "C": "第三預備役", "D": "以上皆是"}, "ans": "C"}, {"id": 154, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "通資電部門軍官軍職專長號碼第1位數字為《國軍人員分類作業程序》", "opts": {"A": "5", "B": "7", "C": "9", "D": "4"}, "ans": "B"}, {"id": 155, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "人事行政部門軍官軍職專長號碼第1位數字為《國軍人員分類作業程序》", "opts": {"A": "3", "B": "2", "C": "1", "D": "4"}, "ans": "C"}, {"id": 156, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "軍職專長熟練水準等級區分進入資格及《國軍人員分類作業程序》", "opts": {"A": "完全資格", "B": "正式資格", "C": "高級資格", "D": "以上皆是"}, "ans": "A"}, {"id": 157, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "軍職專長編號係釐清部門、官科、之分類《國軍人員分類作業程序》", "opts": {"A": "職類", "B": "號碼", "C": "兵科", "D": "專長"}, "ans": "A"}, {"id": 158, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "官科專長以授予任職務距現在時間最近，且最高編階之《國軍人員分類作業程序》", "opts": {"A": "官科", "B": "職務", "C": "編制", "D": "職類"}, "ans": "A"}, {"id": 159, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "人員智力測驗等級區分為幾等級?《國軍人員分類作業程序》", "opts": {"A": "三等", "B": "五等", "C": "七等", "D": "四等"}, "ans": "B"}, {"id": 160, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "對軍職專長之盈缺應予以管制以作為爾後人事計畫、人員補充及甚麼等之依據《國軍人員分類作業程序》", "opts": {"A": "學歷", "B": "經歷", "C": "職務", "D": "以上皆是"}, "ans": "B"}, {"id": 161, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "士兵及聘雇人員以受予幾個分業專長為原則《國軍人員分類作業程序》", "opts": {"A": "二個", "B": "三個", "C": "四個", "D": "五個"}, "ans": "B"}, {"id": 162, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "分業第一專長係以士兵及聘僱人員之《國軍人員分類作業程序》", "opts": {"A": "實際專長", "B": "主要專長", "C": "次要專長", "D": "以上皆是"}, "ans": "B"}, {"id": 163, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "業專長可分於不同軍職專長部門或職類歷練獲得，為以不逾幾個軍職專長部門為原則《國軍人員分類作業程序》", "opts": {"A": "二個", "B": "三個", "C": "四個", "D": "五個"}, "ans": "A"}, {"id": 164, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "分業第二、三專長係以士兵及聘僱人員之《國軍人員分類作業程序》", "opts": {"A": "實際專長", "B": "主要專長", "C": "次要專長", "D": "以上皆是"}, "ans": "C"}, {"id": 165, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "軍官及軍事院校軍官教育之學生人員智力測驗合格為《國軍人員分類作業程序》", "opts": {"A": "二等", "B": "三等", "C": "四等", "D": "五等"}, "ans": "B"}, {"id": 166, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "人員智力測七○至八九分為何等第?《國軍人員分類作業程序》", "opts": {"A": "三等", "B": "四等", "C": "五等", "D": "二等"}, "ans": "B"}, {"id": 167, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "廢止軍職專長確因武器裝備、及組織業務等甚麼之變更致不能適用該軍職專長時行之。《國軍人員分類作業程序》", "opts": {"A": "戰術演變", "B": "職稱裁減", "C": "職務變動", "D": "以上皆非"}, "ans": "A"}, {"id": 168, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "各單位線傳考核成績，每季正確率者，承辦人嘉獎乙次《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "85%-90%", "B": "90%-95%", "C": "95%-99%", "D": "70%-80%"}, "ans": "C"}, {"id": 169, "diff": "易", "cat": "《軍人撫卹條例》", "q": "死亡公文之及發布與轉達不得超過小時《軍人撫卹條例》", "opts": {"A": "24", "B": "48", "C": "72", "D": "12"}, "ans": "B"}, {"id": 170, "diff": "易", "cat": "《軍人撫卹條例》", "q": "各醫院對作戰受傷人員收容治療或轉院時應於小時內通報留守業務署《軍人撫卹條例》", "opts": {"A": "48", "B": "24", "C": "72", "D": "12"}, "ans": "B"}, {"id": 171, "diff": "易", "cat": "《國軍人員出國業務作業規定》", "q": "出國人員在國外地區之忠貞品德考核由《國軍人員出國業務作業規定》", "opts": {"A": "情次室", "B": "武官", "C": "人次室負責", "D": "以上皆非"}, "ans": "B"}, {"id": 172, "diff": "易", "cat": "《軍人撫卹條例》", "q": "對作戰或因公失蹤，自查報有案之日起，陸上逾無消息者，由留守署依死亡規定辦理《軍人撫卹條例》", "opts": {"A": "一年", "B": "六個月", "C": "三個月", "D": "一個月"}, "ans": "A"}, {"id": 173, "diff": "易", "cat": "《軍人撫卹條例》", "q": "軍人何者情形下死亡，合於葬厝於軍人公墓：《軍人撫卹條例》", "opts": {"A": "自殺死亡", "B": "在監死亡", "C": "意外死亡", "D": "逃亡中死亡者"}, "ans": "C"}, {"id": 174, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "「書函」以單位名義行文時，緊接正文之後蓋《國軍文書檔案作業手冊》", "opts": {"A": "主官職銜簽字章", "B": "單位條戳", "C": "職章", "D": "小關防"}, "ans": "B"}, {"id": 175, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "通報文後蓋《國軍文書檔案作業手冊》", "opts": {"A": "主官職銜簽字章", "B": "單位條戳", "C": "職章", "D": "小官防"}, "ans": "B"}, {"id": 176, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "後備軍人之管理由主管《陸海空軍軍官士官服役條例》", "opts": {"A": "國防部", "B": "內政部", "C": "縣市政府", "D": "指揮部"}, "ans": "A"}, {"id": 177, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "來文如屬郵寄，應在來文首頁哪裡註明蓋章《國軍文書檔案作業手冊》", "opts": {"A": "右邊", "B": "左邊", "C": "上端", "D": "下端"}, "ans": "A"}, {"id": 178, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "單獨橫寫或號、機關名稱、匾額、橫式標示牌、標語等，一律《國軍文書檔案作業手冊》", "opts": {"A": "由左至右書寫", "B": "由右至左書寫", "C": "由上而下書寫", "D": "由下而上書寫"}, "ans": "A"}, {"id": 179, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "有隸屬關係者，上級對下級稱《國軍文書檔案作業手冊》", "opts": {"A": "貴", "B": "鈞", "C": "本", "D": "大"}, "ans": "A"}, {"id": 180, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "遺失普通文件將受《國軍文書檔案作業手冊》", "opts": {"A": "申誡或記過", "B": "記過二次", "C": "警告之處分", "D": "記大過"}, "ans": "A"}, {"id": 181, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "軍官、士官屆滿除役年齡者，現役人員除役，由核定之《陸海空軍軍官士官服役條例》", "opts": {"A": "所隸單位", "B": "行政院", "C": "司令部", "D": "指揮部"}, "ans": "C"}, {"id": 182, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "軍職專長體系依官科特性或業務性質以部門專長編成之《國軍人員分類作業程序》", "opts": {"A": "職稱", "B": "職務", "C": "職類", "D": "職掌"}, "ans": "C"}, {"id": 183, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "國軍人員智力測驗等級區分，九○至一○九分為：《國軍人員分類作業程序》", "opts": {"A": "一等", "B": "二等", "C": "三等", "D": "四等"}, "ans": "C"}, {"id": 184, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "軍官曾服士官役者，其退伍除役給與之年資，曾服士官現役之期間應《陸海空軍軍官士官服役條例》", "opts": {"A": "合併計算", "B": "分別計算", "C": "不得計算", "D": "以上皆是"}, "ans": "A"}, {"id": 185, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "軍職專長編號區分軍官、士官兵兩部分，其中士官兵基本號碼為幾碼《國軍人員分類作業程序》", "opts": {"A": "四碼", "B": "五碼", "C": "六碼", "D": "以上皆非"}, "ans": "B"}, {"id": 186, "diff": "易", "cat": "《軍人撫卹條例》", "q": "飛行時遭遇襲擊致人機受傷而殞命，應照何例撫卹?《軍人撫卹條例》", "opts": {"A": "空中作戰陣亡", "B": "空中因公殞命", "C": "地面陣亡", "D": "地面因公殞命"}, "ans": "A"}, {"id": 187, "diff": "易", "cat": "《陸海空軍懲罰法》", "q": "士兵禁閉期限最高為《陸海空軍懲罰法》", "opts": {"A": "十天", "B": "廿天", "C": "卅天", "D": "四十天"}, "ans": "C"}, {"id": 188, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "士官兵軍職專長號碼第5碼數字為5，表示該專長為士官之專長《國軍人員分類作業程序》", "opts": {"A": "初級", "B": "中級", "C": "高級", "D": "師資"}, "ans": "B"}, {"id": 189, "diff": "易", "cat": "《國軍人員分類作業程序》", "q": "人員軍職專長之核授或測驗，均應於期滿後始得辦理《國軍人員分類作業程序》", "opts": {"A": "體能訓練", "B": "體能訓練", "C": "在職訓練週數", "D": "以上皆是"}, "ans": "C"}, {"id": 190, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "機密檔案之借調，應於幾日內歸還《國軍文書檔案作業手冊》", "opts": {"A": "7日內", "B": "14日內", "C": "30日內", "D": "100日內"}, "ans": "C"}, {"id": 191, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "國家檔案至遲應於幾年內，開放應用《國軍文書檔案作業手冊》", "opts": {"A": "30年", "B": "60年", "C": "90年", "D": "120年"}, "ans": "A"}, {"id": 192, "diff": "易", "cat": "《軍人撫卹條例》", "q": "試飛失事殞命，應照何例撫卹?《軍人撫卹條例》", "opts": {"A": "空中陣亡", "B": "空中因公殞命", "C": "地面陣亡", "D": "地面因公殞命"}, "ans": "B"}, {"id": 193, "diff": "易", "cat": "《國軍官兵志願留人營服役甄選作業規定》", "q": "預備軍官、士官志願入營，服役期限以多久為一期《國軍官兵志願留人營服役甄選作業規定》", "opts": {"A": "三年", "B": "四年", "C": "五年", "D": "二年為一期"}, "ans": "A"}, {"id": 194, "diff": "易", "cat": "《國軍文書檔案作業手冊》", "q": "「通報」之結構係採《國軍文書檔案作業手冊》", "opts": {"A": "直敘式", "B": "表格式", "C": "條例式", "D": "三段式"}, "ans": "C"}, {"id": 195, "diff": "易", "cat": "《全民健康保險法》", "q": "全民健康保險被保險人分為幾類《全民健康保險法》", "opts": {"A": "三", "B": "四", "C": "五", "D": "六"}, "ans": "D"}, {"id": 196, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "服役條例規定士官長除役年齡為：《陸海空軍軍官士官服役條例》", "opts": {"A": "五十歲", "B": "五十八歲", "C": "五十五歲", "D": "五十六歲"}, "ans": "B"}, {"id": 197, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "不定期晉任停年屆滿後調佔上階職缺者，其調職生效日期為當月一日者，其晉任生效日期為《陸海空軍軍官士官任官條例》", "opts": {"A": "次月一日", "B": "當月一日", "C": "當月十六日", "D": "以上皆非"}, "ans": "B"}, {"id": 198, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "線上傳輸作業貴在顯示最新《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "人事資料", "B": "兵力狀況", "C": "薪資資料", "D": "以上皆是"}, "ans": "B"}, {"id": 199, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "原始資料無記載僅以單一任職命令而無離職證明文件者，僅採計年資《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "一個月", "B": "二個月", "C": "三個月", "D": "六個月"}, "ans": "A"}, {"id": 200, "diff": "易", "cat": "《勞基法》", "q": "聘雇人員每日正常工作時間不得超過《勞基法》", "opts": {"A": "四小時", "B": "八小時", "C": "十二小時", "D": "十六小時"}, "ans": "B"}, {"id": 201, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "兵籍管理之權責機關，將級後備軍官由何單位列管《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "國防部人次室", "B": "國防部後備司令部", "C": "各軍司令部", "D": "各縣市後備指揮部"}, "ans": "B"}, {"id": 202, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "中校本階停年應屆滿幾年：《陸海空軍軍官士官任官條例》", "opts": {"A": "五年", "B": "四年", "C": "三年", "D": "二年"}, "ans": "B"}, {"id": 203, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "任官之區分分為幾種《陸海空軍軍官士官任官條例》", "opts": {"A": "三種", "B": "四種", "C": "五種", "D": "六種"}, "ans": "B"}, {"id": 204, "diff": "易", "cat": "《國軍人事教則》", "q": "平時新成立部隊及作戰初期擴編成增設部隊，由編成計畫所指定之上級指揮官《國軍人事教則》", "opts": {"A": "依額分配", "B": "主動分配", "C": "依編分配", "D": "以上皆非"}, "ans": "B"}, {"id": 205, "diff": "易", "cat": "《國軍人事教則》", "q": "司令部以下各級單位平時依據補充需求每月需提出申請?《國軍人事教則》", "opts": {"A": "一次", "B": "二次", "C": "三次", "D": "五次"}, "ans": "A"}, {"id": 206, "diff": "易", "cat": "《國軍人事教則》", "q": "年度兵員補充計畫需考慮計畫作為及實施準備所需時間，通常應提前開始辦理《國軍人事教則》", "opts": {"A": "三個月", "B": "六個月", "C": "九個月", "D": "一個月"}, "ans": "B"}, {"id": 207, "diff": "易", "cat": "《人事線傳作業期程延誤考核扣分標準表》", "q": "OVC意謂《人事線傳作業期程延誤考核扣分標準表》", "opts": {"A": "重複佔缺", "B": "編外", "C": "錯缺", "D": "官科錯誤"}, "ans": "C"}, {"id": 208, "diff": "易", "cat": "《國軍人事教則》", "q": "兵員補充之方法有個人補充及《國軍人事教則》", "opts": {"A": "戰鬥補充", "B": "戰耗補充", "C": "單位補充", "D": "以上皆非"}, "ans": "C"}, {"id": 209, "diff": "易", "cat": "《國軍人事教則》", "q": "戰鬥人員日報表之作業係由部門之職責《國軍人事教則》", "opts": {"A": "參一", "B": "參二", "C": "參三", "D": "參四"}, "ans": "A"}, {"id": 210, "diff": "易", "cat": "《國軍人事教則》", "q": "各留守業務執行單位對所屬官士兵陣亡實應於內發出死亡報告《國軍人事教則》", "opts": {"A": "十二小時", "B": "廿四小時", "C": "四十八小時", "D": "六小時"}, "ans": "B"}, {"id": 211, "diff": "易", "cat": "《國軍人事教則》", "q": "人員損失之種類分為作戰損失、非作戰損失及?《國軍人事教則》", "opts": {"A": "人力損失", "B": "人力損失", "C": "行政損失", "D": "以上皆非"}, "ans": "C"}, {"id": 212, "diff": "易", "cat": "《陸海空軍軍官士官服役條例》", "q": "支領退休俸之軍官、士官，自就任公職之日起《陸海空軍軍官士官服役條例》", "opts": {"A": "改支半俸", "B": "改發退伍金", "C": "停發退休俸", "D": "以上皆非"}, "ans": "C"}, {"id": 213, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "留學進修返國人員，依出國前預派職務任職，並管制幾年。《陸海空軍軍官士官任職條例》", "opts": {"A": "1年", "B": "2年", "C": "3年", "D": "4年"}, "ans": "B"}, {"id": 214, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "國內軍事校院深造教育班次畢業人員，予以任職管制《陸海空軍軍官士官任職條例》", "opts": {"A": "1年", "B": "2年", "C": "3年", "D": "4年"}, "ans": "A"}, {"id": 215, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "調部外單位任職之軍官、士官，其任期以幾年為限。《陸海空軍軍官士官任職條例》", "opts": {"A": "1年", "B": "2年", "C": "3年", "D": "4年"}, "ans": "C"}, {"id": 216, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "軍官轉任之權責為《陸海空軍軍官士官任官條例》", "opts": {"A": "國防部", "B": "司令部", "C": "指揮部", "D": "內政部"}, "ans": "A"}, {"id": 217, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "碩士班畢業再入博士班者，再延長其服役：《陸海空軍軍官士官任職條例》", "opts": {"A": "三年", "B": "六年", "C": "二年", "D": "四年"}, "ans": "D"}, {"id": 219, "diff": "易", "cat": "《國軍人事教則》", "q": "人事工作以服務官兵為要求在下滿足官兵工作需求以成就感《國軍人事教則》", "opts": {"A": "依法行政", "B": "分工合作", "C": "人盡其才", "D": "以上皆是"}, "ans": "D"}, {"id": 220, "diff": "易", "cat": "《陸海空軍官兵志願留營入營甄選服役規則》", "q": "志願入營軍官甄選標準規定，其階級須在?以下《陸海空軍官兵志願留營入營甄選服役規則》", "opts": {"A": "少尉", "B": "中尉", "C": "上尉", "D": "少將"}, "ans": "C"}, {"id": 221, "diff": "易", "cat": "《陸海空軍軍官士官任官條例》", "q": "少將本階停年《陸海空軍軍官士官任官條例》", "opts": {"A": "三年", "B": "四年", "C": "五年", "D": "六年"}, "ans": "D"}, {"id": 222, "diff": "易", "cat": "《國軍人事教則》", "q": "國軍人事管理源於建軍思想，係以法制為基礎為重心以建立現代化革命武力《國軍人事教則》", "opts": {"A": "協調管制", "B": "管理科學", "C": "政策法規", "D": "以法行政"}, "ans": "B"}, {"id": 223, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國(海)軍模範團體單位基本體能合格率需達到多少以上《海軍政治作戰實務手冊》", "opts": {"A": "0.8", "B": "0.85", "C": "0.9", "D": "1"}, "ans": "B"}, {"id": 224, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之慰勞假服役滿十四年，自第十五年起，每年應有幾日《國軍內務教則》", "opts": {"A": "二十一日", "B": "三十日", "C": "二十八日", "D": "十四日"}, "ans": "B"}, {"id": 225, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之婚假自結婚日起前後幾個月內請畢《國軍內務教則》", "opts": {"A": "1個月", "B": "2個月", "C": "3個月", "D": "6個月"}, "ans": "C"}, {"id": 226, "diff": "易", "cat": "《國軍內務教則》", "q": "志願役軍官、士官兵之婚假由單位主官依據戶口名簿核予幾天。《國軍內務教則》", "opts": {"A": "7天", "B": "14天", "C": "21天", "D": "28天"}, "ans": "B"}, {"id": 227, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "下列何者為軍人武德《海軍政治作戰實務手冊》", "opts": {"A": "智", "B": "人", "C": "以上皆是", "D": "以上皆非"}, "ans": "A"}, {"id": 228, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "國軍人員與大陸地區人民通信(訊)或接觸時，談論國防事務者，單位主官懲處為何《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "D"}, {"id": 229, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "與大陸地區人民接觸，未主動向所屬單位保防部門完成報備程序，經查證屬實者，單位主官懲處為何。《海軍政治作戰實務手冊》", "opts": {"A": "記過乙次", "B": "記過兩次", "C": "大過乙次", "D": "申誡乙次"}, "ans": "D"}, {"id": 230, "diff": "易", "cat": "《海軍政治作戰實務手冊》", "q": "做好保密工作是誰的責任《海軍政治作戰實務手冊》", "opts": {"A": "單位主官", "B": "單位輔導長", "C": "個人", "D": "以上皆是"}, "ans": "D"}, {"id": 231, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為伍長職責《國軍內務教則》", "opts": {"A": "命令班長", "B": "代理連長", "C": "指揮全伍戰鬥", "D": "以上皆是"}, "ans": "C"}, {"id": 232, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為副班長職責《國軍內務教則》", "opts": {"A": "兼任第三伍伍長", "B": "班長不在代理班長", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 233, "diff": "易", "cat": "《國軍內務教則》", "q": "下列何者為戰鬥兵科《國軍內務教則》", "opts": {"A": "砲兵", "B": "裝甲兵", "C": "憲兵", "D": "政戰"}, "ans": "B"}, {"id": 234, "diff": "易", "cat": "《國軍警衛勤務教範》", "q": "警衛勤務區分定義為何《國軍警衛勤務教範》", "opts": {"A": "安全士官", "B": "衛哨兵", "C": "衛哨所", "D": "以上皆是"}, "ans": "D"}, {"id": 235, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "步槍射擊歸零何者為非《陸軍射擊訓練手冊》", "opts": {"A": "25公尺歸零射擊", "B": "實距離歸零射擊", "C": "300公尺歸零射擊", "D": "夜視鏡25公尺歸零射擊"}, "ans": "C"}, {"id": 236, "diff": "易", "cat": "《陸軍射擊訓練手冊》", "q": "合格的步槍射手分數是幾分《陸軍射擊訓練手冊》", "opts": {"A": "180分", "B": "260分", "C": "220分", "D": "300分"}, "ans": "A"}, {"id": 237, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "國軍三項基本體能以下何者為非《國軍體能訓測實施規定》", "opts": {"A": "扶耳屈膝仰臥起坐", "B": "俯地挺身", "C": "手榴彈投擲", "D": "三千公尺徒手跑步"}, "ans": "C"}, {"id": 238, "diff": "易", "cat": "《國軍體能訓測實施規定》", "q": "連級對官、兵體能鑑測週期為何《國軍體能訓測實施規定》", "opts": {"A": "每週1次", "B": "每月1次", "C": "每季1次", "D": "每半年1次"}, "ans": "B"}, {"id": 239, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "常備兵考核完成後，其退伍時將考核表隨同兵籍資料校轉所屬《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "團管區", "B": "軍管區", "C": "戶政事務單位", "D": "司令部"}, "ans": "A"}, {"id": 240, "diff": "易", "cat": "《陸海空軍兵籍資料管理及查證作業規定》", "q": "常備兵原具公務員身份者，應加繕考核表一份，退伍時由直屬單位送《陸海空軍兵籍資料管理及查證作業規定》", "opts": {"A": "行政院", "B": "當地警察局", "C": "原公職單位參考", "D": "以上皆非"}, "ans": "C"}, {"id": 241, "diff": "易", "cat": "《國軍軍官士官士兵休(請)假作業規定》", "q": "官兵病假第一次不得超過：《國軍軍官士官士兵休(請)假作業規定》", "opts": {"A": "十日", "B": "十五日", "C": "卅日", "D": "四十五日"}, "ans": "C"}, {"id": 242, "diff": "易", "cat": "《陸海空軍軍官士官任職條例》", "q": "基於另一官科職務需要，經權責單位核准，得配置於另一官科任職，其配置時間以幾年為限《陸海空軍軍官士官任職條例》", "opts": {"A": "一年", "B": "三年", "C": "五年", "D": "四年"}, "ans": "B"}, {"id": 243, "diff": "易", "cat": "《陸海空軍軍官士官考績條例》", "q": "同一考績年度內，任職不滿一年，而連續任職已達六個月者，應辦理《陸海空軍軍官士官考績條例》", "opts": {"A": "年度考績", "B": "另予考績", "C": "不辦理考績", "D": "以上皆非"}, "ans": "B"}, {"id": 244, "diff": "易", "cat": "《國軍內務教則》", "q": "什麼為軍隊之命脈，凡我官兵，均應深切體認其要義《國軍內務教則》", "opts": {"A": "槍", "B": "紀律", "C": "軍紀", "D": "紀綱"}, "ans": "B"}, {"id": 245, "diff": "易", "cat": "《國軍內務教則》", "q": "軍紀包括那些意義，亦即軍隊全體心理所公認之規範《國軍內務教則》", "opts": {"A": "紀律", "B": "軍紀", "C": "紀綱", "D": "以上皆是"}, "ans": "C"}, {"id": 246, "diff": "易", "cat": "《國軍內務教則》", "q": "軍紀、營規之實施，均須從哪裡開始，先從形式上之整齊劃一，再求精神上之整體一致《國軍內務教則》", "opts": {"A": "由內而外", "B": "由外而內", "C": "以上皆是", "D": "以上皆非"}, "ans": "B"}, {"id": 247, "diff": "易", "cat": "《國軍內務教則》", "q": "軍紀要求，首應從日常生活中培養軍中倫理觀念，養成官兵什麼之習性《國軍內務教則》", "opts": {"A": "服從命令", "B": "準時休假", "C": "愛護動物", "D": "以上皆是"}, "ans": "A"}, {"id": 248, "diff": "易", "cat": "《國軍內務教則》", "q": "服從的原則有哪幾種《國軍內務教則》", "opts": {"A": "表面服從", "B": "職務服從", "C": "口頭服從", "D": "以上皆非"}, "ans": "B"}, {"id": 249, "diff": "易", "cat": "《國軍內務教則》", "q": "當命令互相抵觸時，以何者為準《國軍內務教則》", "opts": {"A": "連長", "B": "高階", "C": "高職", "D": "最後受領之命令"}, "ans": "D"}, {"id": 250, "diff": "易", "cat": "《國軍內務教則》", "q": "發現任務重疊，無法同時完成時，應如何處置《國軍內務教則》", "opts": {"A": "自行決定", "B": "問父母親", "C": "請示上級", "D": "以上皆是"}, "ans": "C"}, {"id": 251, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "夜襲之目的下列何者有誤?《步兵排、班訓練教範》", "opts": {"A": "主在捕俘", "B": "蒐集情報", "C": "或擾亂眩惑敵人，達成任務後隨即撤退", "D": "以上皆非"}, "ans": "D"}, {"id": 252, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "行軍無敵情顧慮時，除祕匿企圖，防敵空襲及遠程砲擊外以顧慮部隊的(?)為主《步兵排、班訓練教範》。", "opts": {"A": "休養", "B": "休息", "C": "行軍路線", "D": "行軍序列"}, "ans": "C"}, {"id": 253, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "情報之處理是將情報資料轉變為情報，其包括步驟以下何者有誤?《步兵排、班訓練教範》", "opts": {"A": "記錄", "B": "鑑定", "C": "研判", "D": "蒐集"}, "ans": "B"}, {"id": 254, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "攻擊時，連指揮所通常應在第一線排後幾公尺，負責處理補給後送、情報傳遞、俘虜等事項?《步兵排、班訓練教範》", "opts": {"A": "100-500公尺", "B": "500~700公尺", "C": "500~1000公尺", "D": "600-800公尺"}, "ans": "A"}, {"id": 255, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "集結地區，係從事戰術行動直前之最後集結位置，於攻擊前，連佔領營指定之集結地區，通常為營集結地區之一部，其縱深及正面約為?《步兵排、班訓練教範》", "opts": {"A": "50~100公尺", "B": "200-300公尺", "C": "350-500公尺", "D": "500-600公尺"}, "ans": "A"}, {"id": 256, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "夜間攻擊之種類下列何者有誤?《步兵排、班訓練教範》", "opts": {"A": "以時間分", "B": "以照明分", "C": "以支援分", "D": "以人數分"}, "ans": "D"}, {"id": 257, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "搜索任務種類下列何者有誤?《步兵排、班訓練教範》", "opts": {"A": "道路搜索", "B": "區域搜索", "C": "特定地區之搜索", "D": "城鎮搜索"}, "ans": "D"}, {"id": 258, "diff": "中", "cat": "《?》", "q": "尖兵排對道路兩側之搜索，以不超過《?》公尺為原則?《步兵排、班訓練教範》", "opts": {"A": "300", "B": "400", "C": "500", "D": "600"}, "ans": "A"}, {"id": 259, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "班哨警戒正面通常?《步兵排、班訓練教範》", "opts": {"A": "50-100公尺", "B": "150-200公尺", "C": "200-300公尺", "D": "300-400公尺"}, "ans": "C"}, {"id": 260, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "行軍方式下列何者有誤?《步兵排、班訓練教範》", "opts": {"A": "徒步行軍", "B": "乘車行軍", "C": "梯次行軍", "D": "縱隊行軍"}, "ans": "D"}, {"id": 261, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "尖兵班各兵間之距離?《步兵排、班訓練教範》", "opts": {"A": "15至10步", "B": "20至30步", "C": "30至40步", "D": "40至50步"}, "ans": "B"}, {"id": 262, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "小部隊渡河攻擊時，儘可能運用?《步兵排、班訓練教範》", "opts": {"A": "急迫渡河", "B": "週密渡河", "C": "交互渡河", "D": "掩護渡河"}, "ans": "A"}, {"id": 263, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "伏擊方式下列何者為非?《步兵排、班訓練教範》", "opts": {"A": "遠伏", "B": "誘伏", "C": "近伏", "D": "待伏"}, "ans": "C"}, {"id": 264, "diff": "中", "cat": "《陸軍機械化步兵排，班作戰教範》", "q": "(?)為步兵最小戰鬥單位，任營區警戒及應變與戰備執行反滲透、反突擊、反破壞、反空降、災害防救及緊急應變等任務。《陸軍機械化步兵排，班作戰教範》", "opts": {"A": "單兵", "B": "伍", "C": "班", "D": "排"}, "ans": "C"}, {"id": 265, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排(班)除具小部隊戰鬥靈活機動、疏散、隱密等，亦有特性何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "機動力", "B": "火力", "C": "防護力", "D": "打擊力"}, "ans": "D"}, {"id": 266, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排(班)之能力何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "可迅速機動投入戰鬥或脫離", "B": "可發揮強大火力，突入敵陣地", "C": "可實施海空整體作戰", "D": "可於化生放核狀況下遂行戰鬥"}, "ans": "C"}, {"id": 267, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排(班)之限制何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "須較多且人員不足無法執行複雜任務", "B": "複雜的後勤支援", "C": "無空優時，機動易受限制", "D": "通信受干擾時，不易指揮掌握"}, "ans": "B"}, {"id": 268, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "(?)通常不再分割使用，若依特殊任務(如搜索、斥候、突擊、直接射擊支援)或執行(如叢林、城鎮、村落、堅固陣地攻擊)協同作戰時，須以組相互編配使用。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "單兵", "B": "伍", "C": "班", "D": "排"}, "ans": "D"}, {"id": 269, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排(班)長位置依地形與隊形變化，攻擊時通常位於部隊附近，防禦時位於中央後方周邊，以利明瞭掌握與指揮戰鬥。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "中間前方", "B": "中間後方", "C": "中間右方", "D": "中間左方"}, "ans": "A"}, {"id": 270, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排搜索編組區分以下何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "指揮組", "B": "搜索組", "C": "爆破組", "D": "警戒掩護組"}, "ans": "C"}, {"id": 271, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "班用機槍及步槍射擊距離為?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "600公尺", "B": "500公尺", "C": "400公尺", "D": "300公尺"}, "ans": "D"}, {"id": 272, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "遭受毒劑攻擊時哨兵行動何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "立即執行消除作業", "B": "戴面具", "C": "發放警報", "D": "繼續加強警戒任務"}, "ans": "A"}, {"id": 273, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "煙幕之運用以下何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "掩護我軍行動", "B": "模擬沙塵暴", "C": "避免敵人地面及空中觀測", "D": "隱匿我軍重要設施"}, "ans": "B"}, {"id": 274, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排之火攻係以何為主?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "噴火槍", "B": "20機砲", "C": "40榴彈槍", "D": "81迫砲"}, "ans": "C"}, {"id": 275, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "掩體為防禦工事之主體，應於陣地內選擇具有良好之觀測射界及隱蔽、掩蔽均良好之地點構築，各掩體間保持?公尺之間隔距。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "125~175", "B": "100~150", "C": "75~125", "D": "50~100"}, "ans": "D"}, {"id": 276, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形，車輛密度為每公里多少輛?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "10", "B": "15", "C": "20", "D": "25"}, "ans": "A"}, {"id": 277, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形各車保持多少公尺距離?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "90~100", "B": "80~100", "C": "70~100", "D": "60~100"}, "ans": "B"}, {"id": 278, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形車速晝間多少公里?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "28~44", "B": "38~54", "C": "48~64", "D": "58~74"}, "ans": "C"}, {"id": 279, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形車速畫問最高多少公里?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "70", "B": "80", "C": "90", "D": "100"}, "ans": "D"}, {"id": 280, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形車速夜間多少公里?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "32~48", "B": "42~58", "C": "52~68", "D": "62~78"}, "ans": "A"}, {"id": 281, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "戰術行軍疏散隊形車速夜間最高多少公里?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "50", "B": "60", "C": "70", "D": "80"}, "ans": "B"}, {"id": 282, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "步兵採三角隊形時，單兵左右間隔多少公尺?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "20-25", "B": "15~20", "C": "10~15", "D": "5-10"}, "ans": "D"}, {"id": 283, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "步兵採三角隊形時，單兵前後距離多少公尺?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "25-35", "B": "15~25", "C": "10~20", "D": "5-15"}, "ans": "C"}, {"id": 284, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "步兵採縱隊時，單兵前後距離多少公尺?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "20-25", "B": "15-20", "C": "10-15", "D": "5~10"}, "ans": "D"}, {"id": 285, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "乘車攻擊通常各車(班)間之距離為?公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "125~175", "B": "100~150", "C": "75~125", "D": "50~100"}, "ans": "D"}, {"id": 286, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "乘車攻擊排之正面不超過?公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "600公尺", "B": "500公尺", "C": "400公尺", "D": "300公尺"}, "ans": "B"}, {"id": 287, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排下車攻擊之正面?公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "150-200", "B": "175~225", "C": "200~250", "D": "225~275"}, "ans": "A"}, {"id": 288, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "班下車攻擊之正面?公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "20-30", "B": "30-40", "C": "40-50", "D": "50-60"}, "ans": "A"}, {"id": 289, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "攻擊圖中之PL為?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "統制線", "B": "攻擊發起線", "C": "戰鬥地境線", "D": "前進限制線"}, "ans": "A"}, {"id": 290, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "攻擊圖中之LOA為?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "統制線", "B": "攻擊發起線", "C": "戰鬥地境線", "D": "前進限制線"}, "ans": "D"}, {"id": 291, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "攻擊圖中之LD為?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "統制線", "B": "攻擊發起線", "C": "戰鬥地境線", "D": "前進限制線"}, "ans": "B"}, {"id": 292, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "機械化步兵排防禦縱深通常為公尺?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "150~200", "B": "100~200", "C": "200~250", "D": "225~275"}, "ans": "B"}, {"id": 293, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排於佔領陣地之前應先於主陣地?公尺內派出警戒伍。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "600公尺", "B": "500公尺", "C": "400公尺", "D": "300公尺"}, "ans": "C"}, {"id": 294, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排任戰鬥前哨通常位於主陣地帶前緣約?公尺之掩蔽良好且適於我搜索據點之處，並在我輕型砲兵火力支援距離以內。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "600~1800公尺", "B": "700~1900公尺", "C": "900~2100公尺", "D": "800~2,000公尺"}, "ans": "D"}, {"id": 295, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "防護射擊係在主陣地帶前緣約?公尺，構成濃密火網地帶。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "400公尺", "B": "300公尺", "C": "200公尺", "D": "100公尺"}, "ans": "C"}, {"id": 296, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "攻擊的目的何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "主在殲滅或俘獲敵軍", "B": "攻佔某一重要地形", "C": "奪取友軍資源", "D": "迫使敵軍暴露其企圖"}, "ans": "C"}, {"id": 297, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "宿營地選擇何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "遠離撒毒或傳染病地區", "B": "有足夠的空間及進出單", "C": "遠離撒毒及傳染病地區", "D": "要有足夠水源"}, "ans": "B"}, {"id": 298, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "宿營地之設施通常包含以下何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "露營設備", "B": "飲水及衛生設施、廁所之挖掘", "C": "偽裝與隱蔽", "D": "砲陣地"}, "ans": "D"}, {"id": 299, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "陸軍反登陸作戰指導之基本概念何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "獨立守備", "B": "戰區擊滅", "C": "灘岸決勝", "D": "連續反擊"}, "ans": "B"}, {"id": 300, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "反登陸作戰依「量地用兵」原則，區分為幾種地區，何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "重要守備地區", "B": "次要守備地區", "C": "側方警戒地區", "D": "後方警戒地區"}, "ans": "D"}, {"id": 301, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "行軍計畫內容應包含何者為非?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "部隊之機動編組", "B": "行軍之方式", "C": "部隊之集結與運輸工具之分配", "D": "行軍開始或通過出發點之時間"}, "ans": "A"}, {"id": 302, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "下列何者不為伍(班)哨配制方法?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "同時配置", "B": "逐次配置", "C": "隨機配置", "D": "混合配置"}, "ans": "C"}, {"id": 303, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "主力將用於右翼時?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "前三角", "B": "後三角", "C": "右三角", "D": "左斜三角"}, "ans": "C"}, {"id": 304, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "敵情不明瞭時應採用何種隊行?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "前三角", "B": "後三角", "C": "右三角", "D": "左斜三角"}, "ans": "B"}, {"id": 305, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "三角形防禦之精神與特點下列何者正確《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "面面可以制敵", "B": "可相互支援", "C": "可機動策應", "D": "以上皆是"}, "ans": "D"}, {"id": 306, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "敵情明瞭時應採用何種隊行(1)前三角(2)後三角(3)右三角(4)左斜三角。《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "前三角", "B": "後三角", "C": "右三角", "D": "左斜三角"}, "ans": "A"}, {"id": 307, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排哨通常由前哨連派遣，並配以支援武器，在連哨支援距離內之地形要點或交通要道上擔任警戒，其距離約(?)公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "100-200", "B": "300-400", "C": "400-600", "D": "800-1200公尺"}, "ans": "C"}, {"id": 308, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "排哨如由營直接派遣時，則為獨立排哨，其距離約(?)公尺《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "250-500", "B": "400-1000", "C": "1000-1200", "D": "1200-1600公尺"}, "ans": "B"}, {"id": 309, "diff": "中", "cat": "《?》", "q": "排作戰地區與目標通常由連長指定，夜間較白畫攻擊為小，一次衝鋒即可佔領排攻擊正面以《?》公尺為宜《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "25-50", "B": "80-100", "C": "100~150", "D": "100-200公尺"}, "ans": "D"}, {"id": 310, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "前哨戰鬥與前方之警戒部隊保持密切連繫，如前方無友軍時，應派遣(?)與敵保持接觸《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "搜索兵", "B": "連絡兵", "C": "通信兵", "D": "以上皆非"}, "ans": "A"}, {"id": 311, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "後衛尖兵排戰鬥要領下列何者正確?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "掩護主力脫離", "B": "遲滯敵人之接近", "C": "設置埋伏，以阻擊敵人", "D": "以上皆是"}, "ans": "D"}, {"id": 312, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "三角形防禦之使用時機下列何者錯誤?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "叢林、山地、城鎮、村落防禦時", "B": "據點防禦時", "C": "敵前作戰時", "D": "敵情不明時"}, "ans": "D"}, {"id": 313, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "於(?)中，步兵連可能為營任警戒部隊，前方防禦部隊或預備隊之一部《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "機動防禦", "B": "陣地防禦", "C": "急迫防禦", "D": "逐次抵抗"}, "ans": "B"}, {"id": 314, "diff": "中", "cat": "《陸軍機械化步兵排、班作戰教範》", "q": "擴張戰果之目的，為何?《陸軍機械化步兵排、班作戰教範》", "opts": {"A": "包圍敵人", "B": "與敵保持接觸", "C": "攻佔敵後方深遠目標", "D": "以上皆是"}, "ans": "A"}, {"id": 315, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰之特性，下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "奇襲作用", "B": "主動與攻勢", "C": "機動與彈性", "D": "獨立作戰"}, "ans": "D"}, {"id": 316, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "兩棲佯動之目的，下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "建立我後方指揮所", "B": "包括攻擊準備與支援射擊，或佯艦岸運動之實施", "C": "心理作戰作用", "D": "欺騙與眩惑敵軍"}, "ans": "A"}, {"id": 317, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰終止時機為何?《聯合兩棲作戰教則》", "opts": {"A": "登陸部隊業已攻佔並鞏固灘頭，或已達成初動訓令所指定之任務。", "B": "足夠之作戰與支援部隊，業已部署於岸上，可以掩護後續作戰所需部隊、裝備與補給品之繼續安全登陸", "C": "建岸上已建立指揮、通信及火力支援協調機構等設施", "D": "以上皆是"}, "ans": "D"}, {"id": 318, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "基本決心通常包括下列事項，何者為非?《聯合兩棲作戰教則》", "opts": {"A": "登陸部隊任務之決心", "B": "灘頭之決定", "C": "登陸海灘及直昇機著陸區之選擇", "D": "攻擊載具"}, "ans": "D"}, {"id": 319, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "灘頭幅員範圍視登陸部隊大小及所選定登陸地區之地形狀況而定，通常其縱深為(?)，使守軍之中型砲兵不能有效妨礙海灘後續登陸部隊與補給品之登陸?《聯合兩棲作戰教則》", "opts": {"A": "1至8公里", "B": "8至16公里", "C": "16至24公里", "D": "24至32公里"}, "ans": "C"}, {"id": 320, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸海灘選擇應考慮因素與應具條件?《聯合兩棲作戰教則》", "opts": {"A": "交通設施包括公路、鐵路及水路之適用程度", "B": "海灘之通行性", "C": "補給品及裝備登陸之能量", "D": "以上皆是"}, "ans": "D"}, {"id": 321, "diff": "中", "cat": "《海軍登陸部隊作戰教則》", "q": "三角洲為何種海岸線?《海軍登陸部隊作戰教則》", "opts": {"A": "凸形", "B": "凹形", "C": "彎曲型", "D": "直線形"}, "ans": "A"}, {"id": 322, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊作戰特性為何?何者為非?《聯合兩棲作戰教則》", "opts": {"A": "計畫內容必須周密詳盡", "B": "具有奇襲性", "C": "戰力前後分離", "D": "必須由海軍與空中兵力支援"}, "ans": "C"}, {"id": 323, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊作戰限制為何?何者為非?《聯合兩棲作戰教則》", "opts": {"A": "戰力自最初零點開始", "B": "易受不良之天候、海象、海岸性質及水文狀況影響", "C": "程序複雜、協調不易，常有敵情變化及洩密之疑慮", "D": "後勤支援需求龐大"}, "ans": "A"}, {"id": 324, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊作戰程序為何?A向目標區移動 B裝載 C作戰終止 D計畫作為 E突擊及灘頭鞏固 F預演，請選處正確順序為何?《聯合兩棲作戰教則》", "opts": {"A": "ABCDEF", "B": "BDACEF", "C": "DBFAEC", "D": "DBAFCE"}, "ans": "C"}, {"id": 325, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰類型區分為何?何者為非?《聯合兩棲作戰教則》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "兩棲佯動"}, "ans": "D"}, {"id": 326, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "為兩棲攻略與佔領，包括登陸部隊與海空軍之聯合行動，向敵岸突擊登陸及鞏固灘頭之兩大特質為聯合兩棲作戰何種類型?《聯合兩棲作戰教則》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "以上皆非"}, "ans": "A"}, {"id": 327, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰次要類型區分為何?何者為非?《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲突擊", "C": "兩棲襲擊", "D": "兩棲佯動"}, "ans": "B"}, {"id": 328, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "乃自海上登陸敵岸，對某一目標迅速侵入，或暫時佔領，隨後依預定計畫以行撤退。為何種作戰?《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "B"}, {"id": 329, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "此種佯動包含向一海灘或一著陸區行接敵運動之佯登陸。為何種作戰?《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "C"}, {"id": 330, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "以欺騙敵人為目的而實施之作戰，故意炫耀威力，以期誘敵採取對其本身不利之行動。《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "C"}, {"id": 331, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "係利用海軍艦艇自敵海岸經由海上撤退部隊，其目的在撤回部隊。為何種作戰?《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "A"}, {"id": 332, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "為乘敵於我岸登陸後，在其立足未穩之際，運用我海空軍及裝載於船艦之登陸部隊(陸軍或陸戰隊)經由海上向敵登陸地區後方或側翼，所實施之登陸作戰?《聯合兩棲作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "D"}, {"id": 333, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "係在主登陸作戰直前，同時或其後，使用相當兵力，在主登陸之鄰近地域，實施突擊登陸，以策應或支援主登陸而在目標區實施之作戰?《聯合兩棲作戰教則》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "以上皆非"}, "ans": "C"}, {"id": 334, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰登陸部隊作戰終止時機為何?《聯合兩棲作戰教則》", "opts": {"A": "登陸部隊已攻占並鞏固灘頭陣地(FBHL)", "B": "指揮、通信及火力支援協調機構岸上已建立", "C": "登陸部隊指揮官，自認足能擔負後續作戰之責任", "D": "以上皆是"}, "ans": "D"}, {"id": 335, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸位置之一部或全部，用為登陸部隊登陸之海灘，通常適合於一個登陸加強營之使用為?《聯合兩棲作戰教則》", "opts": {"A": "登陸海灘", "B": "登陸位置", "C": "顏色海灘", "D": "顏色編號海灘"}, "ans": "A"}, {"id": 336, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "顏色海灘適於何種單位登陸?《聯合兩棲作戰教則》", "opts": {"A": "一個登陸加強旅(團)", "B": "一個登陸加強營", "C": "一個登陸加強連", "D": "以上皆非"}, "ans": "A"}, {"id": 337, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊依全般作戰構想及整體戰力考量區分為?《聯合兩棲作戰教則》", "opts": {"A": "基本戰術編組", "B": "登陸編組", "C": "裝載編組", "D": "以上皆是"}, "ans": "D"}, {"id": 338, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊為實施突擊登陸所採取的特定編組，分表定舟波，待命舟波，非表定單位及小艇裝載編組等均為?《聯合兩棲作戰教則》", "opts": {"A": "基本戰術編組", "B": "登陸編組", "C": "裝載編組", "D": "以上皆非"}, "ans": "B"}, {"id": 339, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "灘頭為敵海岸之一特定區域，此一區域攻佔並確實掌握後，可保障登陸部隊之後續部隊、裝備、補給品繼續登陸。灘頭須具有相當的空間，以供兵力運用，海灘支援區之開設，以利執行岸上作戰《聯合兩棲作戰教則》", "opts": {"A": "登陸位置", "B": "登陸地區", "C": "登陸海灘", "D": "灘頭"}, "ans": "D"}, {"id": 340, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "乃供一登陸加強營或其同等單位，在突擊登陸時，所需要可用海灘線之一部?《聯合兩棲作戰教則》", "opts": {"A": "登陸位置", "B": "登陸地區", "C": "登陸海灘", "D": "灘頭"}, "ans": "C"}, {"id": 341, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "可供一聯合兩棲特遣部隊或攻擊支隊，實施登陸作戰之地區?《聯合兩棲作戰教則》", "opts": {"A": "登陸位置", "B": "登陸地區", "C": "登陸海灘", "D": "灘頭"}, "ans": "B"}, {"id": 342, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "為一連續不斷海岸線之一片段，可供部隊、裝備、及補給品，經由水面運輸而登陸之位置?《聯合兩棲作戰教則》", "opts": {"A": "登陸位置", "B": "登陸地區", "C": "登陸海灘", "D": "灘頭"}, "ans": "A"}, {"id": 343, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "預想作戰可能發生之意外狀況，將使原計畫之實施，遭受阻礙，對原計畫作必要修改而完成之計畫，謂之?《聯合兩棲作戰教則》", "opts": {"A": "作戰計畫", "B": "裝載計畫", "C": "行政計畫", "D": "備用計畫"}, "ans": "D"}, {"id": 344, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合兩棲作戰預演之目的?《聯合兩棲作戰教則》", "opts": {"A": "計畫之適切性並促進各部隊對計畫之熟練性", "B": "各細部行動對時間之配合", "C": "各參加部隊之戰備程度及通信電子措施之測驗", "D": "以上皆是"}, "ans": "D"}, {"id": 345, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "行軍間搜索區分何者為非?《聯合兩棲作戰教則》", "opts": {"A": "道路搜索", "B": "城鎮搜索", "C": "區域搜索", "D": "特定地區之搜索"}, "ans": "B"}, {"id": 346, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "宿營方式何者為非?《聯合兩棲作戰教則》", "opts": {"A": "半露營", "B": "露營", "C": "村落露營", "D": "舍營"}, "ans": "A"}, {"id": 347, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "防空作戰管制特性何者為非?《聯合兩棲作戰教則》", "opts": {"A": "周密性", "B": "整體性", "C": "協調性", "D": "穩定性"}, "ans": "C"}, {"id": 348, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "轉進計畫主要內容何者為非?《聯合兩棲作戰教則》", "opts": {"A": "轉進順序", "B": "警戒掩護", "C": "指揮掌握", "D": "部隊集結"}, "ans": "D"}, {"id": 349, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "後勤支援一般原則何者為非?《聯合兩棲作戰教則》", "opts": {"A": "後勤為先", "B": "決心基礎", "C": "先期整備", "D": "運輸安全"}, "ans": "B"}, {"id": 350, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "指揮機構區分包何者為非?《聯合兩棲作戰教則》", "opts": {"A": "陸軍戰略指揮機構", "B": "野戰戰略指揮機構", "C": "戰術指揮機構", "D": "戰鬥指揮機構"}, "ans": "D"}, {"id": 351, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "下列何者是攻擊隊形之考慮因素?《聯合兩棲作戰教則》", "opts": {"A": "天氣", "B": "任務", "C": "敵情", "D": "地形"}, "ans": "A"}, {"id": 352, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈有效射程為何?《聯合兩棲作戰教則》", "opts": {"A": "3500", "B": "3750", "C": "4000", "D": "4250"}, "ans": "B"}, {"id": 353, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈配合各種附件可架設於多種載具上實施射擊，以下何者為非?《聯合兩棲作戰教則》", "opts": {"A": "甲車", "B": "悍馬車", "C": "人員", "D": "直昇機"}, "ans": "C"}, {"id": 354, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈射擊一千公尺目標所需飛行時間為何?《聯合兩棲作戰教則》", "opts": {"A": "3.9秒", "B": "4.9秒", "C": "5.9秒", "D": "6.9秒"}, "ans": "A"}, {"id": 355, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "海上機動期間須實施那些作為?《聯合兩棲作戰教則》", "opts": {"A": "通信保密", "B": "體能鍛鍊", "C": "保養", "D": "部隊福利"}, "ans": "D"}, {"id": 356, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "砲兵艦岸運動其正常之登陸順序何者為非?《聯合兩棲作戰教則》", "opts": {"A": "觀測及連絡組", "B": "偵查組", "C": "戰砲隊", "D": "計算組"}, "ans": "B"}, {"id": 357, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "聯合防空類型區分何者為非?《聯合兩棲作戰教則》", "opts": {"A": "聯合防空", "B": "地區防空", "C": "要塞(地、港)防空", "D": "野戰防空"}, "ans": "B"}, {"id": 358, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "防空防護目標分類何者為非?《聯合兩棲作戰教則》", "opts": {"A": "政治目標", "B": "經濟目標", "C": "宗教目標", "D": "心理目標"}, "ans": "C"}, {"id": 359, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "偵檢小組到達作業基點之處置要領下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "選擇適當位置偵查", "B": "偵察程區(污染區)", "C": "選定進入污染區位置", "D": "以上皆非"}, "ans": "B"}, {"id": 360, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "向受支援單位報到時，應協調事項下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "敵情及當時狀況，並協調作業時之警戒、支援及掩護", "B": "敵佈毒時間", "C": "人員毒傷之症狀", "D": "毒區概略位置"}, "ans": "C"}, {"id": 361, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "輕消器使用後之注意事項下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "拆卸管路時，需確定各出水閥已關閉以避免殘留藥劑或熱水洩出，造成人員傷害", "B": "長途搬運前先將汽油汲出，並將燃油閥關閉，以確保安全", "C": "裝備不使用時應拆卸管路，以避免遭無關人員任意操作", "D": "裝備不使用時應將電瓶取下，逕送充電室充電"}, "ans": "C"}, {"id": 362, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "防禦陣地中工事構築與陣地偽裝如何進行?《聯合兩棲作戰教則》", "opts": {"A": "工事構築先", "B": "同時", "C": "陣地偽裝先", "D": "皆不做"}, "ans": "B"}, {"id": 363, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "夜間未配發夜視瞄準裝置之直射武器，以水平射擊及依托射擊為主，其射擊位置以選在地平面為宜，射距標定在?公尺內。《聯合兩棲作戰教則》", "opts": {"A": "400公尺", "B": "300公尺", "C": "200公尺", "D": "100公尺"}, "ans": "C"}, {"id": 364, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "防禦地區區分何者為非?《聯合兩棲作戰教則》", "opts": {"A": "側方警戒地區", "B": "警戒地區", "C": "前方防禦地區", "D": "後方防禦地區"}, "ans": "A"}, {"id": 365, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "步兵宿營方式通常為?《聯合兩棲作戰教則》", "opts": {"A": "村落露營", "B": "露營", "C": "舍營", "D": "半舍營"}, "ans": "B"}, {"id": 366, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "攻擊方式區分何者為非?《聯合兩棲作戰教則》", "opts": {"A": "包圍", "B": "迂迴", "C": "退卻", "D": "正面攻擊"}, "ans": "C"}, {"id": 367, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "最易擊滅者，其條件何者為非?《聯合兩棲作戰教則》", "opts": {"A": "優勢作為容易", "B": "地形有利統合戰力發揮", "C": "敵增援、脫離困難", "D": "拘束與打擊強力"}, "ans": "D"}, {"id": 368, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "追擊階段之區分何者為非?《聯合兩棲作戰教則》", "opts": {"A": "戰場追擊", "B": "縱隊追擊", "C": "戰場追擊或縱隊追擊", "D": "橫隊追擊"}, "ans": "D"}, {"id": 369, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "排攻擊隊形何者為非?《聯合兩棲作戰教則》", "opts": {"A": "縱隊", "B": "橫隊", "C": "方隊", "D": "梯隊"}, "ans": "C"}, {"id": 370, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "行軍中之遭遇戰，通常區分為何者為非?《聯合兩棲作戰教則》", "opts": {"A": "分進", "B": "追擊", "C": "展開", "D": "攻擊"}, "ans": "B"}, {"id": 371, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "防禦一般要領何者為非?《聯合兩棲作戰教則》", "opts": {"A": "善用諜報人員", "B": "爭取主動", "C": "形成重點", "D": "縱深配置"}, "ans": "A"}, {"id": 372, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "攻擊目標選擇考慮事項不包括何者?《聯合兩棲作戰教則》", "opts": {"A": "擊滅後，足以左右戰局者", "B": "對我危害最大者", "C": "最易擊滅者", "D": "可發揚我軍威者"}, "ans": "D"}, {"id": 373, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "兩棲逆登陸作戰之目的，下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "殲滅犯敵兩棲攻勢，摧毀敵增援主力作戰", "B": "殲滅敵軍", "C": "規復某一要地或設施", "D": "以上皆非"}, "ans": "C"}, {"id": 374, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "輔助登陸作戰之目的，何者為是?《聯合兩棲作戰教則》", "opts": {"A": "攻佔一重要陣地或設施，以支援主登陸", "B": "攻略一重要地區，免為敵人用以抗拒我之主登陸作戰", "C": "實施欺騙，以誘敵採用有利於我之主登陸行動", "D": "以上皆是"}, "ans": "D"}, {"id": 375, "diff": "中", "cat": "《聯合兩棲作戰教則》", "q": "登陸部隊任務決定應考慮因素，何者為非?《聯合兩棲作戰教則》", "opts": {"A": "兩棲目標", "B": "可使用部隊", "C": "地形", "D": "天候"}, "ans": "D"}, {"id": 376, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "立即攻擊，可由行軍狀態，亦可自集結地區，或其他各種狀況下實施之，其時機下列何者有誤?《步兵排、班訓練教範》", "opts": {"A": "能奇襲敵人時", "B": "敵顯示劣勢時", "C": "敵正處於困境或混亂時", "D": "為迫使敵有充分準備時"}, "ans": "D"}, {"id": 377, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "排攻擊前進中如敵砲火密集，而我支援火力不能有效制壓時，其前進方法下列何者正確?《步兵排、班訓練教範》", "opts": {"A": "繞越通過", "B": "乘敵砲火間斷全排快跑通過", "C": "分班躍進", "D": "以上皆是"}, "ans": "D"}, {"id": 378, "diff": "中", "cat": "《步兵排、班訓練教範》", "q": "排在攻擊準備位置，應完成下列事項何者有誤?《步兵排、班訓練教範》", "opts": {"A": "疏散掩蔽，最後檢查與協調", "B": "不斷觀察敵情，注意警戒", "C": "與營長保持密切連繫", "D": "與連長與友軍保持密切連繫"}, "ans": "B"}, {"id": 379, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "驃悍精神何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "猛", "B": "衝", "C": "忍", "D": "以上皆是"}, "ans": "D"}, {"id": 380, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "距離測量之測量要領為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "先求正確，在求熟練，反覆實施", "B": "避免使用通視不良之處", "C": "要認清天候陰、晴、明、暗、薄霧及目標背景等因素，可能產生之誤差", "D": "以上皆是"}, "ans": "D"}, {"id": 381, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "單兵在戰場上通常以(?)為主?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "步測", "B": "繩測", "C": "目測", "D": "器械測"}, "ans": "C"}, {"id": 382, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "影響目視的因素為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "背向太陽或雨後晴朗", "B": "陰天、濃霧、始曉、終昏、夜間、森林、沼澤、狹長地帶", "C": "臥倒時", "D": "以上皆是"}, "ans": "D"}, {"id": 383, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "對固定目標偵察，必須作到?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "尋找目標的位置", "B": "記憶目標的位置", "C": "測量自己至目標間的距離", "D": "以上皆是"}, "ans": "D"}, {"id": 384, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "通常就地測量(?)公尺正確距離景況告知士兵，使其獲得印象後再從事測量?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "50", "B": "100", "C": "150", "D": "200"}, "ans": "B"}, {"id": 385, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "偽裝要領為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "應充分利用天然隱蔽及陰影", "B": "變更偽裝物之型態、陰影、線條及顏色", "C": "構築工事時，不應同時實施偽裝", "D": "使用天然材料以行偽裝時，應注意"}, "ans": "C"}, {"id": 386, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "偽裝、隱蔽與掩蔽及欺敵之意義何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "偽裝是利用天然或人工材料之形象及設施與環境配合", "B": "隱蔽是利用地形、地物隱匿與遮蔽，求得自己位置，使敵不易偵測我所在", "C": "隱蔽乃利用地形、地物或人工設施隱匿與遮蔽，求得自己位置，使敵不易偵測我所在", "D": "欺敵利用各種方法與手段，眩惑敵人，造成敵判斷錯誤，以利我任務之遂行"}, "ans": "C"}, {"id": 387, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "掩蔽要領對敵直射兵器的掩蔽，以利用等(?)最為有效?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "土坑", "B": "壕溝", "C": "建築物", "D": "以上皆是"}, "ans": "D"}, {"id": 388, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "欺敵目的何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "藉偽行動或偽設施欺騙敵人", "B": "誘敵判斷錯誤或鬆懈其警覺心", "C": "增加我奇襲之機會", "D": "以上皆非"}, "ans": "D"}, {"id": 389, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "近接戰鬥何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "僅有幹部要有固守陣地的信心與決心", "B": "敵人突入我陣地時，發揮近戰技能，刀彈並用殲滅敵人", "C": "實施最後防護射擊，摧毀敵人衝鋒", "D": "隨時準備猛烈射擊，以敵人"}, "ans": "A"}, {"id": 390, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "伍哨監視正面：依天候地形與敵情因素而定，通常約為(?)公尺，行交叉重疊監視。《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "100-150公尺", "B": "150~200公尺", "C": "200-250公尺", "D": "100-200公尺"}, "ans": "B"}, {"id": 391, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "反裝甲武器及榴彈槍主陣地要素為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "位於較低不透空，並避免聲音吵雜之處", "B": "聯絡支援及進出方便之處", "C": "通常位於道路兩側、村落、隘路前方及森林前端、橋梁後方綠蔭之處", "D": "以上皆非"}, "ans": "D"}, {"id": 392, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "哨位置選定夜間何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "遮蔽良好，進出方便", "B": "必要時可位於各種障礙物後方或側方", "C": "能隱蔽火焰，並不致危害友軍", "D": "以上皆是"}, "ans": "D"}, {"id": 393, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "射擊陣地之構築要領何者為非?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "四面應戰", "B": "位於天然流水線上", "C": "能發揮低伸彈道", "D": "小而堅"}, "ans": "B"}, {"id": 394, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "恢復陣地與整頓之實施要領為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "派出警戒", "B": "整修工事及阻絕", "C": "處理俘虜及戰利品", "D": "以上皆是"}, "ans": "D"}, {"id": 395, "diff": "中", "cat": "《海軍陸戰隊步兵單兵、伍、班、排手冊》", "q": "伍哨報告內容為何?《海軍陸戰隊步兵單兵、伍、班、排手冊》", "opts": {"A": "狀況緊急時以射擊代替報告", "B": "發生什麼狀況", "C": "由巡查、搜索代為報告", "D": "換班後歸還報告"}, "ans": "B"}, {"id": 396, "diff": "中", "cat": "《國軍文書檔案作業手冊》", "q": "如有具體作法或要求，無法在「主旨」內簡述時用(?)列舉，使受文者領會「如何」做之細節?《國軍文書檔案作業手冊》", "opts": {"A": "說明", "B": "辦法", "C": "主旨", "D": "以上皆是"}, "ans": "A"}, {"id": 397, "diff": "中", "cat": "《國軍文書檔案作業手冊》", "q": "「令」「呈」「函」的結構，原則上採「主旨」「說明」「辦法」三段式，那一段為每一公文所必須具備，其餘二段可視案情繁簡，適宜活用或省略?《國軍文書檔案作業手冊》", "opts": {"A": "說明", "B": "主旨", "C": "辦法", "D": "以上皆是"}, "ans": "C"}, {"id": 398, "diff": "中", "cat": "《國軍文書檔案作業手冊》", "q": "應將公告事件之原由敘明，引據有關法規及條文名稱或機關來函，非必要不敘來文日期、字號?《國軍文書檔案作業手冊》", "opts": {"A": "依據", "B": "主旨", "C": "公告事項", "D": "以上皆是"}, "ans": "B"}, {"id": 399, "diff": "中", "cat": "《國軍文書檔案作業手冊》", "q": "下列何者不是「函」的使用時機?《國軍文書檔案作業手冊》", "opts": {"A": "於公務未決階段需要協商、徵詢意見或通報時使用", "B": "同級單位或不相隸屬機關間行文時使用", "C": "對民眾有所通知、答覆時使用", "D": "以上皆是"}, "ans": "C"}, {"id": 400, "diff": "中", "cat": "《國軍文書檔案作業手冊》", "q": "隨同公文所附之文件或物件均稱為何者?《國軍文書檔案作業手冊》", "opts": {"A": "副本", "B": "附件", "C": "影本", "D": "以上皆是"}, "ans": "B"}, {"id": 401, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "「兵棋推演」程序係依據敵(我)軍作戰階段劃分，分別就敵(我)各項行動方研中，預擬之各個「決心點」的作為，逐一運分何種程序進行推預?《陸軍指參作業程序教範》", "opts": {"A": "行動一反應一反制", "B": "反應一反制一行動", "C": "反制一行動一反應", "D": "以上皆是"}, "ans": "A"}, {"id": 402, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "預演的型式何者為是?《陸軍指參作業程序教範》", "opts": {"A": "沙盤預演", "B": "圖上預演", "C": "實兵預演", "D": "以上皆是"}, "ans": "D"}, {"id": 403, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "「戰場情報準備」作業步驟?《陸軍指參作業程序教範》", "opts": {"A": "戰場空間界定", "B": "作戰地區分析", "C": "敵軍威脅評估", "D": "以上皆是"}, "ans": "D"}, {"id": 404, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "作戰地區分析指常將作戰地區之何者納入分析，何者為非?《陸軍指參作業程序教範》", "opts": {"A": "天氣", "B": "地形", "C": "民心", "D": "心理"}, "ans": "C"}, {"id": 405, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "觀測與射擊分析可獲致以下結果?《陸軍指參作業程序教範》", "opts": {"A": "可能接戰地區、火制區或殲敵地區", "B": "可運用為建構陣地、工事、阻絕、後勤設施及集結、宿營等位置", "C": "可能暴露於敵火之地區", "D": "以上皆是"}, "ans": "D"}, {"id": 406, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "地形要分之選定為何?《陸軍指參作業程序教範》", "opts": {"A": "能分揚火力，以掩護障礙之地形", "B": "足以影響部指揮、管制與預備隊運用之重要交通樞紐", "C": "良好射界", "D": "以上皆是"}, "ans": "D"}, {"id": 407, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "分析接近路線時，按照下列步驟分項進行，何者為非?《陸軍指參作業程序教範》", "opts": {"A": "標示機動", "B": "評估接近路線", "C": "賦予各接近路線優先順序", "D": "以上皆非"}, "ans": "C"}, {"id": 408, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "敵軍威脅評估係在分析何者?《陸軍指參作業程序教範》", "opts": {"A": "敵軍編裝能力", "B": "敵軍準則運用", "C": "敵軍慣用之戰術戰法", "D": "以上皆是"}, "ans": "D"}, {"id": 409, "diff": "難", "cat": "《陸軍指參作業程序教範》", "q": "高價值目標通常可區分為?類《陸軍指參作業程序教範》", "opts": {"A": "12", "B": "13", "C": "14", "D": "15"}, "ans": "B"}, {"id": 410, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "攻擊發起線附近之海上區域，以供載有突擊部隊岸上作戰，初期所需補給品之登陸小艇與兩棲車輛待命之用《海軍登陸部隊作戰教則》", "opts": {"A": "小艇航道", "B": "浮游堆積站", "C": "兩棲車輛泛水區", "D": "轉載線"}, "ans": "B"}, {"id": 411, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "在接近海岸之海上，指定一條概略與登陸海灘平行之線，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "攻擊發起線", "B": "小艇航道", "C": "接敵航道", "D": "轉載線"}, "ans": "A"}, {"id": 412, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "為登陸部隊便於裝載、海上運動、及目標區下卸作業之臨時性編組謂之《海軍登陸部隊作戰教則》", "opts": {"A": "基本戰術編組", "B": "登陸編組", "C": "裝載編組", "D": "突擊編組"}, "ans": "C"}, {"id": 413, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非先期作戰時預摧毀目標區敵軍之防衛設施《海軍登陸部隊作戰教則》", "opts": {"A": "重要工事", "B": "戰車", "C": "砲兵陣地", "D": "飛彈發射基地"}, "ans": "B"}, {"id": 414, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰終止時機，應具備下列條件《海軍登陸部隊作戰教則》", "opts": {"A": "登陸部隊業已攻佔並鞏固灘頭", "B": "指揮、通信協調機構等岸上已建立及火力支援設施", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 415, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "補助登陸作戰之目的《海軍登陸部隊作戰教則》", "opts": {"A": "攻佔一重要陣地或設施，以支援主登陸", "B": "攻略一重要地區，免為敵人用以抗拒我之主登陸作戰", "C": "實施欺騙，以誘敵採用有利於我之主登陸行動", "D": "以上皆是"}, "ans": "D"}, {"id": 416, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "因應狀況需要，對登陸我岸之敵，派遣兩棲地面部隊，經由海上，於敵登陸之海灘或其附近登陸，以行逆襲，並配合爾後主力作戰，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "逆登陸作戰"}, "ans": "D"}, {"id": 417, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "在主登陸作戰之直前、同時或其後，使用相當兵力，在主登陸之臨近地域，實施突擊登陸，以策應或支援主登陸作戰《海軍登陸部隊作戰教則》", "opts": {"A": "主要登陸", "B": "次要登陸", "C": "輔助登陸", "D": "支援登陸"}, "ans": "C"}, {"id": 418, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非聯合兩棲作戰之次要類型《海軍登陸部隊作戰教則》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "在登陸作戰"}, "ans": "D"}, {"id": 419, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "為支援或策應主作戰方面決定性之作戰行動，諸如截斷敵人補給線為何種聯合兩棲作戰《海軍登陸部隊作戰教則》", "opts": {"A": "戰略性", "B": "戰術性", "C": "戰技性", "D": "戰鬥性"}, "ans": "B"}, {"id": 420, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "次要類型聯合兩棲作戰適用之時機《海軍登陸部隊作戰教則》", "opts": {"A": "海、空軍前進基地之建立", "B": "摧毀敵之重要軍事設施", "C": "攻略免資敵用之重要地區", "D": "攻略重要陣地，以支援主登陸"}, "ans": "B"}, {"id": 421, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰支援作戰之目的為何《海軍登陸部隊作戰教則》", "opts": {"A": "孤立目標地區", "B": "阻止敵軍增援與補給", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 422, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "補助登陸之作戰目標，通常選擇敵之《海軍登陸部隊作戰教則》", "opts": {"A": "砲兵陣地", "B": "輪車", "C": "甲車", "D": "連兵舍"}, "ans": "A"}, {"id": 423, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者屬聯合兩棲作戰範圍《海軍登陸部隊作戰教則》", "opts": {"A": "河川作戰", "B": "渡河作戰", "C": "水上運補作戰", "D": "以上皆非"}, "ans": "D"}, {"id": 424, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰，為一(?)部隊之型態《海軍登陸部隊作戰教則》", "opts": {"A": "1個", "B": "2個", "C": "3個", "D": "聯合"}, "ans": "D"}, {"id": 425, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲特遣部隊編組通常包括《海軍登陸部隊作戰教則》", "opts": {"A": "海軍", "B": "陸戰隊或陸軍", "C": "空軍", "D": "以上皆是"}, "ans": "D"}, {"id": 426, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非聯合兩棲作戰之組織原則《海軍登陸部隊作戰教則》", "opts": {"A": "節約兵力", "B": "節約火力", "C": "任務組織", "D": "平行指揮"}, "ans": "C"}, {"id": 427, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰之指導方式為何《海軍登陸部隊作戰教則》", "opts": {"A": "統一指揮", "B": "獨立指揮", "C": "平行指揮", "D": "分開指揮"}, "ans": "A"}, {"id": 428, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非先遣部隊之編組《海軍登陸部隊作戰教則》", "opts": {"A": "火力支援支隊", "B": "警衛支隊", "C": "佯動支隊", "D": "屏衛支隊"}, "ans": "D"}, {"id": 429, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "遂行聯合兩棲作戰之先決條件《海軍登陸部隊作戰教則》", "opts": {"A": "訓令", "B": "綱要計畫", "C": "作戰計畫", "D": "以上皆是"}, "ans": "D"}, {"id": 430, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "目的在使詳細計畫作為，能在密切協調合作下進行為何種決心《海軍登陸部隊作戰教則》", "opts": {"A": "督導", "B": "指導", "C": "作戰指揮", "D": "基本"}, "ans": "A"}, {"id": 431, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "適時適切之(?)，為遂行聯合兩棲作戰計畫作為之先決條件《海軍登陸部隊作戰教則》", "opts": {"A": "作戰目標", "B": "情報", "C": "管制", "D": "後勤"}, "ans": "B"}, {"id": 432, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "何者非登陸部隊任務決定應考慮因素《海軍登陸部隊作戰教則》", "opts": {"A": "可使用部隊", "B": "地形", "C": "敵情", "D": "以上皆是"}, "ans": "B"}, {"id": 433, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "將部隊、裝備及各類補給品及物資，作橫方向之積載，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "水平積載", "B": "垂直積載", "C": "下層積載", "D": "以上皆是"}, "ans": "A"}, {"id": 434, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "登陸海灘變更計畫之因素《海軍登陸部隊作戰教則》", "opts": {"A": "天候不良", "B": "激浪", "C": "海灘形狀之改變", "D": "以上皆是"}, "ans": "C"}, {"id": 435, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "為一連續不斷海岸線之一片段，可供部隊、裝備及補給品，經由水面運輸而登陸之位置，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "登陸位置", "B": "登陸地區", "C": "海灘", "D": "灘頭"}, "ans": "B"}, {"id": 436, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "調配整備階段，戰備集運執行機構之責任為《海軍登陸部隊作戰教則》", "opts": {"A": "港口與海灘之整備", "B": "各類補給設施之開設與作業", "C": "以上皆是", "D": "以上皆非"}, "ans": "B"}, {"id": 437, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "自登陸海灘向海上延伸至攻擊發起線之海上區域，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "攻擊發起線", "B": "小艇航道", "C": "接敵航道", "D": "轉載線"}, "ans": "B"}, {"id": 438, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "登陸海灘選擇應考慮因素《海軍登陸部隊作戰教則》", "opts": {"A": "海灘之通行性", "B": "海灘障礙物", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 439, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "登陸部隊之編組《海軍登陸部隊作戰教則》", "opts": {"A": "基本戰術編組", "B": "登陸編組", "C": "裝載編組", "D": "以上皆是"}, "ans": "D"}, {"id": 440, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "防衛作戰特性為《海軍登陸部隊作戰教則》", "opts": {"A": "主動性、獨立性、總體性、速決性、殲滅性", "B": "被動性、獨立性、總體性、速決性、殲滅性", "C": "主動性、單純性、依賴性、多元性、鈍重性、分離性", "D": "主動性、複雜性、依賴性、多元性、鈍重性、分離性"}, "ans": "C"}, {"id": 441, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非「聯合兩棲作戰」之限制《海軍登陸部隊作戰教則》", "opts": {"A": "兵力前後分離", "B": "自然力限制", "C": "計畫作為簡單", "D": "後勤支援困難"}, "ans": "C"}, {"id": 442, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "為使主作戰易於成功，或支援其他作戰之特殊需要而實施之，為何種聯合兩棲作戰類型《海軍登陸部隊作戰教則》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "以上皆非"}, "ans": "B"}, {"id": 443, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "主要類型聯合兩棲作戰適用之時機《海軍登陸部隊作戰教則》", "opts": {"A": "海、空軍前進基地之建立", "B": "摧毀敵之重要軍事設施", "C": "攻略免資敵用之重要地區", "D": "行兩棲撤退"}, "ans": "A"}, {"id": 444, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "係對聯合兩棲特遣部隊所屬艦船之主力，擔任近接掩護，以防敵機及敵水面艦船之攻擊為《海軍登陸部隊作戰教則》", "opts": {"A": "水雷支隊", "B": "近接掩護支隊", "C": "戰術欺敵支隊", "D": "警衛支隊"}, "ans": "B"}, {"id": 445, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "下列何者非先期作戰目標地區預爭取之優勢《海軍登陸部隊作戰教則》", "opts": {"A": "空中", "B": "地面", "C": "海域", "D": "電磁權"}, "ans": "B"}, {"id": 446, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰每一基本決心事項應採何方式逐一檢討《海軍登陸部隊作戰教則》", "opts": {"A": "正序式", "B": "逆序式", "C": "跳躍式", "D": "反覆式"}, "ans": "B"}, {"id": 447, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "聯合兩棲作戰之計畫作為，具有何種特質《海軍登陸部隊作戰教則》", "opts": {"A": "同時計畫", "B": "平行計畫", "C": "詳細計畫", "D": "以上皆是"}, "ans": "D"}, {"id": 448, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "兩棲目標地區中，供一聯合兩棲特遣部隊或攻擊支隊，實施登陸作戰之地區，謂之《海軍登陸部隊作戰教則》", "opts": {"A": "登陸地區", "B": "登陸位置", "C": "灘頭", "D": "海灘"}, "ans": "B"}, {"id": 449, "diff": "難", "cat": "《海軍登陸部隊作戰教則》", "q": "登陸位置指定應考慮因素《海軍登陸部隊作戰教則》", "opts": {"A": "水文狀況", "B": "海上接近路", "C": "登陸海灘", "D": "以上皆是"}, "ans": "D"}, {"id": 450, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "退卻時機何者為非?《聯合兩棲作戰教則》", "opts": {"A": "狀況不利時", "B": "擊退敵軍時", "C": "與敵決戰時", "D": "脫離戰鬥後未與敵接觸時"}, "ans": "D"}, {"id": 451, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "設營隊之任務何者為非?《聯合兩棲作戰教則》", "opts": {"A": "調查民情、瞭解社會環境", "B": "地方組織及民心傾向", "C": "蒐集當地之行政與道路地圖", "D": "調查生態環境"}, "ans": "A"}, {"id": 452, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈之射擊限制何者為非?《聯合兩棲作戰教則》", "opts": {"A": "樹林", "B": "能見度", "C": "高壓電線", "D": "水"}, "ans": "D"}, {"id": 453, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "目前我國未將拖式飛彈架設於載具上實施射擊?《聯合兩棲作戰教則》", "opts": {"A": "甲車", "B": "履帶裝甲車", "C": "悍馬車", "D": "人員"}, "ans": "C"}, {"id": 454, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "飛彈導航儀性經能提昇後，精準度提高之命中率?《聯合兩棲作戰教則》", "opts": {"A": "0.975", "B": "0.95", "C": "0.925", "D": "0.9"}, "ans": "D"}, {"id": 455, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈之越水射程為何?《聯合兩棲作戰教則》", "opts": {"A": "1000公尺", "B": "1100公尺", "C": "1200公尺", "D": "1300公尺"}, "ans": "B"}, {"id": 456, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "拖式飛彈有效穿甲厚度為何?《聯合兩棲作戰教則》", "opts": {"A": "101.54", "B": "102公分", "C": "102.5公分", "D": "103公分"}, "ans": "C"}, {"id": 457, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "野戰砲兵之限制何者為非?《聯合兩棲作戰教則》", "opts": {"A": "易遭敵空中及核子武力之危害", "B": "與敵部隊發生近戰時，難遂行其主要任務且防護能力薄弱", "C": "交通道路不良時，運動困難", "D": "以上皆非"}, "ans": "B"}, {"id": 458, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "砲兵連陣地編成何者為非?《聯合兩棲作戰教則》", "opts": {"A": "預備陣地", "B": "50機槍位置", "C": "停車場", "D": "以上皆非"}, "ans": "C"}, {"id": 459, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "時間餘裕陣地佔領準備要領何者為非?《聯合兩棲作戰教則》", "opts": {"A": "標示連(排)之各", "B": "完成連(排)通信線路架設", "C": "完成指揮所及預備位置之開設", "D": "警戒派遣與部署"}, "ans": "C"}, {"id": 460, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "砲兵連陣地變換方式何者為非?《聯合兩棲作戰教則》", "opts": {"A": "統一變換", "B": "梯次變換", "C": "統一或梯次變換", "D": "掩護變換"}, "ans": "D"}, {"id": 461, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "攻擊時砲兵之戰鬥支援任務何者為非?《聯合兩棲作戰教則》", "opts": {"A": "支援後方部隊戰鬥", "B": "掩護受支援部隊之集結與展開", "C": "實施反火力戰，爭取火力優勢", "D": "互戰鬥全期，以持續不斷之火力支援部隊攻擊"}, "ans": "A"}, {"id": 462, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "93式重型消毒器4部在使用82式消除劑執行任務時，其基本消除作業能量下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "平滑短草面：6,680平方公尺", "B": "矮林面：2,540平方公尺", "C": "碎石平面：1,540平方公尺", "D": "實施及調整部署平面：6,040平方公尺"}, "ans": "B"}, {"id": 463, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "偵消部隊之管制措施下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "污染區出入口之管制", "B": "區域封鎖", "C": "人員管制", "D": "警戒、管制哨"}, "ans": "C"}, {"id": 464, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "偵消部隊二級廠作業編組為何?《聯合兩棲作戰教則》", "opts": {"A": "管制組、輪車(工兵)、武化、通信保養組", "B": "指揮組、輪車(工兵)、武化、通信保養組", "C": "指揮組、輪車(工兵)、武化、油料管制組", "D": "管制組、輪車(履帶)、武化、光學保養組等四個組"}, "ans": "A"}, {"id": 465, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "氣象對消除作業之影響下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "氣溫", "B": "土壤", "C": "溼度與雨量", "D": "異常天氣"}, "ans": "B"}, {"id": 466, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "偵消部隊之偵檢範圍下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "輻射偵測", "B": "植化物戰劑偵檢", "C": "毒化物分析檢驗", "D": "生物戰劑檢測取樣後送"}, "ans": "B"}, {"id": 467, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "請試述M34核生化取樣包之安全規定要領下列何者為非?《聯合兩棲作戰教則》", "opts": {"A": "石油醚應儲存於陰涼處，避免吸入及皮膚，要以清潔劑沖洗", "B": "檢查防護裝備是否完整無破損", "C": "確定生物戰劑取樣盒之瓶是否完整無破裂", "D": "以試紙測驗其酸鹼值"}, "ans": "D"}, {"id": 468, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "TCX-2飲水檢驗盒味覺嗅覺之檢驗要領為何?《聯合兩棲作戰教則》", "opts": {"A": "用嗅覺檢驗疑水有催淚性或氯氣的氣味", "B": "味覺檢驗疑水有刺激味或辣味", "C": "嗅覺或味覺感覺到疑水有戰劑特有的氣味", "D": "以上皆是"}, "ans": "D"}, {"id": 469, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "M256毒劑偵檢包使用後應注意事項何者為非?《聯合兩棲作戰教則》", "opts": {"A": "偵檢片使用時將產生高溫及藥劑蒸氣訓練操作時人員應配戴防護手套，避免藥劑觸及皮膚", "B": "實毒偵檢時應全身消毒，佩戴防護用具", "C": "以上皆是", "D": "以上皆非"}, "ans": "B"}, {"id": 470, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "軍事長途電話依傳遞順序區分為何?《聯合兩棲作戰教則》", "opts": {"A": "閃急、緊急、限即到、普通", "B": "緊急、閃急、限即到、普通", "C": "閃急、限即到、緊急、普通", "D": "閃急、限急、緊急、普急"}, "ans": "A"}, {"id": 471, "diff": "難", "cat": "《聯合兩棲作戰教則》", "q": "毒氣警示方式為何?《聯合兩棲作戰教則》", "opts": {"A": "紅色旗兩臂向左右平舉，而後向下擺，旗子相互交叉搖擺三次，稍停、持續三次為止", "B": "紅色旗兩臂向左右平舉，而後向下擺，旗子相互交叉搖擺兩次，稍停、持續三次為止", "C": "紅色旗兩臂向左右平舉，而後向上舉，旗子相互交叉搖擺三次，稍停、持續三次為止", "D": "紅色旗兩臂向左右平舉，而後向上舉，旗子相互交叉搖擺兩次，稍停、持續三次為止"}, "ans": "C"}, {"id": 472, "diff": "難", "cat": "《協同準則測驗》", "q": "幕運用區分為哪幾種?《協同準則測驗》", "opts": {"A": "隱蔽煙幕、遮蔽煙幕、防護煙幕、信號或標示煙幕、標地煙幕", "B": "矇障煙幕、遮蔽煙幕、防護煙幕、信號或標示煙幕、欺敵煙幕", "C": "隱蔽煙幕、遮蔽煙幕、感擾煙幕、信號或標示煙幕、欺敵煙幕", "D": "曚障煙幕、遮蔽煙幕、防護煙幕、信號或標示煙幕、指示煙幕"}, "ans": "B"}, {"id": 473, "diff": "難", "cat": "《協同準則測驗》", "q": "機動發煙之特性何者為非?《協同準則測驗》", "opts": {"A": "可節約兵力，涵蓋全面範圍", "B": "利於機動目標之掩護", "C": "可因應狀況變化，適時變換陣地", "D": "可快速形成有效煙幕"}, "ans": "A"}, {"id": 474, "diff": "難", "cat": "《協同準則測驗》", "q": "煙幕部隊在防禦準備階段之運用要領何者為非?《協同準則測驗》", "opts": {"A": "掩護障礙設置", "B": "妨礙敵之偵搜", "C": "掩護陣地編組與工事構築", "D": "掩護機動設施與攻擊路線"}, "ans": "D"}, {"id": 475, "diff": "難", "cat": "《協同準則測驗》", "q": "戰時，煙幕運用考量之因素有哪些?《協同準則測驗》", "opts": {"A": "氣流、對流、風向、協同性、距離、消耗性", "B": "天候、對流、制高點、範圍、攻擊距離、擴展性", "C": "氣流、遮蔽、擴散、協同性、縮短距離、易損性", "D": "風速、掩蔽、擴散、上風處、作用距離、增幅性"}, "ans": "C"}, {"id": 476, "diff": "難", "cat": "《協同準則測驗》", "q": "防護射擊係在主陣地帶前緣約?公尺，構成濃密火網地帶。《協同準則測驗》", "opts": {"A": "400公尺", "B": "300公尺", "C": "200公尺", "D": "100公尺"}, "ans": "C"}, {"id": 477, "diff": "難", "cat": "《協同準則測驗》", "q": "宿營地之設施通常包含以下何者為非?《協同準則測驗》", "opts": {"A": "露營設備", "B": "飲水及衛生設施、廁所之挖掘", "C": "偽裝與隱蔽", "D": "砲陣地"}, "ans": "D"}, {"id": 478, "diff": "難", "cat": "《協同準則測驗》", "q": "戰術性電子戰區分哪幾種?《協同準則測驗》", "opts": {"A": "電子戰支援", "B": "電子戰攻擊", "C": "電子戰防護", "D": "以上皆是"}, "ans": "D"}, {"id": 479, "diff": "難", "cat": "《協同準則測驗》", "q": "物力動員內容不包括那一項?《協同準則測驗》", "opts": {"A": "軍事運輸動員", "B": "軍事衛生動員", "C": "軍需物資徵購徵用", "D": "以上皆非"}, "ans": "B"}, {"id": 480, "diff": "難", "cat": "《協同準則測驗》", "q": "影響戰局之手段何者錯誤?《協同準則測驗》", "opts": {"A": "適時將火力重點指向所望地區", "B": "適切使用動員部隊", "C": "速行調整部署", "D": "靈活轉移兵力，以促進戰鬥進展"}, "ans": "B"}, {"id": 481, "diff": "難", "cat": "《協同準則測驗》", "q": "物力調查範圍何者正確?《協同準則測驗》", "opts": {"A": "重要物資", "B": "車輛、工程重機械", "C": "固定設施", "D": "以上皆是"}, "ans": "D"}, {"id": 482, "diff": "難", "cat": "《協同準則測驗》", "q": "人力動員內容不包括那一項?《協同準則測驗》", "opts": {"A": "編實動員", "B": "擴編動員", "C": "物力動員", "D": "輔助軍事勤務動員"}, "ans": "C"}, {"id": 483, "diff": "難", "cat": "《協同準則測驗》", "q": "全民戰力綜合協調會報區分何者錯誤?《協同準則測驗》", "opts": {"A": "台閩全民戰力綜合協調會報", "B": "地區全民戰力綜合協調會報", "C": "直轄市、縣(市)全民戰力綜合協調會報", "D": "以上皆非"}, "ans": "D"}, {"id": 484, "diff": "難", "cat": "《協同準則測驗》", "q": "防空作戰管制特性何者有誤?《協同準則測驗》", "opts": {"A": "穩定性", "B": "周密性", "C": "整體性", "D": "協調性"}, "ans": "A"}, {"id": 485, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "三角洲為何種海岸線?《兩棲基地兵科準則測驗》", "opts": {"A": "凸形", "B": "凹形", "C": "彎曲型", "D": "直線形"}, "ans": "A"}, {"id": 486, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "海岸線之形狀可分為?《兩棲基地兵科準則測驗》", "opts": {"A": "凸形", "B": "凹形", "C": "以上皆是", "D": "以上皆非"}, "ans": "C"}, {"id": 487, "diff": "難", "cat": "《?》", "q": "第一舟波各小艇或兩棲車輛觸及登陸海灘之時間；通常以《?》代表之?《兩棲基地兵科準則測驗》", "opts": {"A": "A", "B": "D", "C": "H", "D": "T"}, "ans": "C"}, {"id": 488, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "登陸部隊作戰特性為何?何者為非?《兩棲基地兵科準則測驗》", "opts": {"A": "計畫內容必須周密詳盡", "B": "具有奇襲性", "C": "戰力前後分離", "D": "必須由海軍與空中兵力支援"}, "ans": "C"}, {"id": 489, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "登陸部隊作戰程序為何?A向目標區移動 B裝載 C作戰終止 D計畫作為 E突擊及灘頭鞏固 F預演，請選處正確順序為何?《兩棲基地兵科準則測驗》", "opts": {"A": "ABCDEF", "B": "BDACEF", "C": "DBFAEC", "D": "DBAFCE"}, "ans": "C"}, {"id": 490, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "聯合兩棲作戰類型區分為何?何者為非?《兩棲基地兵科準則測驗》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "兩棲佯動"}, "ans": "D"}, {"id": 491, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "為兩棲攻略與佔領，包括登陸部隊與海空軍之聯合行動，向敵岸突擊登陸及鞏固灘頭之兩大特質為聯合兩棲作戰何種類型?《兩棲基地兵科準則測驗》", "opts": {"A": "主要類型", "B": "次要類型", "C": "輔助登陸", "D": "以上皆非"}, "ans": "A"}, {"id": 492, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "聯合兩棲作戰次要類型區分為何?何者為非?《兩棲基地兵科準則測驗》", "opts": {"A": "兩棲撤退", "B": "兩棲突擊", "C": "兩棲襲擊", "D": "兩棲佯動"}, "ans": "B"}, {"id": 493, "diff": "難", "cat": "《兩棲基地兵科準則測驗》", "q": "乃自海上登陸敵岸，對某一目標迅速侵入，或暫時佔領，隨後依預定計畫以行撤退。為何種作戰?《兩棲基地兵科準則測驗》", "opts": {"A": "兩棲撤退", "B": "兩棲襲擊", "C": "兩棲佯動", "D": "兩棲逆登陸"}, "ans": "B"}, {"id": 494, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "主旨段以不超過幾個字為原則(含標點符號)?《國軍文書檔案作業手冊》", "opts": {"A": "60字", "B": "80字", "C": "100字", "D": "150字"}, "ans": "D"}, {"id": 495, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "說明與辦法分項條列時，以一條一意為限，全文項目以不超過幾條為原則?《國軍文書檔案作業手冊》", "opts": {"A": "8條", "B": "10條", "C": "12條", "D": "14條"}, "ans": "B"}, {"id": 496, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "核定機密等級為「絕對機密」時，應併予核定其保密期限，依法不得逾?《國軍文書檔案作業手冊》", "opts": {"A": "10年", "B": "20年", "C": "30年", "D": "40年"}, "ans": "C"}, {"id": 497, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "屬於全國性、一般性或長期性事項之規定，謂之?《國軍文書檔案作業手冊》", "opts": {"A": "法", "B": "律", "C": "通則", "D": "準則"}, "ans": "A"}, {"id": 498, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "公文之速度依緩急區分為?《國軍文書檔案作業手冊》", "opts": {"A": "二種", "B": "三種", "C": "四種", "D": "五種"}, "ans": "B"}, {"id": 499, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "公文速度除?《國軍文書檔案作業手冊》", "opts": {"A": "最速件", "B": "速件", "C": "普通件係不須標明", "D": "以上皆可"}, "ans": "C"}, {"id": 500, "diff": "難", "cat": "《國軍文書檔案作業手冊》", "q": "對(?)如案情確須於文到一至三日內辦畢或呈報者，處理時限始可區分最速件或速件?《國軍文書檔案作業手冊》", "opts": {"A": "上行文", "B": "平行文", "C": "下行文", "D": "以上皆可"}, "ans": "D"}];
+const STORAGE_KEY = 'nco_marine_infantry_v1';
+const THEME_KEY = 'nco_marine_theme_v1';
+
+// Theme
 function applyTheme(isDark) {
   document.documentElement.classList.toggle('dark', isDark);
-  const btn = document.getElementById('btn-theme-toggle');
-  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
 }
-(function initTheme() {
-  const saved = localStorage.getItem('nco_quiz_theme');
-  applyTheme(saved === 'dark');
+(function(){
+  const saved = localStorage.getItem(THEME_KEY);
+  applyTheme(saved ? saved === 'dark' : true);
 })();
-document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+document.getElementById('btn-theme').addEventListener('click', () => {
   const next = !document.documentElement.classList.contains('dark');
   applyTheme(next);
-  localStorage.setItem('nco_quiz_theme', next ? 'dark' : 'light');
+  localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
 });
 
-// Robust English TTS Function
-function speakText(text) {
-  if (!('speechSynthesis' in window)) {
-    alert('您的瀏覽器不支援語音朗讀功能。');
-    return;
-  }
-  const clean = String(text || '').replace(/_{2,}/g, ' blank ').trim();
-  if (!clean) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'en-US';
-  u.rate = 0.92;
-  const voices = window.speechSynthesis.getVoices();
-  const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en'));
-  if (enVoice) u.voice = enVoice;
-  window.speechSynthesis.speak(u);
-}
-
-// Quiz state
-let quizItems = [];
-let quizIdx = 0;
-let quizInstant = true;
-let quizShowZh = true;
-
-function storageKey(subjKey) { return `nco_quiz_v1_${subjKey}`; }
-function loadStats(subjKey) {
+function loadStats() {
   try {
-    const raw = localStorage.getItem(storageKey(subjKey));
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return { seen: {}, wrong: {}, history: [] };
 }
-function saveStats(subjKey, stats) {
-  try { localStorage.setItem(storageKey(subjKey), JSON.stringify(stats)); } catch (e) {}
+function saveStats(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
 }
-function getSubj() { return SUBJECTS[currentSubjKey]; }
-function isKeepBottomText(txt) {
-  const t = String(txt || '').replace(/\s+/g, '');
-  return t.includes('以上皆是') || t.includes('以上皆非') || t.includes('以上皆對') || t.includes('以上皆錯');
+function isKeepBottom(t) {
+  const s = String(t || '').replace(/\s+/g, '');
+  return s.includes('以上皆是') || s.includes('以上皆非') || s.includes('以上皆對') || s.includes('以上皆錯') || s.includes('以上皆否');
 }
-function shuffleArray(arr) {
+function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -710,322 +851,316 @@ function shuffleArray(arr) {
   }
   return a;
 }
-function renderSubjectTabs() {
-  const el = document.getElementById('subject-tabs');
-  el.innerHTML = SUBJECT_ORDER.map(k => {
-    const s = SUBJECTS[k];
-    const active = k === currentSubjKey ? 'active' : '';
-    const cnt = s.bank.length ? `${s.bank.length}題` : '待匯入';
-    return `<button class="subj-btn ${active}" data-subj="${k}">${s.name}<span class="subj-count">${cnt}</span></button>`;
-  }).join('');
-  el.querySelectorAll('.subj-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentSubjKey = btn.dataset.subj;
-      switchView('home');
-      renderSubjectTabs();
-    });
-  });
+function diffBadgeClass(d) {
+  if (d === '易') return 'badge-green';
+  if (d === '難') return 'badge-red';
+  return 'badge-amber';
 }
-function switchView(view) {
-  currentView = view;
-  ['home', 'quiz', 'result', 'bank', 'history'].forEach(v => {
-    document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
-  });
-  document.querySelectorAll('.nav-pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.view === view);
-  });
-  if (view === 'home') renderHome();
-  if (view === 'bank') renderBank();
-  if (view === 'history') renderHistory();
-}
-function renderHome() {
-  const subj = getSubj();
-  const stats = loadStats(currentSubjKey);
-  const total = subj.bank.length;
-  const seenCount = Object.keys(stats.seen).filter(id => stats.seen[id] > 0).length;
-  const wrongCount = Object.keys(stats.wrong).filter(id => stats.wrong[id] > 0).length;
-  const coverage = total ? Math.round((seenCount / total) * 100) : 0;
 
-  document.getElementById('stats-grid').innerHTML = `
-    <div class="stat-box"><div class="stat-val">${total}</div><div class="stat-lbl">${subj.name}總題數</div></div>
-    <div class="stat-box"><div class="stat-val">${coverage}%</div><div class="stat-lbl">題庫覆蓋率 (${seenCount})</div></div>
-    <div class="stat-box"><div class="stat-val">${wrongCount}</div><div class="stat-lbl">歷史錯題數</div></div>
-    <div class="stat-box"><div class="stat-val">${stats.history.length}</div><div class="stat-lbl">已完成測驗</div></div>
-  `;
-
-  const emptyEl = document.getElementById('home-empty-bank');
-  const cfgEl = document.getElementById('home-config');
-  if (total === 0) {
-    emptyEl.classList.remove('hidden');
-    cfgEl.classList.add('hidden');
-  } else {
-    emptyEl.classList.add('hidden');
-    cfgEl.classList.remove('hidden');
-    document.getElementById('cfg-start').max = total;
-    document.getElementById('cfg-end').max = total;
-    document.getElementById('cfg-end').value = total;
-    document.getElementById('cfg-count').max = total;
-    if (Number(document.getElementById('cfg-count').value) > total) {
-      document.getElementById('cfg-count').value = Math.min(25, total);
-    }
-  }
-  document.getElementById('wrap-opt-zh').classList.toggle('hidden', !subj.hasZh);
+function switchView(v) {
+  ['home', 'quiz', 'result', 'history', 'bank'].forEach(k => {
+    document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
+  });
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === v);
+  });
+  if (v === 'home') renderStats();
+  if (v === 'history') renderHistory();
+  if (v === 'bank') renderBank();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function buildQuizOptions(qObj, doShuffle, keepBottom) {
-  const keys = ['A', 'B', 'C', 'D'].filter(k => qObj.opts && qObj.opts[k] !== undefined);
-  const items = keys.map(k => ({
-    origKey: k,
-    text: String(qObj.opts[k]),
-    zh: (qObj.optZh && qObj.optZh[k]) ? qObj.optZh[k] : ''
-  }));
-  if (!doShuffle) return items.map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+
+function renderStats() {
+  const st = loadStats();
+  const total = BANK.length;
+  const seenKeys = Object.keys(st.seen).filter(k => st.seen[k] > 0);
+  const seenCnt = seenKeys.length;
+  const cov = total ? Math.round((seenCnt / total) * 100) : 0;
+  const totalSeenSum = Object.values(st.seen).reduce((a, b) => a + b, 0);
+  const avgSeen = (totalSeenSum / total).toFixed(1);
+  const wrongCnt = Object.keys(st.wrong).filter(k => st.wrong[k] > 0).length;
+  const avgScore = st.history.length
+    ? Math.round(st.history.reduce((a, h) => a + h.score, 0) / st.history.length)
+    : '--';
+
+  document.getElementById('st-total').textContent = total;
+  document.getElementById('st-seen').textContent = seenCnt;
+  document.getElementById('st-cov').textContent = `(${cov}%)`;
+  document.getElementById('st-cov-bar').style.width = cov + '%';
+  document.getElementById('st-unseen-txt').textContent = `尚有 ${total - seenCnt} 題未曾出現`;
+  document.getElementById('st-avg-seen').textContent = avgSeen;
+  document.getElementById('st-total-runs').textContent = `累計測驗 ${st.history.length} 次`;
+  document.getElementById('st-avg-score').textContent = avgScore;
+  document.getElementById('st-wrong-cnt').textContent = wrongCnt;
+  document.getElementById('nav-hist-badge').textContent = st.history.length;
+}
+
+// Quiz state
+let quizItems = [];
+let quizIdx = 0;
+let quizInstant = true;
+
+function getRangePool() {
+  const rv = document.getElementById('cfg-range').value;
+  if (rv === 'easy') return BANK.filter(q => q.diff === '易');
+  if (rv === 'mid') return BANK.filter(q => q.diff === '中');
+  if (rv === 'hard') return BANK.filter(q => q.diff === '難');
+  return BANK.slice();
+}
+
+function buildOpts(q, doShuffle, keepBottom) {
+  const keys = ['A', 'B', 'C', 'D'];
+  const items = keys.map(k => ({ orig: k, text: String(q.opts[k] || '') }));
+  if (!doShuffle) return items.map((it, i) => ({ ...it, label: keys[i] }));
   if (keepBottom) {
-    const normal = items.filter(it => !isKeepBottomText(it.text));
-    const bottom = items.filter(it => isKeepBottomText(it.text));
-    return shuffleArray(normal).concat(bottom).map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+    const norm = items.filter(it => !isKeepBottom(it.text));
+    const bot = items.filter(it => isKeepBottom(it.text));
+    return shuffle(norm).concat(bot).map((it, i) => ({ ...it, label: keys[i] }));
   }
-  return shuffleArray(items).map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+  return shuffle(items).map((it, i) => ({ ...it, label: keys[i] }));
 }
-function startQuiz(overrideCount, specificIds) {
-  const subj = getSubj();
-  if (!subj.bank.length) return;
-  const stats = loadStats(currentSubjKey);
-  const startId = Math.max(1, Number(document.getElementById('cfg-start').value) || 1);
-  const endId = Math.min(subj.bank.length, Number(document.getElementById('cfg-end').value) || subj.bank.length);
-  const count = Math.max(1, Number(overrideCount || document.getElementById('cfg-count').value) || 25);
-  const mode = document.getElementById('cfg-mode').value;
+
+function startQuiz(overrideMode, specificIds) {
+  const st = loadStats();
+  const count = Math.max(1, Math.min(BANK.length, Number(document.getElementById('cfg-count').value) || 50));
+  const mode = overrideMode || document.getElementById('cfg-mode').value;
   const doShuffle = document.getElementById('opt-shuffle').checked;
   const keepBottom = document.getElementById('opt-keep-bottom').checked;
   quizInstant = document.getElementById('opt-instant').checked;
-  quizShowZh = subj.hasZh && document.getElementById('opt-show-zh').checked;
 
-  let pool;
-  if (specificIds && specificIds.length) {
-    const set = new Set(specificIds);
-    pool = subj.bank.filter(q => set.has(q.id));
-  } else {
-    pool = subj.bank.filter(q => q.id >= startId && q.id <= endId);
-    if (!pool.length) pool = subj.bank.slice();
-    if (mode === 'wrong') {
-      const wp = pool.filter(q => (stats.wrong[q.id] || 0) > 0);
-      if (wp.length) pool = wp;
-    }
+  let pool = specificIds ? BANK.filter(q => specificIds.includes(q.id)) : getRangePool();
+  if (mode === 'unseen' && !specificIds) {
+    pool = pool.filter(q => !(st.seen[q.id] > 0));
+    if (!pool.length) { alert('此範圍內的題目已全部練習過！'); return; }
+  } else if (mode === 'wrong' && !specificIds) {
+    pool = pool.filter(q => (st.wrong[q.id] || 0) > 0);
+    if (!pool.length) { alert('目前尚無錯題紀錄！'); return; }
   }
+
   let picked = [];
-  if (specificIds && specificIds.length) picked = shuffleArray(pool);
-  else if (mode === 'seq') picked = pool.slice(0, count);
-  else if (mode === 'random') picked = shuffleArray(pool).slice(0, count);
-  else {
-    const weighted = pool.map(q => {
-      const s = stats.seen[q.id] || 0;
-      const w = stats.wrong[q.id] || 0;
-      const score = (s === 0 ? 10 : 0) + Math.max(0, 6 - s) + w * 4 + Math.random() * 2.5;
+  if (specificIds) {
+    picked = shuffle(pool);
+  } else if (mode === 'seq') {
+    picked = pool.slice(0, count);
+  } else if (mode === 'random' || mode === 'unseen' || mode === 'wrong') {
+    picked = shuffle(pool).slice(0, count);
+  } else {
+    const scored = pool.map(q => {
+      const s = st.seen[q.id] || 0;
+      const w = st.wrong[q.id] || 0;
+      const score = (s === 0 ? 12 : 0) + Math.max(0, 6 - s) * 1.5 + w * 4.5 + Math.random() * 2.5;
       return { q, score };
     }).sort((a, b) => b.score - a.score);
-    picked = weighted.slice(0, Math.min(count, weighted.length)).map(x => x.q);
+    picked = scored.slice(0, Math.min(count, scored.length)).map(x => x.q);
   }
+
   quizItems = picked.map(q => ({
     q,
-    correctText: String((q.opts && q.opts[q.ans]) || '').trim(),
-    opts: buildQuizOptions(q, doShuffle, keepBottom),
-    chosenLabel: null,
+    correctText: String(q.opts[q.ans] || '').trim(),
+    opts: buildOpts(q, doShuffle, keepBottom),
+    chosen: null,
     isCorrect: null
   }));
   quizIdx = 0;
   switchView('quiz');
-  renderQuizQuestion();
+  renderQuiz();
 }
-function renderQuizQuestion() {
-  const subj = getSubj();
-  const item = quizItems[quizIdx];
+
+function renderQuiz() {
+  const st = loadStats();
+  const it = quizItems[quizIdx];
   const total = quizItems.length;
-  const stats = loadStats(currentSubjKey);
+  document.getElementById('q-progress').textContent = `第 ${quizIdx + 1} / ${total} 題`;
+  const diffEl = document.getElementById('q-diff');
+  diffEl.textContent = `難度：${it.q.diff}`;
+  diffEl.className = `badge ${diffBadgeClass(it.q.diff)}`;
+  document.getElementById('q-cat').textContent = it.q.cat;
+  document.getElementById('q-bar').style.width = `${((quizIdx + 1) / total) * 100}%`;
 
-  document.getElementById('quiz-subject-badge').textContent = subj.name;
-  document.getElementById('quiz-progress-text').textContent = `第 ${quizIdx + 1} / ${total} 題`;
-  document.getElementById('quiz-progress-fill').style.width = `${((quizIdx + 1) / total) * 100}%`;
-
-  document.getElementById('btn-toggle-zh').classList.toggle('hidden', !subj.hasZh);
-  document.getElementById('btn-speak-q').classList.toggle('hidden', !subj.hasTTS);
-  document.getElementById('btn-speak-q-inline').classList.toggle('hidden', !subj.hasTTS);
-
-  const seenN = stats.seen[item.q.id] || 0;
-  const wrongN = stats.wrong[item.q.id] || 0;
-  document.getElementById('quiz-q-meta').innerHTML = `
-    <span class="badge">題號 #${item.q.id}</span>
-    <span class="badge badge-blue">已練 ${seenN} 次</span>
-    ${wrongN > 0 ? `<span class="badge badge-red">曾錯 ${wrongN} 次</span>` : ''}
+  const sN = st.seen[it.q.id] || 0;
+  const wN = st.wrong[it.q.id] || 0;
+  document.getElementById('q-meta').innerHTML = `
+    <span class="badge">題號 #${it.q.id}</span>
+    <span class="badge">已練 ${sN} 次</span>
+    ${wN > 0 ? `<span class="badge badge-red">曾錯 ${wN} 次</span>` : ''}
   `;
-  document.getElementById('quiz-q-text').textContent = item.q.q;
+  document.getElementById('q-text').textContent = it.q.q;
 
-  const zhEl = document.getElementById('quiz-q-zh');
-  if (subj.hasZh && quizShowZh && item.q.zh) {
-    zhEl.textContent = item.q.zh;
-    zhEl.classList.remove('hidden');
-  } else {
-    zhEl.classList.add('hidden');
-  }
-
-  const optsEl = document.getElementById('quiz-opts');
-  const answered = item.chosenLabel !== null;
-  optsEl.innerHTML = item.opts.map(o => {
+  const optsEl = document.getElementById('q-opts');
+  const answered = it.chosen !== null;
+  optsEl.innerHTML = it.opts.map(o => {
     let cls = 'opt-btn';
     if (answered && quizInstant) {
-      const isRightText = o.text.trim() === item.correctText;
-      if (isRightText) cls += ' correct';
-      else if (o.label === item.chosenLabel) cls += ' wrong';
-    } else if (o.label === item.chosenLabel) {
+      if (o.text.trim() === it.correctText) cls += ' correct';
+      else if (o.label === it.chosen) cls += ' wrong';
+    } else if (o.label === it.chosen) {
       cls += ' selected';
     }
-    const zhHtml = (subj.hasZh && quizShowZh && o.zh) ? `<span class="opt-zh">${o.zh}</span>` : '';
-    const ttsHtml = subj.hasTTS ? `<button type="button" class="tts-icon-btn opt-tts-btn" data-text="${encodeURIComponent(o.text)}" title="朗讀此選項">🔊</button>` : '';
-    return `<div class="opt-row">
-      <button class="${cls}" data-label="${o.label}" ${(answered && quizInstant) ? 'disabled' : ''}>
-        <span class="opt-key">${o.label}</span>
-        <span>${o.text}${zhHtml}</span>
-      </button>
-      ${ttsHtml}
-    </div>`;
+    return `<button class="${cls}" data-label="${o.label}" ${(answered && quizInstant) ? 'disabled' : ''}>
+      <span class="opt-key">${o.label}</span><span>${o.text}</span>
+    </button>`;
   }).join('');
 
   optsEl.querySelectorAll('.opt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const label = btn.dataset.label;
-      const optObj = item.opts.find(x => x.label === label);
-      item.chosenLabel = label;
-      item.isCorrect = optObj.text.trim() === item.correctText;
-      renderQuizQuestion();
-    });
-  });
-  optsEl.querySelectorAll('.opt-tts-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      speakText(decodeURIComponent(btn.dataset.text));
+      const obj = it.opts.find(x => x.label === label);
+      it.chosen = label;
+      it.isCorrect = obj.text.trim() === it.correctText;
+      renderQuiz();
     });
   });
 
-  const fbEl = document.getElementById('quiz-feedback');
+  const fb = document.getElementById('q-feedback');
   if (answered && quizInstant) {
-    fbEl.classList.remove('hidden');
-    fbEl.style.color = item.isCorrect ? 'var(--success)' : 'var(--danger)';
-    fbEl.textContent = item.isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案：${item.correctText}`;
+    fb.classList.remove('hidden');
+    fb.style.color = it.isCorrect ? 'var(--green)' : 'var(--danger)';
+    fb.textContent = it.isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案：${it.correctText}`;
   } else {
-    fbEl.classList.add('hidden');
+    fb.classList.add('hidden');
   }
 
-  document.getElementById('btn-prev-q').disabled = quizIdx === 0;
+  document.getElementById('btn-prev').disabled = quizIdx === 0;
   const isLast = quizIdx === total - 1;
-  document.getElementById('btn-next-q').classList.toggle('hidden', isLast);
-  document.getElementById('btn-submit-quiz').classList.toggle('hidden', !isLast);
+  document.getElementById('btn-next').classList.toggle('hidden', isLast);
+  document.getElementById('btn-submit').classList.toggle('hidden', !isLast);
 }
+
 function submitQuiz() {
-  const stats = loadStats(currentSubjKey);
-  let correctCount = 0;
+  const st = loadStats();
+  let ok = 0;
   const wrongIds = [];
   quizItems.forEach(it => {
-    const id = it.q.id;
-    stats.seen[id] = (stats.seen[id] || 0) + 1;
-    if (it.isCorrect) correctCount++;
-    else { stats.wrong[id] = (stats.wrong[id] || 0) + 1; wrongIds.push(id); }
+    st.seen[it.q.id] = (st.seen[it.q.id] || 0) + 1;
+    if (it.isCorrect) ok++;
+    else {
+      st.wrong[it.q.id] = (st.wrong[it.q.id] || 0) + 1;
+      wrongIds.push(it.q.id);
+    }
   });
-  const score = Math.round((correctCount / quizItems.length) * 100);
-  stats.history.unshift({ date: new Date().toLocaleString('zh-TW'), total: quizItems.length, correct: correctCount, score, wrongIds });
-  if (stats.history.length > 50) stats.history.length = 50;
-  saveStats(currentSubjKey, stats);
+  const score = Math.round((ok / quizItems.length) * 100);
+  st.history.unshift({
+    date: new Date().toLocaleString('zh-TW'),
+    total: quizItems.length,
+    ok,
+    score,
+    wrongIds
+  });
+  if (st.history.length > 50) st.history.length = 50;
+  saveStats(st);
 
-  document.getElementById('res-subtitle').textContent = `${getSubj().name}・本次共 ${quizItems.length} 題`;
+  document.getElementById('res-sub').textContent = `本次測驗共 ${quizItems.length} 題`;
   document.getElementById('res-score').textContent = `${score} 分`;
-  document.getElementById('res-detail').textContent = `答對 ${correctCount} 題 / 答錯 ${wrongIds.length} 題`;
+  document.getElementById('res-detail').textContent = `答對 ${ok} 題 ／ 答錯 ${wrongIds.length} 題`;
 
-  const wlEl = document.getElementById('res-wrong-list');
-  const wrongItems = quizItems.filter(it => !it.isCorrect);
-  wlEl.innerHTML = !wrongItems.length
-    ? `<div class="empty-state">🎉 全部答對，表現超強！</div>`
-    : wrongItems.map(it => `<div class="bank-item"><div><span class="badge">題號 #${it.q.id}</span> <strong>${it.q.q}</strong></div><div class="ans-line">正確答案：${it.correctText}</div></div>`).join('');
-  document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrongIds.length === 0);
-  document.getElementById('btn-retry-wrong').onclick = () => startQuiz(wrongIds.length, wrongIds);
+  const wList = quizItems.filter(it => !it.isCorrect);
+  document.getElementById('res-wrong-list').innerHTML = !wList.length
+    ? `<div style="text-align:center; padding:20px; color:var(--green); font-weight:700;">🎉 全部答對，太強了！</div>`
+    : wList.map(it => `<div class="bank-item">
+        <div><span class="badge">#${it.q.id}</span> <span class="badge ${diffBadgeClass(it.q.diff)}">${it.q.diff}</span> <span class="badge badge-amber">${it.q.cat}</span></div>
+        <div style="font-weight:700; margin-top:6px;">${it.q.q}</div>
+        <div class="ans-line">正確答案：${it.correctText}</div>
+      </div>`).join('');
+
+  const retryBtn = document.getElementById('btn-retry-wrong');
+  retryBtn.classList.toggle('hidden', wrongIds.length === 0);
+  retryBtn.onclick = () => startQuiz(null, wrongIds);
   switchView('result');
 }
-function renderBank() {
-  const subj = getSubj();
-  const stats = loadStats(currentSubjKey);
-  const kw = document.getElementById('bank-search').value.trim().toLowerCase();
-  const filter = document.getElementById('bank-filter').value;
-  const hideAns = document.getElementById('bank-hide-ans').checked;
 
-  let list = subj.bank.filter(q => {
-    if (filter === 'unseen' && (stats.seen[q.id] || 0) > 0) return false;
-    if (filter === 'wrong' && (stats.wrong[q.id] || 0) === 0) return false;
+function renderHistory() {
+  const st = loadStats();
+  const top = Object.entries(st.wrong).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  document.getElementById('top-wrong-list').innerHTML = !top.length
+    ? `<div style="text-align:center; padding:20px; color:var(--muted);">目前尚無錯題紀錄。</div>`
+    : top.map(([id, c]) => {
+        const q = BANK.find(x => String(x.id) === String(id));
+        if (!q) return '';
+        return `<div class="bank-item">
+          <span class="badge badge-red">錯 ${c} 次</span> <span class="badge">#${q.id}</span> <span class="badge ${diffBadgeClass(q.diff)}">${q.diff}</span>
+          <div style="font-weight:700; margin-top:6px;">${q.q}</div>
+          <div class="ans-line">答案：${q.ans}（${q.opts[q.ans]}）</div>
+        </div>`;
+      }).join('');
+
+  document.getElementById('hist-table-wrap').innerHTML = !st.history.length
+    ? `<div style="text-align:center; padding:20px; color:var(--muted);">目前尚無測驗紀錄。</div>`
+    : `<table><thead><tr><th>時間</th><th>題數</th><th>答對</th><th>分數</th></tr></thead><tbody>
+      ${st.history.map(h => `<tr><td>${h.date}</td><td>${h.total}</td><td>${h.ok}</td><td><strong>${h.score}</strong></td></tr>`).join('')}
+      </tbody></table>`;
+}
+
+function renderBank() {
+  const st = loadStats();
+  const kw = document.getElementById('bank-search').value.trim().toLowerCase();
+  const diff = document.getElementById('bank-diff').value;
+  const fil = document.getElementById('bank-filter').value;
+  const hide = document.getElementById('bank-hide-ans').checked;
+
+  const list = BANK.filter(q => {
+    if (diff !== 'all' && q.diff !== diff) return false;
+    if (fil === 'unseen' && (st.seen[q.id] || 0) > 0) return false;
+    if (fil === 'wrong' && !(st.wrong[q.id] > 0)) return false;
     if (kw) {
-      const blob = (q.q + ' ' + Object.values(q.opts || {}).join(' ') + ' ' + (q.zh || '')).toLowerCase();
+      const blob = (q.q + ' ' + q.cat + ' ' + Object.values(q.opts).join(' ')).toLowerCase();
       if (!blob.includes(kw)) return false;
     }
     return true;
   });
-  document.getElementById('bank-count-badge').textContent = `${list.length} 題`;
-  const container = document.getElementById('bank-list');
-  if (!subj.bank.length) { container.innerHTML = `<div class="empty-state">此科目目前尚無題目。</div>`; return; }
-  if (!list.length) { container.innerHTML = `<div class="empty-state">找不到符合條件的題目。</div>`; return; }
-  container.innerHTML = list.slice(0, 150).map(q => {
-    const ansText = (q.opts && q.opts[q.ans]) ? q.opts[q.ans] : '';
-    const wN = stats.wrong[q.id] || 0;
-    const optsText = ['A','B','C','D'].filter(k => q.opts && q.opts[k] !== undefined)
-      .map(k => `<span style="margin-right:12px;"><strong>${k}.</strong> ${q.opts[k]}</span>`).join('');
-    const ttsQ = subj.hasTTS ? `<button type="button" class="tts-icon-btn" style="padding:2px 6px; font-size:0.8rem;" onclick="speakText(decodeURIComponent('${encodeURIComponent(q.q)}'))" title="朗讀題目">🔊</button>` : '';
+  document.getElementById('bank-cnt').textContent = `${list.length} 題`;
+  document.getElementById('bank-list').innerHTML = list.map(q => {
+    const wN = st.wrong[q.id] || 0;
+    const optsHtml = ['A','B','C','D'].map(k => `<span style="margin-right:12px;"><strong>${k}.</strong> ${q.opts[k]}</span>`).join('');
     return `<div class="bank-item">
-      <div style="margin-bottom:4px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-        <div><span class="badge">#${q.id}</span> ${wN > 0 ? `<span class="badge badge-red">錯 ${wN} 次</span>` : ''} <strong style="margin-left:4px;">${q.q}</strong></div>
-        ${ttsQ}
+      <div style="margin-bottom:4px;">
+        <span class="badge">#${q.id}</span>
+        <span class="badge ${diffBadgeClass(q.diff)}">${q.diff}</span>
+        ${wN > 0 ? `<span class="badge badge-red">錯 ${wN} 次</span>` : ''}
       </div>
-      ${(subj.hasZh && q.zh) ? `<div style="font-size:0.84rem; color:var(--muted); margin-bottom:4px;">${q.zh}</div>` : ''}
-      <div style="font-size:0.88rem; color:var(--text-sub);">${optsText}</div>
-      <div class="ans-line ${hideAns ? 'ans-blur' : ''}" onclick="this.classList.toggle('revealed')">答案：${q.ans} (${ansText})</div>
+      <div style="font-weight:700; margin-bottom:6px;">${q.q}</div>
+      <div style="font-size:0.88rem; color:var(--text-sub);">${optsHtml}</div>
+      <div class="ans-line ${hide ? 'ans-blur' : ''}" onclick="this.classList.toggle('revealed')">答案：${q.ans}（${q.opts[q.ans]}）</div>
     </div>`;
-  }).join('');
-}
-function renderHistory() {
-  const subj = getSubj();
-  const stats = loadStats(currentSubjKey);
-  const wrongEntries = Object.entries(stats.wrong).filter(([, cnt]) => cnt > 0).sort((a, b) => b[1] - a[1]).slice(0, 30);
-  const twEl = document.getElementById('top-wrong-list');
-  twEl.innerHTML = !wrongEntries.length
-    ? `<div class="empty-state">目前尚無錯題紀錄。</div>`
-    : wrongEntries.map(([id, cnt]) => {
-        const q = subj.bank.find(x => String(x.id) === String(id));
-        if (!q) return '';
-        return `<div class="bank-item"><span class="badge badge-red">錯 ${cnt} 次</span> <span class="badge">#${q.id}</span> <strong style="margin-left:4px;">${q.q}</strong><div class="ans-line">答案：${q.ans} (${q.opts[q.ans]})</div></div>`;
-      }).join('');
-  const hlEl = document.getElementById('history-list');
-  hlEl.innerHTML = !stats.history.length
-    ? `<div class="empty-state">目前尚無測驗紀錄。</div>`
-    : `<table><thead><tr><th>時間</th><th>題數</th><th>答對</th><th>分數</th></tr></thead><tbody>${stats.history.map(h => `<tr><td>${h.date}</td><td>${h.total}</td><td>${h.correct}</td><td><strong>${h.score}</strong></td></tr>`).join('')}</tbody></table>`;
+  }).join('') || `<div style="text-align:center; padding:20px; color:var(--muted);">找不到符合條件的題目。</div>`;
 }
 
 // Events
-document.querySelectorAll('.nav-pill').forEach(p => p.addEventListener('click', () => switchView(p.dataset.view)));
-document.getElementById('btn-start-quiz').addEventListener('click', () => startQuiz());
-document.getElementById('btn-quick-10').addEventListener('click', () => startQuiz(10));
-document.getElementById('btn-quick-50').addEventListener('click', () => startQuiz(50));
-document.getElementById('btn-prev-q').addEventListener('click', () => { if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); } });
-document.getElementById('btn-next-q').addEventListener('click', () => { if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuizQuestion(); } });
-document.getElementById('btn-submit-quiz').addEventListener('click', submitQuiz);
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('.chip-btn').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip-btn').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    document.getElementById('cfg-count').value = c.dataset.count;
+  });
+});
+document.getElementById('cfg-count').addEventListener('input', (e) => {
+  const v = e.target.value;
+  document.querySelectorAll('.chip-btn').forEach(x => x.classList.toggle('active', x.dataset.count === v));
+});
+document.getElementById('btn-start').addEventListener('click', () => startQuiz());
+document.getElementById('btn-quick-unseen').addEventListener('click', () => startQuiz('unseen'));
+document.getElementById('btn-quick-wrong').addEventListener('click', () => startQuiz('wrong'));
+document.getElementById('btn-prev').addEventListener('click', () => { if (quizIdx > 0) { quizIdx--; renderQuiz(); } });
+document.getElementById('btn-next').addEventListener('click', () => { if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuiz(); } });
+document.getElementById('btn-submit').addEventListener('click', submitQuiz);
 document.getElementById('btn-exit-quiz').addEventListener('click', () => switchView('home'));
-document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
-document.getElementById('btn-toggle-zh').addEventListener('click', () => { quizShowZh = !quizShowZh; renderQuizQuestion(); });
-document.getElementById('btn-speak-q').addEventListener('click', () => speakText(quizItems[quizIdx].q.q));
-document.getElementById('btn-speak-q-inline').addEventListener('click', () => speakText(quizItems[quizIdx].q.q));
+document.getElementById('btn-res-home').addEventListener('click', () => switchView('home'));
 document.getElementById('bank-search').addEventListener('input', renderBank);
+document.getElementById('bank-diff').addEventListener('change', renderBank);
 document.getElementById('bank-filter').addEventListener('change', renderBank);
 document.getElementById('bank-hide-ans').addEventListener('change', renderBank);
-document.getElementById('btn-reset-subject').addEventListener('click', () => {
-  if (confirm(`確定要清除「${getSubj().name}」的所有測驗紀錄、錯題與覆蓋率嗎？`)) {
-    localStorage.removeItem(storageKey(currentSubjKey));
+
+function clearAllStats() {
+  if (confirm('確定要重置所有本職測驗統計、歷史紀錄與錯題本嗎？')) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderStats();
     renderHistory();
   }
-});
+}
+document.getElementById('btn-reset-stats').addEventListener('click', clearAllStats);
+document.getElementById('btn-clear-hist').addEventListener('click', clearAllStats);
 
-renderSubjectTabs();
-renderHome();
+renderStats();
 </script>
 </body>
 </html>
