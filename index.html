@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>士官長正規班入學測驗 — 多科整合智慧刷題系統</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+  .subject-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .subj-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .subj-btn:hover { background: rgba(255,255,255,0.22); }
+  .subj-btn.active {
+    background: #fff;
+    color: #1e3a8a;
+    border-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .subj-count {
+    font-size: 0.75rem;
+    opacity: 0.82;
+    margin-left: 4px;
+  }
+  main {
+    max-width: 1040px;
+    margin: 20px auto 60px;
+    padding: 0 16px;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-pill:hover { border-color: #94a3b8; }
+  .nav-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-box {
+    background: var(--primary-soft);
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-lbl {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+  }
+  input[type="number"], input[type="text"], select {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0 18px;
+  }
+  .checks label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width .25s ease;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 6px 0 10px;
+    white-space: pre-wrap;
+  }
+  .q-zh {
+    background: #f8fafc;
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    color: #334155;
+    margin-bottom: 12px;
+    border-radius: 0 8px 8px 0;
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.96rem;
+    transition: all .12s;
+    width: 100%;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+  .opt-key {
+    font-weight: 800;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .opt-zh {
+    display: block;
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hidden { display: none !important; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .bank-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .bank-item .ans-line {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.88rem;
+    color: var(--success);
+    font-weight: 700;
+  }
+  .ans-blur {
+    filter: blur(6px);
+    user-select: none;
+    cursor: pointer;
+    transition: filter .15s;
+  }
+  .ans-blur:hover, .ans-blur.revealed { filter: none; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .result-banner {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    margin-bottom: 16px;
+  }
+  .result-score {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>士官長正規班入學測驗 — 多科整合智慧刷題系統</h1>
+      <p>各科獨立紀錄・三重智慧權重抽題・選項隨機洗牌</p>
+    </div>
+    <div class="subject-tabs" id="subject-tabs"></div>
+  </div>
+</header>
+
+<main>
+  <div class="nav-pills" id="nav-pills">
+    <button class="nav-pill active" data-view="home">⚙️ 測驗設定</button>
+    <button class="nav-pill" data-view="bank">📚 題庫總覽</button>
+    <button class="nav-pill" data-view="history">📊 紀錄與錯題排行</button>
+  </div>
+
+  <!-- Home / Setup View -->
+  <section id="view-home">
+    <div class="card">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div id="home-empty-bank" class="empty-state hidden">
+        <h3>「本職題庫」目前尚未匯入題目</h3>
+        <p>後續補充題庫資料後，即可與其他三科共用相同的測驗設定、智慧抽題、題庫總覽與錯題排行功能。</p>
+      </div>
+      <div id="home-config">
+        <div class="form-row">
+          <label class="field">
+            起始題號
+            <input type="number" id="cfg-start" min="1" value="1">
+          </label>
+          <label class="field">
+            結束題號
+            <input type="number" id="cfg-end" min="1" value="100">
+          </label>
+          <label class="field">
+            抽考題數（可客製化輸入）
+            <input type="number" id="cfg-count" min="1" value="25">
+          </label>
+          <label class="field">
+            抽題模式
+            <select id="cfg-mode">
+              <option value="smart">三重智慧權重（未練・少出・高錯題優先）</option>
+              <option value="random">純隨機抽題</option>
+              <option value="wrong">僅抽歷史錯題</option>
+              <option value="seq">依題號順序</option>
+            </select>
+          </label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="opt-shuffle" checked> 隨機調換 A/B/C/D 選項順序</label>
+          <label><input type="checkbox" id="opt-keep-bottom" checked> 鎖定「以上皆是 / 以上皆非」置底</label>
+          <label><input type="checkbox" id="opt-instant" checked> 即時對答案（取消則為模擬考交卷批改）</label>
+          <label id="wrap-opt-zh" class="hidden"><input type="checkbox" id="opt-show-zh" checked> 預設顯示英文中文翻譯</label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" id="btn-start-quiz">🚀 產生考卷並開始測驗</button>
+          <button class="btn btn-outline" id="btn-quick-10">快速 10 題</button>
+          <button class="btn btn-outline" id="btn-quick-50">模擬 50 題</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz View -->
+  <section id="view-quiz" class="hidden">
+    <div class="card">
+      <div class="quiz-header">
+        <div>
+          <strong id="quiz-progress-text">第 1 / 25 題</strong>
+          <span class="badge badge-blue" id="quiz-subject-badge"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm hidden" id="btn-toggle-zh">譯 中文翻譯</button>
+          <button class="btn btn-outline btn-sm hidden" id="btn-speak-q">🔊 朗讀題目</button>
+          <button class="btn btn-outline btn-sm" id="btn-exit-quiz">結束返回</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+      <div class="q-meta" id="quiz-q-meta"></div>
+      <div class="q-text" id="quiz-q-text"></div>
+      <div class="q-zh hidden" id="quiz-q-zh"></div>
+      <div class="opts" id="quiz-opts"></div>
+      <div id="quiz-feedback" class="hidden" style="margin:10px 0; font-weight:700;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="btn-prev-q">← 上一題</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" id="btn-next-q">下一題 →</button>
+          <button class="btn btn-primary hidden" id="btn-submit-quiz">✅ 交卷批改</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result View -->
+  <section id="view-result" class="hidden">
+    <div class="card">
+      <div class="result-banner">
+        <div style="color:var(--muted); font-size:0.9rem;" id="res-subtitle"></div>
+        <div class="result-score" id="res-score">0</div>
+        <div id="res-detail" style="margin-top:6px; font-weight:600;"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btn-retry-wrong">🔁 重練本次錯題</button>
+        <button class="btn btn-outline" id="btn-back-home">返回測驗設定</button>
+      </div>
+      <h3 style="margin:0 0 10px;">本次錯題清單</h3>
+      <div id="res-wrong-list"></div>
+    </div>
+  </section>
+
+  <!-- Bank View -->
+  <section id="view-bank" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <input type="text" id="bank-search" placeholder="搜尋題目或選項關鍵字…" style="flex:1; min-width:200px;">
+        <select id="bank-filter">
+          <option value="all">全部題目</option>
+          <option value="unseen">尚未練習</option>
+          <option value="wrong">有錯題紀錄</option>
+        </select>
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.88rem; cursor:pointer;">
+          <input type="checkbox" id="bank-hide-ans"> 隱藏答案（背誦模式）
+        </label>
+        <span class="badge" id="bank-count-badge">0 題</span>
+      </div>
+      <div id="bank-list"></div>
+    </div>
+  </section>
+
+  <!-- History & Wrong Ranking View -->
+  <section id="view-history" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h3 style="margin:0;">高頻錯題排行（TOP 30）</h3>
+        <button class="btn btn-danger btn-sm" id="btn-reset-subject">🗑️ 重置本科紀錄</button>
+      </div>
+      <div id="top-wrong-list"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;">測驗歷史紀錄</h3>
+      <div id="history-list"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SUBJECTS = {
+  en: { key: 'en', name: '英文', hasZh: true, hasTTS: true, bank: [
+            { id: 1, q: "Jennifer helps sick people. She's a nurse; nurse is her ________.", zh: "珍妮佛幫助生病的人。她是一名護士；護士是她的「工作」。", ans: "A", opts: { A: "job", B: "people", C: "interests", D: "time" }, optZh: { A: "工作", B: "人們", C: "興趣", D: "時間" } },
+            { id: 2, q: "Linda makes airline and hotel ________ for other people. She's a travel agent.", zh: "琳達幫別人預訂機票和飯店「訂位」。她是旅行社專員。", ans: "C", opts: { A: "respect", B: "reference", C: "reservation", D: "recommend" }, optZh: { A: "尊敬", B: "參考", C: "預訂/訂位", D: "推薦" } },
+            { id: 3, q: "I work in a ________. I'm a waiter. That's my job.", zh: "我在一家「餐廳」工作。我是服務生，那是我的工作。", ans: "B", opts: { A: "garage", B: "restaurant", C: "office", D: "parking lot" }, optZh: { A: "車庫", B: "餐廳", C: "辦公室", D: "停車場" } },
+            { id: 4, q: "Carol works in a ________. She cashes checks and sells money orders.", ans: "D", zh: "卡蘿在一家「銀行」工作。她兌現支票並出售匯票。", opts: { A: "department store", B: "park", C: "restaurant", D: "bank" }, optZh: { A: "百貨公司", B: "公園", C: "餐廳", D: "銀行" } },
+            { id: 5, q: "Circle, squares, triangles, are the so-called ________.", zh: "圓形、正方形、三角形，就是所謂的「形狀」。", ans: "B", opts: { A: "colors", B: "shapes", C: "sizes", D: "space" }, optZh: { A: "顏色", B: "形狀", C: "尺寸", D: "空間" } },
+            { id: 6, q: "Mrs. Murphy: Please ________ these shapes in your notebook.", zh: "墨菲太太：請在你的筆記本上「畫出」這些形狀。", ans: "B", opts: { A: "dress", B: "draw", C: "give", D: "send" }, optZh: { A: "穿著", B: "畫", C: "給予", D: "寄送" } },
+            { id: 7, q: "Mrs. Smith: Jim, please ________ a triangle. Jim: A triangle is a shape with three sides.", zh: "史密斯太太：吉姆，請「描述」三角形。吉姆：三角形是有三條邊的形狀。", ans: "A", opts: { A: "describe", B: "subscribe", C: "prescribe", D: "preclude" }, optZh: { A: "描述", B: "訂閱", C: "開處方", D: "排除" } },
+            { id: 8, q: "Mrs. Smith: Linda, please ________ squares and rectangle. Linda: A rectangle has two short sides and tow long sides. The sides of a square are ________.", zh: "史密斯太太：琳達，請「比較」正方形和長方形。琳達：長方形有兩條短邊和兩條長邊。", ans: "C", opts: { A: "contrast", B: "commute", C: "compare", D: "construct" }, optZh: { A: "對比", B: "通勤", C: "比較", D: "建造" } },
+            { id: 9, q: "Jim and Linda study numbers and shapes in their ________ class.", zh: "吉姆和琳達在他們的「數學」課上學習數字和形狀。", ans: "D", opts: { A: "English", B: "Geography", C: "History", D: "Mathematics" }, optZh: { A: "英文", B: "地理", C: "歷史", D: "數學" } },
+            { id: 10, q: "It's eleven fifty. The children are hungry now. They want ________ now.", zh: "現在是十一點五十分。孩子們現在餓了，他們現在想吃「午餐」。", ans: "B", opts: { A: "breakfast", B: "lunch", C: "dinner", D: "brunch" }, optZh: { A: "早餐", B: "午餐", C: "晚餐", D: "早午餐" } },
+            { id: 11, q: "Jack has a new ________. He bought it yesterday. Now Jack can walk in the rain.", zh: "傑克有一件新「雨衣」。他昨天買的，現在傑克可以在雨中行走了。", ans: "C", opts: { A: "fur", B: "jacket", C: "raincoat", D: "hat" }, optZh: { A: "毛皮", B: "夾克", C: "雨衣", D: "帽子" } },
+            { id: 12, q: "Last week, Jimmy flew to Florida and ________ some pictures on the plane.", zh: "上週，吉米飛往佛羅里達並在飛機上「拍了」一些照片。", ans: "B", opts: { A: "brought", B: "took", C: "forgot", D: "remembered" }, optZh: { A: "帶來", B: "拍攝/拿", C: "忘記", D: "記得" } },
+            { id: 13, q: "After dinner, the dishes were very ________. Mom wanted me to wash ________.", zh: "晚餐後，盤子非常「髒」。媽媽要我去洗碗。", ans: "B", opts: { A: "light", B: "dirty", C: "heavy", D: "clean" }, optZh: { A: "輕的", B: "髒的", C: "重的", D: "乾淨的" } },
+            { id: 14, q: "One customer ________ a pie and a ________.", zh: "一位顧客「點了」一份派和一杯飲料。", ans: "A", opts: { A: "ordered", B: "washed", C: "studied", D: "dressed" }, optZh: { A: "點餐", B: "清洗", C: "學習", D: "穿著" } },
+            { id: 15, q: "I am reading two books. ________ books are good.", zh: "我正在讀兩本書。「兩本」書都很好看。", ans: "C", opts: { A: "Any", B: "All", C: "Both", D: "Every" }, optZh: { A: "任何", B: "全部(三者以上)", C: "兩者都", D: "每一個" } },
+            { id: 16, q: "Mom bought two jackets for me. One is red, and ________ is blue.", zh: "媽媽幫我買了兩件夾克。一件是紅色的，「另一件」是藍色的。", ans: "D", opts: { A: "one", B: "a", C: "other", D: "the other" }, optZh: { A: "一個", B: "一", C: "其他的", D: "另一個(兩者中)" } },
+            { id: 17, q: "Hot is the ________ of cold.", zh: "熱是冷的「相反詞」。", ans: "A", opts: { A: "opposite", B: "same", C: "different", D: "good" }, optZh: { A: "相反/對立面", B: "相同的", C: "不同的", D: "好的" } },
+            { id: 18, q: "The black belt is not like the white belt. The belts are not ________.", zh: "黑腰帶不像白腰帶。這兩條腰帶不「相像」。", ans: "A", opts: { A: "alike", B: "different", C: "same", D: "like" }, optZh: { A: "相像的(表語)", B: "不同的", C: "相同的", D: "像(介系詞)" } },
+            { id: 19, q: "Mark: Is that man your doctor? Kent: No, that is tall. My doctor is ________.", zh: "馬克：那位男士是你的醫生嗎？肯特：不，那個人很高。我的醫生很「矮」。", ans: "D", opts: { A: "thin", B: "long", C: "lazy", D: "short" }, optZh: { A: "瘦的", B: "長的", C: "懶惰的", D: "矮的/短的" } },
+            { id: 20, q: "________ is the opposite of top.", zh: "「底部」是頂部的相反詞。", ans: "D", opts: { A: "Center", B: "Left", C: "Right", D: "Bottom" }, optZh: { A: "中心", B: "左邊", C: "右邊", D: "底部" } },
+            { id: 21, q: "Look at the picture. The ________ is between the top and the bottom.", zh: "看這張圖片。「中心」位於頂部和底部之間。", ans: "A", opts: { A: "Center", B: "corner", C: "angle", D: "side" }, optZh: { A: "中心", B: "角落", C: "角度", D: "側邊" } },
+            { id: 22, q: "The line on the outside of a circle is called the ________.", zh: "圓形外部的那條線稱為「圓周」。", ans: "C", opts: { A: "diameter", B: "radius", C: "circumference", D: "center" }, optZh: { A: "直徑", B: "半徑", C: "圓周", D: "圓心" } },
+            { id: 23, q: "The line from one side of a circle to the other side is the ________. It touches the center of the circle.", zh: "從圓的一側到另一側的線是「直徑」。它會經過圓心。", ans: "A", opts: { A: "diameter", B: "radius", C: "circumference", D: "center" }, optZh: { A: "直徑", B: "半徑", C: "圓周", D: "圓心" } },
+            { id: 24, q: "We call the line from the outside of a circle to the center of circle the ________.", zh: "我們把從圓周到圓心的線稱為「半徑」。", ans: "B", opts: { A: "diameter", B: "radius", C: "circumference", D: "center" }, optZh: { A: "直徑", B: "半徑", C: "圓周", D: "圓心" } },
+            { id: 25, q: "I ________ the problem, so I can work and solve it.", zh: "我「理解」這個問題，所以我可以運算並解決它。", ans: "A", opts: { A: "understand", B: "mistake", C: "mean", D: "forget" }, optZh: { A: "理解", B: "弄錯", C: "意指", D: "忘記" } },
+            { id: 26, q: "Your answer is correct. You didn't make an error, so you didn't make a ________.", zh: "你的答案是正確的。你沒有犯錯，所以你沒有犯下「錯誤」。", ans: "A", opts: { A: "mistake", B: "reason", C: "plan", D: "group" }, optZh: { A: "錯誤", B: "原因", C: "計畫", D: "團體" } },
+            { id: 27, q: "A ________ line is not a straight line.", zh: "「彎曲的」線不是直線。", ans: "A", opts: { A: "curved", B: "single", C: "clean", D: "yellow" }, optZh: { A: "彎曲的", B: "單一的", C: "乾淨的", D: "黃色的" } },
+            { id: 28, q: "This problem is ________. I don't know the answer.", zh: "這個問題很「難」。我不知道答案。", ans: "B", opts: { A: "easy", B: "hard", C: "sorry", D: "fast" }, optZh: { A: "簡單的", B: "困難的", C: "抱歉的", D: "快速的" } },
+            { id: 29, q: "Kelly: What's your ________? Sue: I made 98. It was an easy test.", zh: "凱莉：你的「分數」是多少？蘇：我考了98分。這是個簡單的測驗。", ans: "D", opts: { A: "plan", B: "stationary", C: "truck", D: "score" }, optZh: { A: "計畫", B: "文具", C: "卡車", D: "分數" } },
+            { id: 30, q: "I'm a ________. My job is hard, but I like it. I fly a small plane over the ________.", zh: "我是一名「飛行員」。我的工作很辛苦但我喜歡，我駕駛小飛機。", ans: "C", opts: { A: "teacher", B: "lawyer", C: "pilot", D: "farmer" }, optZh: { A: "老師", B: "律師", C: "飛行員", D: "農夫" } },
+            { id: 31, q: "It is 5:15 p.m., and Jan is in the kitchen.", zh: "現在是下午 5:15，珍在廚房裡。（推論：珍正在煮晚餐）", ans: "D", opts: { A: "Jan is watching TV.", B: "Jan is taking a bath.", C: "Jan is playing tennis.", D: "Jan is cooking dinner." }, optZh: { A: "珍在看電視", B: "珍在洗澡", C: "珍在打網球", D: "珍在煮晚餐" } },
+            { id: 32, q: "We need to eat fruit and ________ every day to stay ________.", zh: "我們每天需要吃水果和「蔬菜」來保持健康。", ans: "A", opts: { A: "vegetables", B: "cokes", C: "cookies", D: "cook" }, optZh: { A: "蔬菜", B: "可樂", C: "餅乾", D: "廚師/煮" } },
+            { id: 33, q: "Two and one ________ three.", zh: "二加一「等於」三。", ans: "D", opts: { A: "matches", B: "believes", C: "talks", D: "equals" }, optZh: { A: "配對", B: "相信", C: "說話", D: "等於" } },
+            { id: 34, q: "We add two and five, and the ________ are seven.", zh: "我們把二和五相加，「總和」是七。", ans: "A", opts: { A: "total", B: "question", C: "key", D: "math" }, optZh: { A: "總數/總和", B: "問題", C: "鑰匙/關鍵", D: "數學" } },
+            { id: 35, q: "If you ________ one from nine, the answer is eight.", zh: "如果你從九「減去」一，答案是八。", ans: "B", opts: { A: "add", B: "subtract", C: "match", D: "equal" }, optZh: { A: "加", B: "減去", C: "配對", D: "等於" } },
+            { id: 36, q: "Five ________ five equals twenty-five.", zh: "五「乘以」五等於二十五。", ans: "C", opts: { A: "adds", B: "subtracts", C: "times", D: "divides" }, optZh: { A: "加", B: "減", C: "乘以", D: "除以" } },
+            { id: 37, q: "Six divided by two is ________.", zh: "六除以二是「三」。", ans: "B", opts: { A: "two", B: "three", C: "four", D: "five" }, optZh: { A: "二", B: "三", C: "四", D: "五" } },
+            { id: 38, q: "The ________ of each apple is 20 cents; and the total will be 60 cents.", zh: "每顆蘋果的「價格」是 20 美分；總計會是 60 美分。", ans: "A", opts: { A: "price", B: "money", C: "cash", D: "credit" }, optZh: { A: "價格", B: "錢", C: "現金", D: "信用" } },
+            { id: 39, q: "Mom ________ the cake into 16 pieces. She will give a piece to every child at the party.", zh: "媽媽把蛋糕「分成」16 塊。她會給派對上的每個孩子一塊。", ans: "A", opts: { A: "divides", B: "subtracts", C: "adds", D: "multiplies" }, optZh: { A: "分割/除以", B: "減去", C: "增加", D: "乘以" } },
+            { id: 40, q: "Today is ________, but it was cold yesterday.", zh: "今天很「熱」，但昨天很冷。", ans: "C", opts: { A: "freezing", B: "fat", C: "hot", D: "tall" }, optZh: { A: "冰凍的", B: "胖的", C: "炎熱的", D: "高的" } },
+            { id: 41, q: "I need some paper. Do you have ________?", zh: "我需要一些紙。你有「任何(紙)」嗎？(疑問句用 any)", ans: "C", opts: { A: "these", B: "one", C: "any", D: "both" }, optZh: { A: "這些", B: "一個", C: "任何", D: "兩者" } },
+            { id: 42, q: "Choose a correct sentence:", zh: "選出正確的句子：「他十五歲。」(He's fifteen. 或 He is fifteen years old.)", ans: "A", opts: { A: "He's fifteen.", B: "He has fifteen years.", C: "He's fifteen year old.", D: "He is fifteen old." }, optZh: { A: "他十五歲(正確)", B: "文法錯誤", C: "year 漏加 s", D: "文法錯誤" } },
+            { id: 43, q: "A ________ is not an animal.", zh: "「葉子」不是一種動物。", ans: "C", opts: { A: "dog", B: "cat", C: "leaf", D: "bird" }, optZh: { A: "狗", B: "貓", C: "葉子", D: "鳥" } },
+            { id: 44, q: "Did you lock the ________ door?", zh: "你鎖上「後」門了嗎？", ans: "A", opts: { A: "back", B: "low", C: "high", D: "by" }, optZh: { A: "後面的", B: "低的", C: "高的", D: "在旁邊" } },
+            { id: 45, q: "The ________ is the top of the house.", zh: "「屋頂」是房子的最頂端。", ans: "D", opts: { A: "garage", B: "fence", C: "yard", D: "roof" }, optZh: { A: "車庫", B: "圍籬", C: "院子", D: "屋頂" } },
+            { id: 46, q: "The children had to ________ home in the rain.", zh: "孩子們不得不在雨中「跑」回家。(had to 後接原形動詞)", ans: "A", opts: { A: "run", B: "ran", C: "climb", D: "climbed" }, optZh: { A: "跑(原形)", B: "跑(過去式)", C: "爬(原形)", D: "爬(過去式)" } },
+            { id: 47, q: "We ________ to the top of the tree in the back yard yesterday.", zh: "我們昨天「爬」到了後院那棵樹的樹頂。(yesterday 用過去式)", ans: "D", opts: { A: "run", B: "ran", C: "climb", D: "climbed" }, optZh: { A: "跑(原形)", B: "跑(過去式)", C: "爬(原形)", D: "爬(過去式)" } },
+            { id: 48, q: "In the ________, I lived in California; but now I live in New York.", zh: "在「過去」，我住在加州；但現在我住在紐約。", ans: "B", opts: { A: "future", B: "past", C: "before", D: "after" }, optZh: { A: "未來", B: "過去", C: "以前", D: "之後" } },
+            { id: 49, q: "Dan was sick yesterday, so he didn't go to school. He is still not ________.", zh: "丹昨天生病了所以沒去上學。他今天仍然沒有「出席」。", ans: "A", opts: { A: "present", B: "absent", C: "angry", D: "ill" }, optZh: { A: "出席的/在場的", B: "缺席的", C: "生氣的", D: "生病的" } },
+            { id: 50, q: "Don't go to the front door; you must deliver the package in the ________, at the back of the building.", zh: "不要去前門；你必須把包裹送到大樓後方的「後門/後方」。", ans: "D", opts: { A: "past", B: "middle", C: "sidewalk", D: "rear" }, optZh: { A: "過去", B: "中間", C: "人行道", D: "後方/背面" } },
+            { id: 51, q: "It's day on one side of the ________ now. On the other side, it's night.", zh: "現在「地球」的一側是白天，另一側則是黑夜。", ans: "B", opts: { A: "front", B: "earth", C: "ground", D: "hospital" }, optZh: { A: "前面", B: "地球", C: "地面", D: "醫院" } },
+            { id: 52, q: "We can see million of ________ in the sky at night.", zh: "我們在夜晚的天空中可以看到數以百萬計的「星星」。", ans: "A", opts: { A: "stars", B: "moons", C: "lights", D: "winds" }, optZh: { A: "星星", B: "月亮", C: "燈光", D: "風" } },
+            { id: 53, q: "We have some nice ________ in our living room.", zh: "我們客廳裡有一些很棒的「家具」。", ans: "C", opts: { A: "beds", B: "cooks", C: "furniture", D: "bread" }, optZh: { A: "床", B: "廚師", C: "家具(不可數)", D: "麵包" } },
+            { id: 54, q: "The sofa is also called ________.", zh: "沙發也被稱為「長沙發 (couch)」。", ans: "A", opts: { A: "couch", B: "television", C: "table", D: "machine" }, optZh: { A: "長沙發", B: "電視", C: "桌子", D: "機器" } },
+            { id: 55, q: "There are many books in our bookcase. The bookcase has six ________.", zh: "我們的書櫃裡有很多書。這個書櫃有六層「架子」。", ans: "D", opts: { A: "stories", B: "charts", C: "covers", D: "shelves" }, optZh: { A: "故事/樓層", B: "圖表", C: "封面", D: "架子(shelf複數)" } },
+            { id: 56, q: "Mark's cat is lying on the rug. It's also called a ________.", zh: "馬克的貓正躺在小地毯上。它也被稱為「地毯 (carpet)」。", ans: "B", opts: { A: "drapes", B: "carpet", C: "ceiling", D: "lamps" }, optZh: { A: "窗簾", B: "地毯", C: "天花板", D: "檯燈" } },
+            { id: 57, q: "We keep clean dishes in the ________.", zh: "我們把乾淨的碗盤放在「櫥櫃」裡。", ans: "A", opts: { A: "cabinet", B: "opener", C: "sink", D: "pot" }, optZh: { A: "櫥櫃", B: "開罐器", C: "水槽", D: "鍋子" } },
+            { id: 58, q: "The teacher asked the students put their pens and papers in the ________ under the desk.", zh: "老師要求學生把筆和紙放進書桌底下的「抽屜」裡。", ans: "A", opts: { A: "drawer", B: "refrigerator", C: "oven", D: "shelf" }, optZh: { A: "抽屜", B: "冰箱", C: "烤箱", D: "架子" } },
+            { id: 59, q: "We cook the chicken in the ________.", zh: "我們在「爐子/烤箱」上烹煮雞肉。", ans: "D", opts: { A: "faucet", B: "towel", C: "sink", D: "stove" }, optZh: { A: "水龍頭", B: "毛巾", C: "水槽", D: "爐子" } },
+            { id: 60, q: "This is a ________. We put a lot of food in it to keep it fresh.", zh: "這是一台「冰箱」。我們放很多食物在裡面以保持新鮮。", ans: "D", opts: { A: "recorder machine", B: "washing", C: "micro oven", D: "refrigerator" }, optZh: { A: "錄音機", B: "洗滌", C: "微波爐", D: "冰箱" } },
+            { id: 61, q: "The man stood ________ the taxi for a minute.", zh: "那名男子在計程車「旁邊」站了一分鐘。", ans: "B", opts: { A: "buy", B: "by", C: "back", D: "below" }, optZh: { A: "買", B: "在旁邊", C: "後面", D: "在下面" } },
+            { id: 62, q: "He watched the boats on the ________.", zh: "他看著「河」上的船隻。", ans: "A", opts: { A: "river", B: "grass", C: "fence", D: "sky" }, optZh: { A: "河流", B: "草地", C: "圍籬", D: "天空" } },
+            { id: 63, q: "A little boy was playing in the ________.", zh: "一個小男孩正在「院子」裡玩耍。", ans: "C", opts: { A: "world", B: "land", C: "yard", D: "earth" }, optZh: { A: "世界", B: "陸地", C: "院子", D: "地球" } },
+            { id: 64, q: "Sometimes we like to eat some ________ at 10:00 p.m.", zh: "有時候我們喜歡在晚上十點吃一些「點心/宵夜」。", ans: "D", opts: { A: "breakfast", B: "lunch", C: "dinner", D: "snacks" }, optZh: { A: "早餐", B: "午餐", C: "晚餐", D: "點心/零食" } },
+            { id: 65, q: "At night, father likes to read with the ________ on the end table.", zh: "到了晚上，父親喜歡開著茶几上的「檯燈」閱讀。", ans: "B", opts: { A: "oven", B: "lamp", C: "sink", D: "carpet" }, optZh: { A: "烤箱", B: "檯燈", C: "水槽", D: "地毯" } },
+            { id: 66, q: "I'm going to turn on the ________; it's getting hot.", zh: "我要打開「電風扇」；天氣變熱了。", ans: "C", opts: { A: "lamp", B: "table", C: "fan", D: "faucet" }, optZh: { A: "檯燈", B: "桌子", C: "電風扇", D: "水龍頭" } },
+            { id: 67, q: "Mom likes to cook on the ________ she bought from the supermarket.", zh: "媽媽喜歡用她從超市買來的「爐子」做飯。", ans: "B", opts: { A: "store", B: "stove", C: "square", D: "shop" }, optZh: { A: "商店", B: "爐子", C: "正方形/廣場", D: "商店" } },
+            { id: 68, q: "Hot and cold water come from the ________. It's really clean and convenient.", zh: "冷熱水從「水龍頭」流出來。它真的很乾淨又方便。", ans: "A", opts: { A: "faucet", B: "fan", C: "folder", D: "drawer" }, optZh: { A: "水龍頭", B: "電風扇", C: "資料夾", D: "抽屜" } },
+            { id: 69, q: "My sister will be in France on vacation, and I'll have to send them some ________ I took from California. They are so beautiful.", zh: "我姊姊要去法國度假，我得寄一些我在加州拍的「照片」給他們。它們真漂亮。", ans: "D", opts: { A: "refrigerator", B: "floor", C: "cabinet", D: "pictures" }, optZh: { A: "冰箱", B: "地板", C: "櫥櫃", D: "照片" } },
+            { id: 70, q: "My family eat three ________ a day. They are breakfast, lunch, and dinner.", zh: "我們家一天吃三「餐」，分別是早餐、午餐和晚餐。", ans: "B", opts: { A: "malls", B: "meals", C: "meat", D: "milk" }, optZh: { A: "購物中心", B: "餐", C: "肉類", D: "牛奶" } },
+            { id: 71, q: "Sybil will go to Europe this summer. She bought a plane ________ to London. She will be there for about two weeks.", zh: "西比爾今年夏天要去歐洲。她買了一張飛往倫敦的機「票」。她將在那裡待大約兩週。", ans: "A", opts: { A: "ticket", B: "baggage", C: "credit card", D: "check" }, optZh: { A: "票", B: "行李", C: "信用卡", D: "支票" } },
+            { id: 72, q: "My sister and I went to a ________ and sent mails to our friends in States.", zh: "我和姊姊去了一家「郵局」，寄信給我們在美國的朋友。", ans: "D", opts: { A: "department store", B: "bank", C: "grocery store", D: "post office" }, optZh: { A: "百貨公司", B: "銀行", C: "雜貨店", D: "郵局" } },
+            { id: 73, q: "Jim and Jane went to a ________ to buy some ice cream and bread.", zh: "吉姆和珍去了一家「雜貨店/超市」買一些冰淇淋和麵包。", ans: "B", opts: { A: "post office", B: "grocery store", C: "court", D: "school" }, optZh: { A: "郵局", B: "雜貨店/超市", C: "法院/球場", D: "學校" } },
+            { id: 74, q: "Alice will be fifteen years old next year. How old is she this year?", zh: "愛麗絲明年就十五歲了。她今年幾歲？（十四歲）", ans: "C", opts: { A: "twelve", B: "thirteen", C: "fourteen", D: "sixteen" }, optZh: { A: "十二", B: "十三", C: "十四", D: "十六" } },
+            { id: 75, q: "Water ________ at 0°C.", zh: "水在攝氏零度時「結冰」。", ans: "C", opts: { A: "liquefies", B: "changes", C: "freezes", D: "froze" }, optZh: { A: "液化", B: "改變", C: "結冰(現在式)", D: "結冰(過去式)" } },
+            { id: 76, q: "The doctor is putting a ________ in his mouth to take his temperature.", zh: "醫生正把一支「溫度計」放進他嘴裡量體溫。", ans: "D", opts: { A: "diameter", B: "kilometer", C: "barometer", D: "thermometer" }, optZh: { A: "直徑", B: "公里", C: "氣壓計", D: "溫度計" } },
+            { id: 77, q: "Water ________ at 100°C.", zh: "水在攝氏一百度時「沸騰」。", ans: "A", opts: { A: "boils", B: "freezes", C: "loses", D: "changes" }, optZh: { A: "沸騰", B: "結冰", C: "失去", D: "改變" } },
+            { id: 78, q: "The big plane ________. It is in the sky right now.", zh: "這架大飛機「起飛了」。它現在正在天空中。", ans: "C", opts: { A: "took on", B: "took care", C: "took off", D: "took in" }, optZh: { A: "承擔/雇用", B: "照顧", C: "起飛/脫下", D: "吸收/欺騙" } },
+            { id: 79, q: "Mark: Oh, look! A plane is ________ now. Jan: Yeah, that may be our sister's plane. We would ________.", zh: "馬克：喔，你看！一架飛機現在正在「降落」。珍：是啊，那可能是我們姊姊搭的飛機。", ans: "B", opts: { A: "taking off", B: "landing", C: "approaching", D: "escaping" }, optZh: { A: "起飛", B: "降落", C: "接近", D: "逃跑" } },
+            { id: 80, q: "The number of students ________ this month. We had 70 last month, and this month we have 100.", zh: "這個月的學生人數「增加了」。我們上個月有 70 人，這個月有 100 人。", ans: "A", opts: { A: "grew", B: "made", C: "got", D: "took" }, optZh: { A: "成長/增加", B: "製造", C: "得到", D: "拿取" } },
+            { id: 81, q: "It's getting colder. The temperature ________ 7°C in two hours.", zh: "天氣變冷了。氣溫在兩小時內「下降」了 7 度。", ans: "D", opts: { A: "fails", B: "felt", C: "feels", D: "falls" }, optZh: { A: "失敗", B: "感覺(過去式)", C: "感覺", D: "下降/落下" } },
+            { id: 82, q: "For lunch today, Sam ate two sandwiches, three pieces of chicken, some potato salad, and some fruit.", zh: "今天午餐山姆吃了兩個三明治、三塊雞肉、一些馬鈴薯沙拉和水果。（推論：山姆今天非常餓）", ans: "B", opts: { A: "Sam had a big breakfast this morning.", B: "Sam was very hungry toady.", C: "Sam didn't eat much lunch today.", D: "Sam wasn't hungry today at lun" }, optZh: { A: "山姆今天早餐吃很飽", B: "山姆今天非常餓", C: "山姆今天午餐吃不多", D: "山姆今天午餐不餓" } },
+            { id: 83, q: "I studied last night, and I think I'll get a good score today.", zh: "我昨晚有讀書，我想我今天會拿到好成績。（推論：你今天有考試）", ans: "C", opts: { A: "You're going to lunch. Today.", B: "You'll play football", C: "You'll have a test today.", D: "You're doing your homework." }, optZh: { A: "你今天要去吃午餐", B: "你將要踢足球", C: "你今天有一場考試", D: "你正在寫作業" } },
+            { id: 84, q: "Mr. and Mrs. White got their traveler's checks this morning, and now they're leaving.", zh: "懷特夫婦今天早上領了旅行支票，現在正要出發。（推論：他們要去旅行）", ans: "B", opts: { A: "They're staying a hospital.", B: "They're going on a trip", C: "They're going to a bank.", D: "They're driving a new car." }, optZh: { A: "他們待在醫院", B: "他們要去旅行", C: "他們要去銀行", D: "他們開著一輛新車" } },
+            { id: 85, q: "Class starts at 8:30 a.m., Sam, and you're late!", zh: "山姆，早上八點半開始上課，你遲到了！（推論：現在已經超過早上九點了）", ans: "A", opts: { A: "It's after 9:00 a.m.", B: "It's 7 in the morning.", C: "It's five o'clock in the morning.", D: "It's 8:25 a.m." }, optZh: { A: "現在過了早上九點", B: "現在早上七點", C: "現在凌晨五點", D: "現在早上八點二十五分" } },
+            { id: 86, q: "Joe put on a heavy coat, a hat, and gloves and left the building.", zh: "喬穿上厚外套、戴上帽子和手套離開了大樓。（推論：當時是冬天）", ans: "B", opts: { A: "It was summer.", B: "It was winter.", C: "It was spring.", D: "It was fall." }, optZh: { A: "當時是夏天", B: "當時是冬天", C: "當時是春天", D: "當時是秋天" } },
+            { id: 87, q: "George lives near the river, and all his friends visit him on hot summer days.", zh: "喬治住在河邊，他所有的朋友在炎熱的夏日都會去拜訪他。（推論：喬治的朋友喜歡游泳）", ans: "D", opts: { A: "George usually goes to his friends' houses", B: "George's mother is a very good cook.", C: "George plays basketball in", D: "George's friends like to swim" }, optZh: { A: "喬治常去朋友家", B: "喬治的媽媽很會做菜", C: "喬治打籃球", D: "喬治的朋友喜歡游泳" } },
+            { id: 88, q: "Mary got her soap, a towel, and a washcloth.", zh: "瑪麗拿了她的肥皂、一條毛巾和一條洗臉巾。（推論：她想要洗個澡）", ans: "A", opts: { A: "She wants to take a shower.", B: "She went to the store.", C: "She needs some cigarettes.", D: "She's tired and thirsty." }, optZh: { A: "她想要淋浴洗澡", B: "她去了商店", C: "她需要一些香菸", D: "她又累又渴" } },
+            { id: 89, q: "________ is the opposite of south.", zh: "「北方」是南方的相反詞。", ans: "A", opts: { A: "North", B: "West", C: "East", D: "Center" }, optZh: { A: "北方", B: "西方", C: "東方", D: "中心" } },
+            { id: 90, q: "North, south, east, and west are all ________.", zh: "東、南、西、北全都是「方位/方向」。", ans: "C", opts: { A: "dictionary", B: "dictators", C: "directions", D: "delivery" }, optZh: { A: "字典", B: "獨裁者", C: "方向/方位", D: "遞送" } },
+            { id: 91, q: "Canada is ________ of the United States.", zh: "加拿大位於美國的「北方」。", ans: "A", opts: { A: "north", B: "south", C: "east", D: "west" }, optZh: { A: "北方", B: "南方", C: "東方", D: "西方" } },
+            { id: 92, q: "I'll meet you at the ________ of Broadway and First St. See you then.", zh: "我會在百老匯大道和第一街的「轉角/交叉口」跟你碰面。到時見。", ans: "D", opts: { A: "summer", B: "space", C: "Monday", D: "corner" }, optZh: { A: "夏天", B: "空間", C: "星期一", D: "轉角/街角" } },
+            { id: 93, q: "Bill: Excuse me, ma'am. How do I get to the post office? Dave: Don't turn right. Don't turn left. Just go ________ ahead; you wouldn't miss it.", zh: "比爾：請問郵局怎麼走？戴夫：不要右轉也不要左轉，只要「直」走，你不會錯過的。", ans: "D", opts: { A: "down", B: "up", C: "between", D: "straight" }, optZh: { A: "向下", B: "向上", C: "在之間", D: "筆直地" } },
+            { id: 94, q: "The man plays basketball in the ________.", zh: "那名男子在「體育館/健身房」裡打籃球。", ans: "B", opts: { A: "restaurant", B: "gym", C: "castle", D: "office" }, optZh: { A: "餐廳", B: "體育館/健身房", C: "城堡", D: "辦公室" } },
+            { id: 95, q: "Jean: I think we ________ something. Bob: What's that? I can't remember. Jean: Did you shut the car ________.", zh: "珍：我想我們「忘記」了某件事。鮑伯：是什麼？我想不起來。", ans: "A", opts: { A: "forgot", B: "lose", C: "played", D: "did" }, optZh: { A: "忘記(過去式)", B: "遺失", C: "玩", D: "做" } },
+            { id: 96, q: "Late this morning, Ed ate a very big breakfast.", zh: "今天早上晚些時候，艾德吃了一頓非常豐盛的早餐。（推論：他在午餐時間不會餓）", ans: "B", opts: { A: "He'll eat a big lunch and dinner.", B: "He won't be hungry at lunch time.", C: "He had two pieces of toast for breakfast.", D: "He is eating a big lunch now." }, optZh: { A: "他會吃豐盛的午晚餐", B: "他午餐時間不會餓", C: "他早餐吃了兩片吐司", D: "他現在正在吃大餐" } },
+            { id: 97, q: "On the first day, the Whites drove for seven hours and then stopped at a hotel for the night.", zh: "第一天，懷特一家開了七小時的車，然後在一家旅館停下來過夜。（推論：他們正在旅行）", ans: "A", opts: { A: "They're taking a trip.", B: "They like to eat breakfast out.", C: "They don't have any money.", D: "They have a new car." }, optZh: { A: "他們正在旅行", B: "他們喜歡在外面吃早餐", C: "他們沒有任何錢", D: "他們有一輛新車" } },
+            { id: 98, q: "Stan has to study English every night.", zh: "史丹每天晚上都必須讀英文。（推論：史丹可能是一名學生）", ans: "A", opts: { A: "Stan may be a student.", B: "He's also learning French.", C: "Stan's English class is large.", D: "English is easy for him." }, optZh: { A: "史丹可能是個學生", B: "他也在學法文", C: "史丹的英文班很大", D: "英文對他來說很簡單" } },
+            { id: 99, q: "Greg's learning Spanish from Ms. Rivas.", zh: "葛雷格正在向里瓦斯女士學習西班牙文。（推論：里瓦斯女士是一名老師）", ans: "B", opts: { A: "Greg is a mechanic.", B: "Ms. Rivas is a teacher.", C: "Greg's studying French, too.", D: "Ms. Rivas speaks French, too." }, optZh: { A: "葛雷格是技工", B: "里瓦斯女士是老師", C: "葛雷格也在學法文", D: "里瓦斯女士也會說法文" } },
+            { id: 100, q: "Fred packed a small suitcase.", zh: "佛瑞德打包了一個小行李箱。（推論：他去旅行了）", ans: "C", opts: { A: "He bought a new house.", B: "He went downtown.", C: "He went on a trip.", D: "He stayed in bed." }, optZh: { A: "他買了新房子", B: "他去了市中心", C: "他去旅行了", D: "他待在床上" } },
+            { id: 101, q: "Mary gets in her car and drives to the hospital everyday.", zh: "瑪麗每天上車並開車去醫院。（推論：她在醫院工作）", ans: "C", opts: { A: "She lives at the hospital.", B: "Her husband is a doctor.", C: "She works at the hospital.", D: "She likes the hospital food." }, optZh: { A: "她住在醫院", B: "她先生是醫生", C: "她在醫院工作", D: "她喜歡醫院的食物" } },
+            { id: 102, q: "Sharon took some letters to the post office.", zh: "雪倫帶了一些信去郵局。（推論：她想要寄信）", ans: "A", opts: { A: "She wanted to mail them.", B: "She likes to read.", C: "She picked up a pen.", D: "She gave me a stamp." }, optZh: { A: "她想要寄出它們", B: "她喜歡閱讀", C: "她撿起一支筆", D: "她給了我一張郵票" } },
+            { id: 103, q: "Frank is trying to get in shape.", zh: "法蘭克正努力保持身材健美。（推論：他每天在健身房運動）", ans: "D", opts: { A: "He drives a beautiful new car.", B: "He always eats at the mess hall.", C: "He sees the doctor every week.", D: "He works out at the gym everyday." }, optZh: { A: "他開漂亮的新車", B: "他總是在食堂吃飯", C: "他每週看醫生", D: "他每天在健身房運動" } },
+            { id: 104, q: "Every day, Greg goes to the gym on the base. He puts on his gym clothes and begins to ________.", zh: "每天葛雷格都會去基地的健身房。他穿上運動服然後開始「運動」。", ans: "C", opts: { A: "sleep", B: "wash dishes", C: "exercise", D: "work" }, optZh: { A: "睡覺", B: "洗碗", C: "運動/鍛鍊", D: "工作" } },
+            { id: 105, q: "Sherry: Is this your cap? Sharon: No, it's not ________. It's his.", zh: "雪莉：這是你的帽子嗎？雪倫：不，這不是「我的」。這是他的。", ans: "A", opts: { A: "mine", B: "hers", C: "yours", D: "theirs" }, optZh: { A: "我的(所有格代名詞)", B: "她的", C: "你的", D: "他們的" } },
+            { id: 106, q: "Jack: How's your dessert? Ben: Mines' delicious. How's ________?", zh: "傑克：你的甜點如何？班：我的很好吃。「你的」呢？", ans: "D", opts: { A: "our", B: "theirs", C: "your", D: "yours" }, optZh: { A: "我們的", B: "他們的", C: "你的(形容詞)", D: "你的(所有格代名詞)" } },
+            { id: 107, q: "The letter is form the president. The letter is very ________. Don't forget to reply on time.", zh: "這封信是總統寄來的。這封信非常「重要」，別忘了準時回覆。", ans: "C", opts: { A: "useless", B: "meaningless", C: "important", D: "awful" }, optZh: { A: "無用的", B: "無意義的", C: "重要的", D: "糟糕的" } },
+            { id: 108, q: "The movie is very good today; however, the one yesterday was ________.", zh: "今天的電影非常好看；然而，昨天的那部卻很「糟糕」。", ans: "B", opts: { A: "terrific", B: "terrible", C: "great", D: "gigantic" }, optZh: { A: "極好的", B: "糟糕的/可怕的", C: "很棒的", D: "巨大的" } },
+            { id: 109, q: "James: How is the book about adventure in Africa? Jimmy: Well, it's really ________. I want to read ________.", zh: "詹姆斯：那本關於非洲冒險的書如何？吉米：嗯，它真的很「有趣」。", ans: "D", opts: { A: "frightening", B: "terrific", C: "boring", D: "interesting" }, optZh: { A: "令人害怕的", B: "極好的", C: "無聊的", D: "有趣的" } },
+            { id: 110, q: "Charlie: Jack, do you have a watch? ________ Jack: It's 3:20. What? Charlie: It's time for the movie. Let's not miss it.", zh: "查理：傑克，你有戴手錶嗎？「現在幾點了？」傑克：三點二十分。", ans: "A", opts: { A: "What time is it? Going?", B: "Where are you", C: "How old are you?", D: "How's it going on?" }, optZh: { A: "現在幾點了？", B: "你在哪裡", C: "你幾歲？", D: "近況如何？" } },
+            { id: 111, q: "Try not to have more than three days between workouts, or you will ________.", zh: "兩次運動之間盡量不要間隔超過三天，否則你會「身材走樣/體能退步」。", ans: "A", opts: { A: "get out of shape interested", B: "stay healthy", C: "become more", D: "have a good time" }, optZh: { A: "身材走樣/體能變差", B: "保持健康", C: "變得更...", D: "玩得愉快" } },
+            { id: 112, q: "Don't forget to ________ regularly. It's really good for your ________.", zh: "別忘了定期「運動/鍛鍊」。這對你的健康真的很有益。", ans: "A", opts: { A: "work out", B: "wash dishes", C: "take a bus", D: "mail a letter" }, optZh: { A: "運動/鍛鍊", B: "洗碗", C: "搭公車", D: "寄信" } },
+            { id: 113, q: "Tony: Can I use your phone? I need to make a call. Juan: Is that a ________ call? Tony: Yes, I'm going to call up a friend here in the city.", zh: "東尼：我可以借用你的電話嗎？胡安：那是「市內」電話嗎？東尼：是的，我要打給市區裡的朋友。", ans: "A", opts: { A: "local", B: "global", C: "international", D: "expensive" }, optZh: { A: "當地的/市內的", B: "全球的", C: "國際的", D: "昂貴的" } },
+            { id: 114, q: "Tony: I'm going to call up a friend in New York. Oh, no. ________. Juan: Well, you should hang up the phone and try again in a few minutes.", zh: "東尼：我要打給紐約的朋友。喔，不，「他正在講另一通電話(佔線)」。胡安：那你應該掛斷電話幾分鐘後再試。", ans: "D", opts: { A: "The line is straight.", B: "Boys! You should stand in a line.", C: "You must not cross the opposite lane", D: "He is on the other line." }, optZh: { A: "這條線是直的", B: "男孩們！你們應該排隊", C: "不可跨越對向車道", D: "他在另一條線上(佔線中)" } },
+            { id: 115, q: "Tony: Hello, Is Karen there? Kathy: ________. I'll call her. Hang up the phone.", zh: "東尼：哈囉，請問凱倫在嗎？凱西：「請稍等一下。」我去叫她。", ans: "A", opts: { A: "Just a minute.", B: "Insert two coins.", C: "The operator will answer you.", D: "The line is straight." }, optZh: { A: "請稍等一下", B: "投入兩枚硬幣", C: "接線生會回答你", D: "這條線是直的" } },
+            { id: 116, q: "Frank: Where do you work? Harry: I work in a ________. We make lots of furniture.", zh: "法蘭克：你在哪裡工作？哈利：我在一家「工廠」工作。我們製造很多家具。", ans: "C", opts: { A: "grocery store", B: "bookstore", C: "factory", D: "restaurant" }, optZh: { A: "雜貨店", B: "書店", C: "工廠", D: "餐廳" } },
+            { id: 117, q: "Frank cashed a check.", zh: "法蘭克兌現了一張支票。（推論：他需要一些錢）", ans: "C", opts: { A: "He bought a new car.", B: "He stayed at a hotel.", C: "He needed some money.", D: "He wrote some letters." }, optZh: { A: "他買了新車", B: "他住在旅館", C: "他需要一些錢", D: "他寫了一些信" } },
+            { id: 118, q: "The Madisons paid their dinner check.", zh: "麥迪遜一家付了他們的晚餐帳單。（推論：他們在餐廳吃晚餐）", ans: "C", opts: { A: "They went to the grocery store.", B: "They wore their new clothes.", C: "They ate dinner at a ________", D: "They had their dinner at ________" }, optZh: { A: "他們去了雜貨店", B: "他們穿著新衣服", C: "他們在餐廳吃晚餐", D: "他們在...吃晚餐" } },
+            { id: 119, q: "Oh, I didn't bring my raincoat!", zh: "喔，我沒帶雨衣！（推論：外面正在下雨）", ans: "A", opts: { A: "It's raining outside.", B: "It's a sunny day today.", C: "The sun is shining.", D: "It's night time now." }, optZh: { A: "外面正在下雨", B: "今天是晴天", C: "陽光普照", D: "現在是夜晚" } },
+            { id: 120, q: "Dan left a message ten minutes ago.", zh: "丹十分鐘前留了言。（推論：他剛才在通話線上）", ans: "C", opts: { A: "He's writing a check.", B: "He's taking pictures.", C: "He was on line.", D: "He's angry." }, optZh: { A: "他正在寫支票", B: "他正在拍照", C: "他剛才在線上(打電話)", D: "他很生氣" } },
+            { id: 121, q: "Jan took some medicine and went to bed.", zh: "珍吃了一些藥然後上床睡覺了。（推論：她生病了）", ans: "A", opts: { A: "She's sick.", B: "She's a doctor.", C: "She's healthy.", D: "She's angry." }, optZh: { A: "她生病了", B: "她是醫生", C: "她很健康", D: "她很生氣" } },
+            { id: 122, q: "Ray hung up the phone.", zh: "雷掛斷了電話。（推論：他結束了通話）", ans: "B", opts: { A: "He's talking to someone.", B: "He finished his call.", C: "It's a public phone.", D: "Long-distance calls are ________" }, optZh: { A: "他正在跟某人說話", B: "他結束了通話", C: "這是公用電話", D: "長途電話是..." } },
+            { id: 123, q: "The line is busy.", zh: "電話忙線中。（推論：有人正在通話）", ans: "B", opts: { A: "It's a pay phone. Slot.", B: "Someone is talking.", C: "Put money in the ________", D: "Make your call now." }, optZh: { A: "這是投幣式電話", B: "有人正在講電話", C: "把錢放進...", D: "現在撥打電話" } },
+            { id: 124, q: "He asked his father for money.", zh: "他向父親要錢。（推論：他需要一些錢）", ans: "D", opts: { A: "He had traveler's checks.", B: "He has money in the bank.", C: "He cashed his check.", D: "He needs some money." }, optZh: { A: "他有旅行支票", B: "他銀行裡有錢", C: "他兌現了支票", D: "他需要一些錢" } },
+            { id: 125, q: "Carol: Can you help me, please? I want to make a phone call. Sam: Sure, first pick up the receiver. Then, ________ the coins into the slot.", zh: "卡蘿：請問你能幫我嗎？我想打電話。山姆：當然，先拿起話筒，然後把硬幣「投入」投幣孔。", ans: "C", opts: { A: "flip", B: "withdraw", C: "deposit", D: "gave" }, optZh: { A: "翻轉", B: "提款", C: "投入/存入", D: "給予" } },
+            { id: 126, q: "Mr. Miller: It's 2:00 right now. I'll be ________ in about two hours. Ms. Draft: All right, Mr. Miller. See you ________.", zh: "米勒先生：現在是兩點鐘，我大約兩小時後會「回來」。", ans: "C", opts: { A: "below", B: "from", C: "back", D: "front" }, optZh: { A: "在下方", B: "從", C: "回來", D: "前面" } },
+            { id: 127, q: "Ms. Craft: This is Ms. Craft. ________ Mr. Brown: Yes. Is Mr. Miller there? Ms. Craft: No. Mr. Miller isn't here. He'll be back in an hour.", zh: "克拉夫特女士：我是克拉夫特女士，「請問需要幫忙嗎？」布朗先生：是的，請問米勒先生在嗎？", ans: "A", opts: { A: "May I help you?", B: "take a message", C: "Boys! You should stand in a line.", D: "He needed some money." }, optZh: { A: "請問需要幫忙嗎？", B: "留個言", C: "男孩們應該排隊", D: "他需要一些錢" } },
+            { id: 128, q: "Mr. Miller: I'm back! Did I get any calls? Ms. Craft: Yes, Mr. Brown called. Mr. Miller: Did he ________? Ms. Craft: Yes, it'________", zh: "米勒先生：我回來了！有我的電話嗎？克拉夫特女士：有，布朗先生打來過。米勒先生：他有「留言」嗎？", ans: "A", opts: { A: "leave a message", B: "take a message", C: "come back on time", D: "help you with that" }, optZh: { A: "留言(打電話者)", B: "代記留言(接電話者)", C: "準時回來", D: "幫你處理那個" } },
+            { id: 129, q: "Alan: Hello. James: Hello.", zh: "艾倫：哈囉。詹姆斯：哈囉。（電話禮儀應答：「我是艾倫，請問哪位來電？」）", ans: "A", opts: { A: "Alan: Yes. Who's calling", B: "Is David there?", C: "Where is he going?", D: "What is he doing" }, optZh: { A: "我是艾倫，請問哪位來電？", B: "大衛在嗎？", C: "他要去哪裡？", D: "他正在做什麼？" } },
+            { id: 130, q: "David, May I speak to Mr. Jon Barr? Mr. Jon Barr: This is Jon Barr ________.", zh: "大衛：請問我可以跟約翰·巴爾先生說話嗎？約翰·巴爾先生：我就是約翰·巴爾「本人(正在講話)」。", ans: "B", opts: { A: "speaks", B: "speaking", C: "talking", D: "talks" }, optZh: { A: "說話(三單)", B: "正在說話(電話用語)", C: "談話", D: "談話(三單)" } },
+            { id: 131, q: "Last Sunday, Lt West ________ an apartment. He needs to find one ________.", zh: "上週日，韋斯特中尉「尋找」了一間公寓。他需要找一間住處。", ans: "D", opts: { A: "next Monday.", B: "looked after", C: "look upon", D: "looked for" }, optZh: { A: "下週一", B: "照顧", C: "看待", D: "尋找(過去式)" } },
+            { id: 132, q: "James Black: I like this apartment with two bedrooms. What's the ________ for it? Manager: Well, the rent is $3000 a month.", zh: "詹姆斯·布萊克：我喜歡這間兩房的公寓。它的「租金」是多少？經理：嗯，月租是 3000 美元。", ans: "C", opts: { A: "deposit", B: "credit", C: "rent", D: "check" }, optZh: { A: "押金/存款", B: "信用", C: "租金", D: "支票" } },
+            { id: 133, q: "The Olsons made hotel reservations for next weekend.", zh: "歐森一家預訂了下週末的飯店。（推論：他們打算去旅行）", ans: "B", opts: { A: "They'll stay at our house.", B: "They're going to take a trip.", C: "They'll eat dinner out tonight.", D: "They're going to a movie." }, optZh: { A: "他們會住我們家", B: "他們要去旅行", C: "他們今晚要在外面吃晚餐", D: "他們要去看電影" } },
+            { id: 134, q: "Jeff always drives his mom's car.", zh: "傑夫總是開他媽媽的車。（推論：他自己沒有車）", ans: "C", opts: { A: "He doesn't have any identification.", B: "He doesn't have a driver's license.", C: "He doesn't have a car.", D: "He doesn't have a home." }, optZh: { A: "他沒有任何證件", B: "他沒有駕照", C: "他沒有車", D: "他沒有家" } },
+            { id: 135, q: "At 9:00 every morning, James goes to the bank on Main St.", zh: "每天早上九點，詹姆斯都會去主街上的銀行。（推論：他在銀行工作）", ans: "B", opts: { A: "He studies English everyday.", B: "He works at the bank.", C: "He needs to buy some things.", D: "He plays volleyball there." }, optZh: { A: "他每天讀英文", B: "他在銀行工作", C: "他需要買些東西", D: "他在那裡打排球" } },
+            { id: 136, q: "Bill is walking into the school with some books in his arms.", zh: "比爾懷裡抱著一些書走進學校。（推論：比爾是一名學生）", ans: "C", opts: { A: "Bill is a mechanic.", B: "Bill is a pilot.", C: "Bill is a student.", D: "Bill is a cook." }, optZh: { A: "比爾是技工", B: "比爾是飛行員", C: "比爾是學生", D: "比爾是廚師" } },
+            { id: 137, q: "Frank put a quarter in the slot.", zh: "法蘭克把一枚 25 分硬幣投進投幣孔。（推論：他打了一通電話）", ans: "D", opts: { A: "He bought a new car.", B: "He wanted new shoes.", C: "He took a fast taxi.", D: "He made a phone call." }, optZh: { A: "他買了新車", B: "他想要新鞋", C: "他搭了快車", D: "他打了一通電話" } },
+            { id: 138, q: "Go two blocks south and then turn right.", zh: "往南走兩個街區然後右轉。（推論：有人需要問路指引）", ans: "C", opts: { A: "Someone feels cold.", B: "Someone has some money.", C: "Someone needed directions.", D: "Someone is taking a shower." }, optZh: { A: "有人覺得冷", B: "有人有一些錢", C: "有人需要方向指引", D: "有人正在洗澡" } },
+            { id: 139, q: "The temperature is 39°C outside.", zh: "外面氣溫是攝氏 39 度。（推論：天氣很熱）", ans: "A", opts: { A: "It's hot.", B: "It's cold", C: "It's snowing", D: "It's winter." }, optZh: { A: "天氣很熱", B: "天氣很冷", C: "正在下雪", D: "現在是冬天" } },
+            { id: 140, q: "My pictures are ________ than yours.", zh: "我的照片比你的「更好」。(than 前面用比較級 better)", ans: "B", opts: { A: "best", B: "better", C: "beautiful", D: "more" }, optZh: { A: "最好的", B: "更好的", C: "美麗的", D: "更多的" } },
+            { id: 141, q: "Question number four was the ________ difficult one.", zh: "第四題是「最不」困難的一題。(the + 最高級 least)", ans: "A", opts: { A: "least", B: "less", C: "worst", D: "best" }, optZh: { A: "最少的/最不", B: "較少的", C: "最糟的", D: "最好的" } },
+            { id: 142, q: "Which restaurant downtown is the ________ one?", zh: "市中心哪一家餐廳是「最好的」？(the + 最高級 best)", ans: "D", opts: { A: "least", B: "most", C: "better", D: "best" }, optZh: { A: "最少的", B: "最多的", C: "較好的", D: "最好的" } },
+            { id: 143, q: "Tell Mr. Brown that I may need ________ him today.", zh: "告訴布朗先生我今天可能需要「見」他。(need to + 原形動詞)", ans: "C", opts: { A: "to study", B: "to wait", C: "to see", D: "to do" }, optZh: { A: "去讀書", B: "去等待", C: "去見面", D: "去做" } },
+            { id: 144, q: "Go three ________, then turn left.", zh: "走三個「街區」，然後左轉。", ans: "C", opts: { A: "weeks", B: "moments", C: "blocks", D: "bells" }, optZh: { A: "週", B: "片刻", C: "街區", D: "鈴鐺" } },
+            { id: 145, q: "Can you give me ________ to the hospital?", zh: "你能告訴我往醫院的「方向指引」嗎？", ans: "C", opts: { A: "change", B: "conversation", C: "directions", D: "operator" }, optZh: { A: "零錢/改變", B: "對話", C: "方向/路線指引", D: "接線生" } },
+            { id: 146, q: "George ________ on the ice, but he's okay.", zh: "喬治在冰上「滑倒了」，但他沒事。", ans: "D", opts: { A: "look for", B: "call up", C: "hung up", D: "fell down" }, optZh: { A: "尋找", B: "打電話", C: "掛斷", D: "跌倒(過去式)" } },
+            { id: 147, q: "Alice ________ flowers in her garden.", zh: "愛麗絲在她的花園裡「種植」花朵。", ans: "B", opts: { A: "works out", B: "grows", C: "rents", D: "shuts" }, optZh: { A: "運動", B: "種植/生長", C: "租借", D: "關閉" } },
+            { id: 148, q: "The plane will ________ at 3:00 this afternoon.", zh: "飛機將於今天下午三點「降落」。", ans: "D", opts: { A: "pay", B: "remember", C: "miss", D: "land" }, optZh: { A: "付款", B: "記得", C: "錯過", D: "降落" } },
+            { id: 149, q: "The ________ in front of our house is narrow.", zh: "我們家前面的「馬路」很窄。", ans: "A", opts: { A: "road", B: "mile", C: "deposit", D: "speed" }, optZh: { A: "道路", B: "英里", C: "存款", D: "速度" } },
+            { id: 150, q: "I cannot find my hat. Who ________ it?", zh: "我找不到我的帽子。是誰把帽子「藏起來」了？(後面已有 it，動詞用 hid)", ans: "C", opts: { A: "hide", B: "hike", C: "hid", D: "hid it" }, optZh: { A: "藏(原形)", B: "健行", C: "藏(過去式)", D: "藏它(重複it)" } },
+            { id: 151, q: "Mike: I think I lost my pen. Louis: You didn't ________ it. It's on the desk!", zh: "麥克：我想我把筆弄丟了。路易斯：你沒有「弄丟」它，它就在書桌上！(didn't 後接原形 lose)", ans: "B", opts: { A: "loss", B: "lose", C: "losed", D: "lost" }, optZh: { A: "損失(名詞)", B: "遺失(原形動詞)", C: "錯誤拼法", D: "遺失(過去式)" } },
+            { id: 152, q: "I didn't spend all my money shopping. I just ________ $25.00.", zh: "我購物沒有花光所有的錢。我只「花了」25 美元。(過去式 spent)", ans: "C", opts: { A: "spend", B: "spell", C: "spent", D: "spare" }, optZh: { A: "花費(原形)", B: "拼寫", C: "花費(過去式)", D: "抽出/備用" } },
+            { id: 153, q: "There's nothing in my suitcase. Did you take my clothes ________ my suitcase?", zh: "我的行李箱裡什麼都沒有。你把我的衣服「從」行李箱裡「拿出來」了嗎？", ans: "A", opts: { A: "out of", B: "up", C: "above", D: "without" }, optZh: { A: "從...裡面出來", B: "向上", C: "在上方", D: "沒有" } },
+            { id: 154, q: "I had $350.00 in my saving account. I ________ $250.00. Now I only have $100.00.", zh: "我儲蓄帳戶裡原本有 350 美元，我「提領了」250 美元，現在只剩 100 美元。", ans: "D", opts: { A: "withdraw", B: "within", C: "drew", D: "withdrew" }, optZh: { A: "提款(原形)", B: "在...之內", C: "畫/拉", D: "提款(過去式)" } },
+            { id: 155, q: "Teller: Good morning. ________? Mrs. Morris: Yes, I want to withdraw some money from my saving account.", zh: "櫃員：早安，「請問需要什麼服務嗎？」莫里斯太太：是的，我想從儲蓄帳戶提領一些錢。", ans: "A", opts: { A: "May I help you", B: "Welcome", C: "You're welcome", D: "Coffee or tea" }, optZh: { A: "請問需要幫忙嗎", B: "歡迎", C: "不客氣", D: "咖啡或茶" } },
+            { id: 156, q: "If you want to make this ________, please fill in the form.", zh: "如果你想辦理這筆「提款」，請填寫這張表格。(this 後接名詞 withdrawal)", ans: "C", opts: { A: "withdraw", B: "withdrew", C: "withdrawal", D: "within" }, optZh: { A: "提款(動詞)", B: "提款(過去式)", C: "提款(名詞)", D: "在...之內" } },
+            { id: 157, q: "This is a withdrawal slip. Please ________ the paper for me.", zh: "這是一張提款單。請幫我「填寫」這張單子。", ans: "B", opts: { A: "fuel in", B: "fill out", C: "feel in", D: "fool in" }, optZh: { A: "加油", B: "填寫(表格)", C: "感覺", D: "愚弄" } },
+            { id: 158, q: "Mark: Strange. I can't find my ID card! Robert: When was the last time you took it out of your ________.", zh: "馬克：奇怪，我找不到我的身分證！羅伯特：你上次把它從你的「皮夾」拿出來是什麼時候？", ans: "D", opts: { A: "purse", B: "Wallace", C: "pearl", D: "wallet" }, optZh: { A: "女用手提包", B: "華萊士(人名)", C: "珍珠", D: "皮夾/錢包" } },
+            { id: 159, q: "Hanna: I lost my credit card! Robert: You have to call your bank ________; otherwise others will use the money in your account!", zh: "漢娜：我弄丟了信用卡！羅伯特：你必須「立即」打電話給銀行；否則別人會盜用你帳戶裡的錢！(副詞修飾動詞 call)", ans: "A", opts: { A: "immediately", B: "immense", C: "immorally", D: "immediate" }, optZh: { A: "立即地(副詞)", B: "巨大的", C: "不道德地", D: "立即的(形容詞)" } },
+            { id: 160, q: "When you lose your ID card, you have to call your bank immediately. You have to call your bank ________!", zh: "當你遺失身分證時，你必須立即打電話給銀行。你必須「馬上」打給銀行！(immediately = right away)", ans: "D", opts: { A: "right here", B: "right", C: "slowly", D: "right away" }, optZh: { A: "就在這裡", B: "對的/右邊", C: "緩慢地", D: "立刻/馬上" } },
+            { id: 161, q: "I want to save some money in my account. I want to make a ________.", zh: "我想存一些錢進我的帳戶。我想辦理「存款」。", ans: "C", opts: { A: "account", B: "withdrawal", C: "deposit", D: "disposure" }, optZh: { A: "帳戶", B: "提款", C: "存款", D: "處置" } },
+            { id: 162, q: "After you fill in the deposit slip, please ________ your name.", zh: "填完存款單後，請「簽上」你的名字。", ans: "A", opts: { A: "sign", B: "sung", C: "sing", D: "design" }, optZh: { A: "簽名", B: "唱歌(過去分詞)", C: "唱歌", D: "設計" } },
+            { id: 163, q: "Mark: I want to make a withdrawal. Teller: Yes. Would you like your cash in large or small ________?", zh: "馬克：我想提款。櫃員：好的，請問您的現金要大鈔還是小額「鈔票」？", ans: "B", opts: { A: "bell", B: "bill", C: "bully", D: "beer" }, optZh: { A: "鈴鐺", B: "鈔票/帳單", C: "霸凌", D: "啤酒" } },
+            { id: 164, q: "Please sign your name at the bottom of the slip. We need ________.", zh: "請在單子底部簽名。我們需要「簽名」。", ans: "A", opts: { A: "signature", B: "signal", C: "sign", D: "assignment" }, optZh: { A: "簽名(名詞)", B: "信號", C: "簽名(動詞)/標誌", D: "作業/任務" } },
+            { id: 165, q: "Mark: Why was Albert late this morning? Robert: ________ he didn't wake up on time.", zh: "馬克：亞伯特今天早上為什麼遲到？羅伯特：「因為」他沒有準時醒來。", ans: "B", opts: { A: "Furthermore", B: "Because", C: "Afterwards", D: "But" }, optZh: { A: "此外", B: "因為", C: "後來", D: "但是" } },
+            { id: 166, q: "Are you tired ________ you worked out yesterday?", zh: "你覺得累是「因為」你昨天健身運動了嗎？", ans: "D", opts: { A: "between", B: "be gone", C: "before", D: "because" }, optZh: { A: "在...之間", B: "離開", C: "在...之前", D: "因為" } },
+            { id: 167, q: "Is he studying ________ he's going to have a test tomorrow?", zh: "他正在讀書是「因為」他明天要考試嗎？", ans: "C", opts: { A: "Be gone", B: "before", C: "because", D: "between" }, optZh: { A: "離開", B: "在...之前", C: "因為", D: "在...之間" } },
+            { id: 168, q: "The airplane didn't ________ because the ________.", zh: "飛機沒有「起飛」，因為天氣惡劣。", ans: "B", opts: { A: "take over", B: "take off", C: "take care", D: "take turns" }, optZh: { A: "接管", B: "起飛", C: "保重/照顧", D: "輪流" } },
+            { id: 169, q: "They are standing ________, waiting for the concert tonight.", zh: "他們正站著「排隊」，等待今晚的演唱會。", ans: "C", opts: { A: "in owe", B: "on the air", C: "in line", D: "lines" }, optZh: { A: "虧欠", B: "廣播中", C: "排隊", D: "線條" } },
+            { id: 170, q: "My mother usually buy bread, milk, and eggs in the ________.", zh: "我媽媽通常在「雜貨店/超市」買麵包、牛奶和雞蛋。", ans: "B", opts: { A: "hotel", B: "grocery", C: "factory", D: "camp" }, optZh: { A: "飯店", B: "雜貨店/食品店", C: "工廠", D: "營地" } },
+            { id: 171, q: "The woman eats too much. She is ________.", zh: "那位女士吃太多了。她「身材走樣/發胖」了。", ans: "C", opts: { A: "out of order", B: "out of time", C: "out of shape", D: "out of mind" }, optZh: { A: "故障", B: "沒時間", C: "身材走樣", D: "發瘋" } },
+            { id: 172, q: "You must have put too much sugar in the cake. It ________ too sweet.", zh: "你一定在蛋糕裡放了太多糖。它「嚐起來」太甜了。(主詞 It 為三單，連綴動詞用 tastes)", ans: "A", opts: { A: "tastes", B: "taste like", C: "taste", D: "test" }, optZh: { A: "嚐起來(三單)", B: "嚐起來像(後接名詞)", C: "嚐起來(原形)", D: "測試" } },
+            { id: 173, q: "The black coffee ________.", zh: "這杯黑咖啡「嚐起來」很苦。(主詞 coffee 不可數視為單數，用 tastes)", ans: "D", opts: { A: "taste", B: "tasted like", C: "test", D: "tastes" }, optZh: { A: "嚐起來(原形)", B: "嚐起來像", C: "測試", D: "嚐起來(三單)" } },
+            { id: 174, q: "He had a fever. His forehead ________ very hot.", zh: "他發燒了。他的額頭「摸起來」非常燙。(前句 had 為過去式，故用 felt)", ans: "C", opts: { A: "feels", B: "fills", C: "felt", D: "fails" }, optZh: { A: "摸起來(現在式)", B: "填滿", C: "摸起來(過去式)", D: "失敗" } },
+            { id: 175, q: "The Two drivers of the ________ had an accident on the ________.", zh: "這兩輛「汽車」的駕駛在路上發生了車禍。(兩位駕駛對應複數 automobiles)", ans: "B", opts: { A: "automobile", B: "automobiles", C: "autobiography", D: "automatic" }, optZh: { A: "汽車(單數)", B: "汽車(複數)", C: "自傳", D: "自動的" } },
+            { id: 176, q: "Jane ________ her bicycle to school everyday.", zh: "珍每天「騎」腳踏車上學。(everyday 表習慣，三單用 rides)", ans: "A", opts: { A: "rides", B: "drives", C: "flies", D: "ride" }, optZh: { A: "騎(三單)", B: "開車", C: "飛", D: "騎(原形)" } },
+            { id: 177, q: "Jane ________ her bicycle to school yesterday.", zh: "珍昨天「騎」腳踏車上學。(yesterday 用過去式 rode)", ans: "D", opts: { A: "rides", B: "drives", C: "ride", D: "rode" }, optZh: { A: "騎(三單)", B: "開車", C: "騎(原形)", D: "騎(過去式)" } },
+            { id: 178, q: "Watch out! Don't ________ the street when the bus is coming.", zh: "小心！公車開過來的時候不要「穿越」馬路。", ans: "B", opts: { A: "close", B: "cross", C: "growth", D: "cloth" }, optZh: { A: "關閉", B: "穿越/橫過", C: "成長", D: "布料" } },
+            { id: 179, q: "There's usually very ________ traffic from 4:30 to 6:30 in the ________.", zh: "下午 4:30 到 6:30 之間通常有非常「擁擠/繁忙的」交通。(heavy traffic 交通擁擠)", ans: "B", opts: { A: "strong", B: "heavy", C: "loaded", D: "thick" }, optZh: { A: "強壯的", B: "沉重的/擁擠的(交通)", C: "滿載的", D: "厚的" } },
+            { id: 180, q: "The careless driver is driving very fast across the ________. It's dangerous!", zh: "那位粗心的駕駛正快速開過「彎道」。這太危險了！", ans: "C", opts: { A: "curl", B: "crow", C: "curve", D: "crown" }, optZh: { A: "捲曲", B: "烏鴉", C: "彎道/曲線", D: "皇冠" } },
+            { id: 181, q: "It's Friday afternoon and everybody wants to get home. No one can move. There's a big traffic ________.", zh: "現在是週五下午，每個人都想回家，沒人動得了。發生了大「塞車」。(traffic jam)", ans: "A", opts: { A: "jam", B: "jelly", C: "Sam", D: "bang" }, optZh: { A: "堵塞(traffic jam)", B: "果凍", C: "山姆", D: "巨響" } },
+            { id: 182, q: "When I'm busy, I don't like others to ________ me.", zh: "當我忙碌的時候，我不喜歡別人「打擾」我。", ans: "D", opts: { A: "brother", B: "flutter", C: "clutter", D: "bother" }, optZh: { A: "兄弟", B: "飄動", C: "雜亂", D: "打擾" } },
+            { id: 183, q: "After a tiring day, John was on his way ________.", zh: "在疲憊的一天之後，約翰正走在回「家」的路上。(on one's way home，home 為副詞不加 to)", ans: "A", opts: { A: "home", B: "to home", C: "towards home", D: "house" }, optZh: { A: "回家(副詞)", B: "文法錯誤", C: "朝向家", D: "房子" } },
+            { id: 184, q: "Mrs. Smith's car hit the tree. She ________ the accident.", zh: "史密斯太太的車撞到了樹。她「造成/引起」了這場車禍。", ans: "C", opts: { A: "because", B: "becaused", C: "caused", D: "coarse" }, optZh: { A: "因為(連接詞)", B: "錯誤拼法", C: "造成/引起(動詞)", D: "粗糙的" } },
+            { id: 185, q: "Mrs. Smith's car crossed ________ the truck. Both of the automobiles ran off the road.", zh: "史密斯太太的車橫越到卡車「前面」。兩輛車都衝出了路面。", ans: "C", opts: { A: "through", B: "into", C: "in front of", D: "in front" }, optZh: { A: "穿過", B: "進入", C: "在...前面(後接名詞)", D: "在前面(無受詞)" } },
+            { id: 186, q: "The rain didn't stop. It ________ raining throughout the ________.", zh: "雨沒有停。整天都「持續」下著雨。(前句 didn't 為過去式，故用 kept on)", ans: "C", opts: { A: "keeps on", B: "keep", C: "kept on", D: "kepts on" }, optZh: { A: "持續(現在式)", B: "保持(原形)", C: "持續(過去式)", D: "錯誤拼法" } },
+            { id: 187, q: "It is less likely that an accident happens on ________ roads.", zh: "在「筆直的」道路上較不容易發生車禍。", ans: "A", opts: { A: "straight", B: "curve", C: "winding", D: "crooked" }, optZh: { A: "筆直的", B: "彎曲", C: "蜿蜒的", D: "彎曲不直的" } },
+            { id: 188, q: "Adam always drives fast across curve roads. He isn't a very ________ driver.", zh: "亞當總是快速開過彎道。他不是一個非常「小心的」駕駛。", ans: "C", opts: { A: "carefree", B: "careless", C: "careful", D: "care" }, optZh: { A: "無憂無慮的", B: "粗心的", C: "小心的/謹慎的", D: "關心" } },
+            { id: 189, q: "The careless driver ________.", zh: "那位粗心的駕駛「闖紅燈」。", ans: "D", opts: { A: "stops at red lights", B: "follows the policeman's directions", C: "drives along the correct side of the ________", D: "runs through red lights." }, optZh: { A: "在紅燈前停下", B: "遵從警察指揮", C: "行駛在正確車道", D: "闖紅燈" } },
+            { id: 190, q: "The traffic sign is on the top of the light ________.", zh: "交通標誌就在燈「桿」的頂端。", ans: "B", opts: { A: "polar", B: "pole", C: "pour", D: "poll" }, optZh: { A: "極地的", B: "桿子/柱子", C: "傾倒", D: "民意調查" } },
+            { id: 191, q: "The pedestrian ran through the red light. The accident wasn't the driver's ________.", zh: "行人闖紅燈。這場意外不是駕駛的「過錯」。", ans: "C", opts: { A: "foul", B: "fall", C: "fault", D: "fail" }, optZh: { A: "犯規/污穢", B: "秋天/跌倒", C: "過錯/責任", D: "失敗" } },
+            { id: 192, q: "The children played baseball next to the house. The ball might ________ the windows.", zh: "孩子們在房子旁邊打棒球。球可能會「打破」窗戶。(助動詞 might 後接原形 break)", ans: "B", opts: { A: "broke", B: "break", C: "hitten", D: "breaked" }, optZh: { A: "打破(過去式)", B: "打破(原形)", C: "錯誤拼法", D: "錯誤拼法" } },
+            { id: 193, q: "Jane: What were you thinking last night? Peggy: I ________ my ________.", zh: "珍：你昨晚在想什麼？佩姬：我「當時正在想」我的家人。(過去進行式 was thinking of)", ans: "D", opts: { A: "am thinking", B: "was thinking", C: "think of", D: "was thinking of" }, optZh: { A: "正在想(現在進行)", B: "正在想(缺介系詞of)", C: "想到(現在式)", D: "當時正在想念(過去進行)" } },
+            { id: 194, q: "The careful drivers ________ the traffic laws.", zh: "謹慎的駕駛們「遵守」交通法規。", ans: "C", opts: { A: "oblige", B: "obligate", C: "obey", D: "obedient" }, optZh: { A: "迫使/施恩", B: "使負義務", C: "遵守/服從", D: "順從的(形容詞)" } },
+            { id: 195, q: "In Taiwan, it's the law that all drivers have to fasten their ________.", zh: "在台灣，法律規定所有駕駛都必須繫上「安全帶」。", ans: "A", opts: { A: "seat belts", B: "seat bells", C: "sit belts", D: "seat bears" }, optZh: { A: "安全帶", B: "座位鈴鐺", C: "坐帶", D: "座位熊" } },
+            { id: 196, q: "LT. Dean fastens his seat belt when he drives. He always ________.", zh: "迪恩中尉開車時會繫安全帶。他總是「繫好安全帶 (buckles up)」。", ans: "B", opts: { A: "bottoms up", B: "buckles up", C: "packs", D: "buckle up" }, optZh: { A: "乾杯", B: "繫上安全帶(三單)", C: "打包", D: "繫上安全帶(原形)" } },
+            { id: 197, q: "It is the law in the States that all drivers must have ________ on ________.", zh: "美國法律規定所有駕駛都必須投保汽車「保險」。", ans: "B", opts: { A: "withdrawal", B: "insurance", C: "deposit", D: "economy" }, optZh: { A: "提款", B: "保險", C: "存款", D: "經濟" } },
+            { id: 198, q: "Mr. Smith ran through the red light and was caught by the policeman. Now he must pay a ________.", zh: "史密斯先生闖紅燈被警察抓到了。現在他必須繳交「罰款」。", ans: "C", opts: { A: "fan", B: "fence", C: "fine", D: "find" }, optZh: { A: "電風扇/粉絲", B: "圍籬", C: "罰款", D: "尋找" } },
+            { id: 199, q: "Mark: Are boots and shoes ________? Robert: No, they are different.", zh: "馬克：靴子和一般鞋子是「一樣的」嗎？羅伯特：不，它們不一樣。(the same 固定加 the)", ans: "A", opts: { A: "the same", B: "same", C: "some", D: "the some" }, optZh: { A: "一樣的/相同的", B: "缺少定冠詞 the", C: "一些", D: "錯誤用法" } },
+            { id: 200, q: "Melody and I are ________. We live in the same apartment.", zh: "梅洛蒂和我是「室友」。我們住在同一間公寓裡。", ans: "A", opts: { A: "roommates", B: "love rivals", C: "enemies", D: "storekeepers" }, optZh: { A: "室友", B: "情敵", C: "敵人", D: "店主" } },
+            { id: 201, q: "Mark and Robert are good friends. Their ________ started when ________.", zh: "馬克和羅伯特是好朋友。他們的「友誼」從高中時就開始了。(註：原題庫答案標示為C，字義上 friendship 為友誼)", ans: "C", opts: { A: "were in high school.", B: "ownership", C: "friendliness", D: "friendship" }, optZh: { A: "在高中時", B: "所有權", C: "友善(原題庫答案C)", D: "友誼" } },
+            { id: 202, q: "When I don't know what to do, I always ask my mother for ________.", zh: "當我不知道該怎麼辦時，我總是向媽媽尋求「建議」。", ans: "B", opts: { A: "complaints", B: "advice", C: "rumors", D: "gossip" }, optZh: { A: "抱怨", B: "建議/忠告", C: "謠言", D: "八卦" } },
+            { id: 203, q: "Tom is going to celebrate his birthday next Saturday. He's going to raise a ________ at his place. It's going to be fun.", zh: "湯姆下週六要慶祝生日。他打算在他家舉辦一場「派對」，一定會很好玩。", ans: "D", opts: { A: "meeting", B: "conference", C: "fund", D: "party" }, optZh: { A: "會議", B: "研討會", C: "基金", D: "派對" } },
+            { id: 204, q: "When I don't know what to do, I ask Donna what I ________ do.", zh: "當我不知道該怎麼做時，我會問唐娜我「應該」怎麼做。", ans: "C", opts: { A: "am", B: "to", C: "should", D: "advice" }, optZh: { A: "是", B: "去", C: "應該", D: "建議" } },
+            { id: 205, q: "Jenny is going to Europe next week. She is so ________ and talks a lot about the trip.", zh: "珍妮下週要去歐洲。她感到非常「興奮」，一直談論這趟旅行。(修飾人感到興奮用 excited)", ans: "A", opts: { A: "excited", B: "exciting", C: "excitement", D: "exercise" }, optZh: { A: "感到興奮的(修飾人)", B: "令人興奮的(修飾事物)", C: "興奮(名詞)", D: "運動" } },
+            { id: 206, q: "Jenny just came back from her trip in Europe. I believe she's going to ________ me a lot of stories.", zh: "珍妮剛從歐洲旅行回來。我相信她將會「告訴/講」給我聽很多故事。(tell + 人 + 故事)", ans: "B", opts: { A: "speak", B: "tell", C: "talk", D: "complain to" }, optZh: { A: "說(語言)", B: "告訴/講(故事)", C: "交談", D: "向...抱怨" } },
+            { id: 207, q: "This Friday is our wedding anniversary. My wife and I are ________ to a restaurant for a ________.", zh: "這週五是我們的結婚紀念日。我和太太要「外出」去餐廳吃一頓大餐。", ans: "B", opts: { A: "coming out", B: "going out", C: "pouring out", D: "rolling out" }, optZh: { A: "出來/出版", B: "外出(約會/吃飯)", C: "傾瀉而出", D: "滾出" } },
+            { id: 208, q: "We haven't decided what we are going to have for dinner. ________ we'll have French food or ________ we'll have ________.", zh: "我們還沒決定晚餐要吃什麼。「也許」我們會吃法國菜，或者「也許」吃別的。", ans: "D", opts: { A: "May, may", B: "Many, much", C: "Mary, merry", D: "Maybe, maybe" }, optZh: { A: "五月/可能(助動詞)", B: "許多", C: "瑪麗/愉快的", D: "也許/可能(副詞)" } },
+            { id: 209, q: "George is a very filial son. He ________ his mother very much.", zh: "喬治是個非常孝順的兒子。他非常「關心」他的母親。(主詞 He 為三單，用 cares about)", ans: "A", opts: { A: "cares about", B: "care about", C: "care for", D: "cares" }, optZh: { A: "關心/在乎(三單)", B: "關心(原形)", C: "照顧(原形)", D: "關心(缺介系詞)" } },
+            { id: 210, q: "I like to have roller coaster ride. It's so ________!", zh: "我喜歡坐雲霄飛車。這真是太「刺激/令人興奮」了！(修飾事物 It 用 exciting)", ans: "D", opts: { A: "excited", B: "excitement", C: "excite", D: "exciting" }, optZh: { A: "感到興奮的", B: "興奮(名詞)", C: "使興奮(動詞)", D: "令人興奮的" } },
+            { id: 211, q: "My uncle is coming to see me from the United States next month. He's coming to ________ me.", zh: "我叔叔下個月要從美國來看我。他要來「拜訪」我。", ans: "C", opts: { A: "show", B: "travel", C: "visit", D: "trip" }, optZh: { A: "展示", B: "旅行", C: "拜訪/探望", D: "旅行(名詞)" } },
+            { id: 212, q: "After the main course, the waiter served us some ________ and ________.", zh: "主菜之後，服務生為我們端上了一些「甜點」和飲料。", ans: "C", opts: { A: "desert", B: "deserted", C: "dessert", D: "deserve" }, optZh: { A: "沙漠/拋棄", B: "荒蕪的", C: "甜點", D: "值得" } },
+            { id: 213, q: "I didn't go home for dinner. I was playing basketball with my classmates until 45 minutes ________.", zh: "我沒有回家吃晚餐。我直到 45 分鐘「以前」都還在跟同學打籃球。(一段時間 + ago)", ans: "C", opts: { A: "before", B: "in the past", C: "ago", D: "previously" }, optZh: { A: "在...之前", B: "在過去", C: "...以前(時間段後)", D: "先前地" } },
+            { id: 214, q: "I don't want to ________. But I can't tell you the truth.", zh: "我不想「說謊」，但我不能告訴你實話。(want to 後接原形動詞 lie)", ans: "D", opts: { A: "lay", B: "lied", C: "lay", D: "lie" }, optZh: { A: "放置/下蛋", B: "說謊(過去式)", C: "放置", D: "說謊(原形)" } },
+            { id: 215, q: "I told him a little ________ because I don't want to hurt his ________.", zh: "我對他說了一個善意的「白色謊言」，因為我不想傷害他的感情。", ans: "C", opts: { A: "black lie", B: "truth", C: "white lie", D: "nice lie" }, optZh: { A: "惡意謊言", B: "真相", C: "善意的謊言", D: "好謊言(非慣用語)" } },
+            { id: 216, q: "The husband has a love affair with other woman. This really ________.", zh: "丈夫和別的女人有外遇。這真的「傷害了他妻子的感情」。", ans: "A", opts: { A: "hurt his wife's feelings", B: "hurt his wife's legs", C: "hurt his wife's mind", D: "hurt his wife's sanity" }, optZh: { A: "傷害他妻子的感情", B: "傷了他妻子的腿", C: "傷了他妻子的心智", D: "傷了他妻子的理智" } },
+            { id: 217, q: "To ________, Aunt May really makes terrible apple pie!", zh: "「說實話」，梅嬸做的蘋果派真的很難吃！(To tell you the truth 慣用語)", ans: "C", opts: { A: "be deceitful", B: "be treacherous", C: "tell you the truth", D: "tell you truth" }, optZh: { A: "欺騙", B: "背叛", C: "老實告訴你", D: "漏掉定冠詞 the" } },
+            { id: 218, q: "The loving mother really ________ her children.", zh: "那位慈愛的母親非常「疼愛/照顧」她的孩子。(主詞 mother 為三單，用 cares for)", ans: "B", opts: { A: "cares", B: "cares for", C: "careful", D: "career" }, optZh: { A: "關心(缺介系詞)", B: "照顧/疼愛", C: "小心的", D: "職業生涯" } },
+            { id: 219, q: "You told your parents you're going to California but you spent this week with your girlfriend in New York. That's really a ________.", zh: "你告訴父母你要去加州，但這週卻跟女朋友待在紐約。這真是個「彌天大謊」。", ans: "D", opts: { A: "white lie", B: "nice lie", C: "friendly lie", D: "big lie" }, optZh: { A: "善意的謊言", B: "好謊言", C: "友善的謊言", D: "大謊言" } },
+            { id: 220, q: "Louis: Where is Benjamin? Sam: I ________ he's at work. He said he might work late today.", zh: "路易斯：班傑明在哪裡？山姆：我「猜」他在上班。他說過今天可能會晚點下班。", ans: "D", opts: { A: "assigned", B: "guest", C: "gate", D: "guess" }, optZh: { A: "指派", B: "客人", C: "大門", D: "猜測" } },
+            { id: 221, q: "Welcome to my birthday party. ________ yourselves!", zh: "歡迎來到我的生日派對。「盡情玩樂」吧！(Enjoy yourselves 固定片語)", ans: "B", opts: { A: "happy", B: "enjoy", C: "laughter", D: "funny" }, optZh: { A: "快樂的", B: "享受(enjoy oneself)", C: "笑聲", D: "滑稽的" } },
+            { id: 222, q: "Mark: How do you like the movie? Robert: ________, it is very long and boring.", zh: "馬克：你覺得這部電影如何？羅伯特：「依我看」，它又長又無聊。", ans: "C", opts: { A: "I know", B: "Come on", C: "In my opinion", D: "In my onion" }, optZh: { A: "我知道", B: "拜託/快點", C: "依我看/在我看來", D: "拼字錯誤(洋蔥)" } },
+            { id: 223, q: "Mark: What did Kevin tell you. Robert: He doesn't want me to tell anyone. It's a ________.", zh: "馬克：凱文告訴你什麼？羅伯特：他不想讓我告訴任何人。這是一個「秘密」。", ans: "B", opts: { A: "serial", B: "secret", C: "secretary", D: "sitcom" }, optZh: { A: "連續劇", B: "秘密", C: "秘書", D: "情境喜劇" } },
+            { id: 224, q: "Frank told me a secret. He didn't want me to tell ________.", zh: "法蘭克告訴我一個秘密。他不想讓我告訴「任何人」。(否定句用 anybody)", ans: "C", opts: { A: "somebody", B: "some bodies", C: "anybody", D: "anybodies" }, optZh: { A: "某人(肯定句)", B: "錯誤拼法", C: "任何人(否定/疑問句)", D: "錯誤拼法" } },
+            { id: 225, q: "I have a problem. Please tell me what I ________ do.", zh: "我有個難題。請告訴我我「應該」怎麼做。", ans: "B", opts: { A: "have", B: "should", C: "want", D: "really" }, optZh: { A: "有", B: "應該", C: "想要", D: "真正地" } },
+            { id: 226, q: "Sean and Ben are going to live in the same apartment. They are going to be ________.", zh: "尚恩和班打算住在同一間公寓裡。他們即將成為「室友」。", ans: "D", opts: { A: "colleagues", B: "husband and wife", C: "foes", D: "roommates" }, optZh: { A: "同事", B: "夫妻", C: "敵人", D: "室友" } },
+            { id: 227, q: "John doesn't like the movies, but he ________ the music.", zh: "約翰不喜歡這部電影，但他喜歡「聽」裡面的音樂。(listen 為不及物動詞，後接受詞需加 to)", ans: "C", opts: { A: "hears", B: "listens", C: "listens to", D: "hears from" }, optZh: { A: "聽到", B: "聽(缺介系詞 to)", C: "聆聽", D: "收到...的來信" } },
+            { id: 228, q: "Denial always does what he wants. He doesn't ________ what others might want to do.", zh: "丹尼爾總是做他自己想做的事。他不「在乎」別人可能想做什麼。", ans: "A", opts: { A: "care about", B: "care for", C: "take care", D: "career" }, optZh: { A: "在乎/關心", B: "照顧/喜歡", C: "保重", D: "事業" } },
+            { id: 229, q: "Peter told his younger brother to stay in school before his parents arrive. I think he gave him a good ________.", zh: "彼得告訴弟弟在父母到達前留在學校。我認為他給了他一個好「建議」。", ans: "B", opts: { A: "story", B: "advice", C: "truth", D: "think" }, optZh: { A: "故事", B: "建議/忠告", C: "真相", D: "思考" } },
+            { id: 230, q: "I didn't like Bill's new car, but I told him I did. I didn't want to ________.", zh: "我不喜歡比爾的新車，但我跟他說我喜歡。我不想「傷害他的感情」。", ans: "C", opts: { A: "care about him", B: "tell him a secret", C: "hurt his feelings", D: "tell him a big lie" }, optZh: { A: "關心他", B: "告訴他秘密", C: "傷害他的感情", D: "對他說大謊" } },
+            { id: 231, q: "We need to be at the office early tomorrow. I ________ we should leave the house at 6:15.", zh: "我們明天需要早點到辦公室。我「想/猜」我們應該 6:15 出門。", ans: "A", opts: { A: "guess", B: "guest", C: "enjoy", D: "supposed" }, optZh: { A: "猜想/認為", B: "客人", C: "享受", D: "假設" } },
+            { id: 232, q: "What do you think of this new schedule? Tell me your ________.", zh: "你覺得這份新時間表如何？告訴我你的「意見」。", ans: "C", opts: { A: "secret", B: "friendship", C: "opinion", D: "onion" }, optZh: { A: "秘密", B: "友誼", C: "意見/看法", D: "洋蔥" } },
+            { id: 233, q: "Please don't bother David right now. He needs to write a ________ for the English class.", zh: "現在請不要打擾大衛。他需要為英文課寫一篇「故事」。", ans: "D", opts: { A: "truth", B: "lie", C: "epic", D: "story" }, optZh: { A: "真相", B: "謊言", C: "史詩", D: "故事" } },
+            { id: 234, q: "Let's wait for a few minutes. ________ Tommy will come.", zh: "我們再等幾分鐘吧。「也許」湯米會來。", ans: "B", opts: { A: "If", B: "Maybe", C: "Maybeline", D: "That" }, optZh: { A: "如果", B: "也許/可能", C: "媚比琳(品牌名)", D: "那個" } },
+            { id: 235, q: "I love you so much. I can't imagine that you hurt me so ________!", zh: "我這麼愛你。我無法想像你竟然傷害我如此「嚴重/深」！(副詞 badly 修飾動詞 hurt)", ans: "A", opts: { A: "badly", B: "worse", C: "terrible", D: "worst" }, optZh: { A: "嚴重地/深深地", B: "更糟的", C: "可怕的", D: "最糟的" } },
+            { id: 236, q: "The couple are getting ________ for the trip. They have everything prepared.", zh: "這對夫妻正在為旅行做「準備」。他們把所有東西都準備好了。(get ready for)", ans: "C", opts: { A: "marks", B: "up", C: "ready", D: "stand by" }, optZh: { A: "記號", B: "起床", C: "準備好的", D: "待命" } },
+            { id: 237, q: "Melissa hasn't washed her clothes for a whole week. Now she has to do her ________.", zh: "梅麗莎整整一週沒洗衣服了。現在她必須洗她的「待洗衣物」。(do one's laundry)", ans: "A", opts: { A: "laundry", B: "dishes", C: "jobs", D: "options" }, optZh: { A: "待洗衣物", B: "盤子", C: "工作", D: "選項" } },
+            { id: 238, q: "Before you go abroad for a trip, you have to put all the things you need in your ________.", zh: "在你出國旅行之前，你必須把所有需要的東西放進你的「行李」裡。", ans: "D", opts: { A: "sucks", B: "suits", C: "lockers", D: "baggage" }, optZh: { A: "糟糕透頂", B: "西裝", C: "置物櫃", D: "行李" } },
+            { id: 239, q: "Nancy's friends are going to celebrate her birthday this afternoon. She ________ that she can finishes her work earlier.", zh: "南西的朋友今天下午要幫她慶生。她「希望」她能早點完成工作。(主詞 She 三單用 hopes)", ans: "A", opts: { A: "hopes", B: "hop", C: "hopeful", D: "hopped" }, optZh: { A: "希望(三單)", B: "單腳跳", C: "充滿希望的", D: "單腳跳(過去式)" } },
+            { id: 240, q: "The ________ woke Nelson up early in the morning, but he was still late for work.", zh: "「鬧鐘」一大早就把尼爾森叫醒了，但他上班還是遲到了。", ans: "B", opts: { A: "siren", B: "alarm clock", C: "arm clock", D: "alen clock" }, optZh: { A: "警笛", B: "鬧鐘", C: "手臂鐘", D: "錯誤拼法" } },
+            { id: 241, q: "Mom's ________ tired and she doesn't want to get up ________ early.", zh: "媽媽「真的」很累，她不想「這麼」早起床。(副詞 really 和 so 修飾形容詞/副詞)", ans: "C", opts: { A: "real/soon", B: "really/soon", C: "really/so", D: "real/so" }, optZh: { A: "真的(形)/很快", B: "真的/很快", C: "真的/如此地", D: "真的(形)/如此" } },
+            { id: 242, q: "Father's going to drive from Santa Monica to Seattle. He will start this long drive with a full tank of ________.", zh: "父親要從聖塔莫尼卡開車到西雅圖。他會加滿一整箱「汽油」開始這趟長途駕駛。", ans: "B", opts: { A: "water", B: "gasoline", C: "juice", D: "gas station" }, optZh: { A: "水", B: "汽油", C: "果汁", D: "加油站" } },
+            { id: 243, q: "He car was moving more and more slowly. Jerry got down the car and checked the gas ________.", zh: "車子開得越來越慢。傑瑞下車檢查了「油量表」。", ans: "A", opts: { A: "gauge", B: "guard", C: "garage", D: "garbage" }, optZh: { A: "測量儀/油量表", B: "警衛", C: "車庫", D: "垃圾" } },
+            { id: 244, q: "Not until the car stopped to move did we ________ that the gasoline tank was almost empty.", zh: "直到車子停止移動，我們才「意識到/發覺」油箱幾乎空了。", ans: "C", opts: { A: "fulfill", B: "reveal", C: "realize", D: "realize" }, optZh: { A: "實現", B: "揭露", C: "意識到/發覺", D: "意識到" } },
+            { id: 245, q: "There is no one living in the building. It is left ________.", zh: "這棟建築物裡沒有人住。它被「空置」在那裡。", ans: "D", opts: { A: "entry", B: "enemy", C: "energy", D: "empty" }, optZh: { A: "入口", B: "敵人", C: "能量", D: "空的" } },
+            { id: 246, q: "We're almost running out of gas. We'd better stop at the next ________.", zh: "我們的汽油快用完了。我們最好在下一間「加油站」停下來。", ans: "C", opts: { A: "police station", B: "gasoline tank", C: "gas station", D: "stationary" }, optZh: { A: "警察局", B: "油箱", C: "加油站", D: "靜止的" } },
+            { id: 247, q: "There is a gas station at the next corner. We can ________ our ________.", zh: "下個轉角就有一家加油站。我們可以把油箱「加滿」。(fill up 加滿)", ans: "A", opts: { A: "fill up", B: "fill in", C: "feel through", D: "feed up" }, optZh: { A: "加滿/填滿", B: "填寫", C: "摸索", D: "厭煩" } },
+            { id: 248, q: "Mandy: Excuse me. Could you please tell me where the ________ is. I want to put on some make up.", zh: "曼蒂：不好意思，請問「洗手間」在哪裡？我想補個妝。", ans: "B", opts: { A: "restaurant", B: "restroom", C: "gents", D: "locker room" }, optZh: { A: "餐廳", B: "洗手間/化妝室", C: "男廁", D: "更衣室" } },
+            { id: 249, q: "Will stays at ________ very often when he's on business because he thinks it's convenient that he can just park his car right down his room.", zh: "威爾出差時很常住在「汽車旅館」，因為他覺得把車直接停在房間樓下很方便。", ans: "B", opts: { A: "lobby", B: "motels", C: "dinners", D: "garage" }, optZh: { A: "大廳", B: "汽車旅館", C: "晚餐", D: "車庫" } },
+            { id: 250, q: "TGI Friday's is a very famous restaurants especially on holidays. You'd better make a ________ beforehand; otherwise you won't have a seat.", zh: "星期五餐廳非常有名，尤其在假日。你最好事先「訂位」，否則會沒有座位。", ans: "C", opts: { A: "preservation", B: "resolution", C: "reservation", D: "recreation" }, optZh: { A: "保存/維護", B: "決心/解析度", C: "預約/訂位", D: "娛樂" } },
+            { id: 251, q: "I'm sorry. Our hotel is full tonight and you didn't make a ________.", zh: "很抱歉，我們飯店今晚客滿了，而您沒有事先「訂房」。", ans: "D", opts: { A: "rumination", B: "meditation", C: "nomination", D: "reservation" }, optZh: { A: "沉思", B: "冥想", C: "提名", D: "預約/訂房" } },
+            { id: 252, q: "When the maid makes bed. She puts a clean ________ on the bed.", zh: "當房務員鋪床時，她會在床上鋪一條乾淨的「床單」。", ans: "A", opts: { A: "sheet", B: "shield", C: "shift", D: "shell" }, optZh: { A: "床單", B: "盾牌", C: "輪班/轉移", D: "貝殼" } },
+            { id: 253, q: "Mother asks my younger brother to ________ before he goes to school.", zh: "媽媽要求我弟弟在上學前「整理他的床鋪」。(make one's bed)", ans: "A", opts: { A: "make his bed", B: "make beds", C: "make his bad", D: "make himself bed" }, optZh: { A: "整理他的床鋪", B: "整理床(無所有格)", C: "拼字錯誤", D: "文法錯誤" } },
+            { id: 254, q: "My neck aches. I think I need softer ________ for my bedroom.", zh: "我脖子痛。我想我臥室需要更柔軟的「枕頭」。", ans: "C", opts: { A: "willow", B: "window", C: "pillows", D: "widow" }, optZh: { A: "柳樹", B: "窗戶", C: "枕頭", D: "寡婦" } },
+            { id: 255, q: "Harry! You'd better put your socks into the ________, or mother will get really angry.", zh: "哈利！你最好把襪子放進「洗臉盆/洗衣籃」裡，不然媽媽會非常生氣。", ans: "D", opts: { A: "wallet", B: "rocket", C: "basin", D: "blanket" }, optZh: { A: "皮夾", B: "火箭", C: "臉盆", D: "毛毯(原題庫答案D)" } },
+            { id: 256, q: "I think I need a sofa. The chair is too ________ for me.", zh: "我想我需要一張沙發。這張椅子對我來說太「硬」了。", ans: "B", opts: { A: "difficult", B: "hard", C: "thick", D: "strong" }, optZh: { A: "困難的", B: "堅硬的", C: "厚的", D: "強壯的" } },
+            { id: 257, q: "At the end of a tiring day, I love to ________ and relax.", zh: "在疲憊的一天結束時，我喜歡「泡個澡」放鬆一下。", ans: "B", opts: { A: "take a taxi", B: "take a bath", C: "take away", D: "take a cab" }, optZh: { A: "搭計程車", B: "泡澡/洗澡", C: "拿走", D: "搭計程車" } },
+            { id: 258, q: "She fill up her ________ and stay in the bath for 15 minutes. She needs to relax.", zh: "她放滿了「浴缸」的水並泡澡 15 分鐘。她需要放鬆。", ans: "C", opts: { A: "gasoline tank", B: "application form", C: "bathtub", D: "tube" }, optZh: { A: "油箱", B: "申請表", C: "浴缸", D: "管子" } },
+            { id: 259, q: "The little baby's legs got hurt by the spoiling water. His mother ________ his legs in the cold eater and carried him to the hospital.", zh: "小寶寶的腿被滾水燙傷了。媽媽用冷水幫他「沖洗/浸泡」雙腿並送他去醫院。", ans: "A", opts: { A: "bathed", B: "laced", C: "baked", D: "burnt" }, optZh: { A: "沖洗/浸泡", B: "繫帶", C: "烘烤", D: "燒傷" } },
+            { id: 260, q: "Walter opened the suitcase and hung up his clothes in the ________.", zh: "華特打開行李箱，把衣服掛進「衣櫥」裡。", ans: "B", opts: { A: "gasoline tank", B: "closet", C: "closed", D: "bathtub" }, optZh: { A: "油箱", B: "衣櫥", C: "關閉的", D: "浴缸" } },
+            { id: 261, q: "Julia has too many clothes. She only hangs up some of the clothes because she doesn't have many ________.", zh: "茱莉亞衣服太多了。她只掛起部分衣服，因為她沒有很多「衣架」。", ans: "C", opts: { A: "singers", B: "strangers", C: "hangers", D: "hungers" }, optZh: { A: "歌手", B: "陌生人", C: "衣架", D: "飢餓" } },
+            { id: 262, q: "After the dinner, the gentleman went to the clerk and pay the ________.", zh: "晚餐過後，那位紳士走到櫃檯前付「帳單」。", ans: "D", opts: { A: "real", B: "beer", C: "peal", D: "bill" }, optZh: { A: "真實的", B: "啤酒", C: "鐘聲", D: "帳單" } },
+            { id: 263, q: "Do you have any dirty clothes? I'm going to do the ________.", zh: "你有任何髒衣服嗎？我要去「洗衣服」了。", ans: "D", opts: { A: "bed", B: "blanket", C: "soap", D: "laundry" }, optZh: { A: "床", B: "毛毯", C: "肥皂", D: "洗衣服(do the laundry)" } },
+            { id: 264, q: "Some people take a lot of ________ when they travel.", zh: "有些人旅行時會帶很多「行李」。(baggage 為不可數名詞)", ans: "C", opts: { A: "motels", B: "alarm clocks", C: "baggage", D: "ends" }, optZh: { A: "汽車旅館", B: "鬧鐘", C: "行李(不可數)", D: "結束" } },
+            { id: 265, q: "I was late this morning. I didn't hear my ________.", zh: "我今天早上遲到了。我沒聽到我的「鬧鐘」聲。", ans: "B", opts: { A: "TV", B: "alarm clock", C: "bill", D: "gauge" }, optZh: { A: "電視", B: "鬧鐘", C: "帳單", D: "儀表" } },
+            { id: 266, q: "Do you usually take a shower or a ________ in the morning?", zh: "你早上通常淋浴還是「泡澡」？(take a bath)", ans: "A", opts: { A: "bath", B: "bathtub", C: "bathe", D: "breath" }, optZh: { A: "洗澡(名詞)", B: "浴缸", C: "洗澡(動詞)", D: "呼吸" } },
+            { id: 267, q: "Peter had to leave his car on the side of the road and walk home because he ________.", zh: "彼得不得不把車留在路邊走路回家，因為他「沒油了」。", ans: "B", opts: { A: "filled up his tank", B: "ran out of gas", C: "bought some gasoline", D: "saw a gas station" }, optZh: { A: "加滿了油箱", B: "用光了汽油", C: "買了一些汽油", D: "看到加油站" } },
+            { id: 268, q: "Please take the clothes out of the suitcase and put them in the ________.", zh: "請把衣服從行李箱拿出來，放進「衣櫥」裡。", ans: "C", opts: { A: "baggage", B: "ladies' room", C: "closet", D: "men's room" }, optZh: { A: "行李", B: "女廁", C: "衣櫥", D: "男廁" } },
+            { id: 269, q: "The children put a lot of water in the ________ and it went all over the floor.", zh: "孩子們在「浴缸」裡放了太多水，結果水滿出來流得滿地都是。", ans: "D", opts: { A: "sheet", B: "hanger", C: "bathroom", D: "bathtub" }, optZh: { A: "床單", B: "衣架", C: "浴室", D: "浴缸" } },
+            { id: 270, q: "Elizabeth only has one more question to answer. She's ________.", zh: "伊莉莎白只剩最後一題要回答了。她「差不多/幾乎」完成了。", ans: "D", opts: { A: "so", B: "ready", C: "pleased", D: "almost" }, optZh: { A: "如此", B: "準備好的", C: "高興的", D: "幾乎/差不多" } },
+            { id: 271, q: "The fish are swimming in a large ________.", zh: "魚兒正在一個大「水族箱/水箱」裡游泳。", ans: "C", opts: { A: "bathe", B: "gauge", C: "tank", D: "bill" }, optZh: { A: "洗澡", B: "儀表", C: "水箱/水族箱", D: "帳單" } },
+            { id: 272, q: "I like to sleep with two ________ under my head.", zh: "我喜歡頭下枕著兩個「枕頭」睡覺。", ans: "B", opts: { A: "blankets", B: "pillows", C: "sheets", D: "hangers" }, optZh: { A: "毛毯", B: "枕頭", C: "床單", D: "衣架" } },
+            { id: 273, q: "I don't like to dance with Jimmy because he always ________ on my foot.", zh: "我不喜歡跟吉米跳舞，因為他總是「踩」到我的腳。", ans: "A", opts: { A: "steps", B: "steeps", C: "steals", D: "skips" }, optZh: { A: "踩/踏", B: "浸泡", C: "偷竊", D: "跳過" } },
+            { id: 274, q: "Mark: You look so ________. Robert: Yes. I didn't study last night and I'm going to have an exam later.", zh: "馬克：你看起來好「擔心/焦慮」。羅伯特：是啊，我昨晚沒讀書，待會就要考試了。", ans: "C", opts: { A: "fairy", B: "bury", C: "worried", D: "worry" }, optZh: { A: "仙女", B: "埋葬", C: "擔心的(形容詞)", D: "擔心(動詞)" } },
+            { id: 275, q: "Be careful or the stamp will ________ to your finger.", zh: "小心一點，不然郵票會「黏」到你的手指上。(will 後接原形 stick)", ans: "A", opts: { A: "stick", B: "staff", C: "stench", D: "stretch" }, optZh: { A: "黏住/刺", B: "員工/拐杖", C: "惡臭", D: "伸展" } },
+            { id: 276, q: "The stamp is ________ to his ________.", zh: "郵票「黏」在他的手指上了。(be stuck to 黏在...上)", ans: "B", opts: { A: "stick", B: "stuck", C: "sticked", D: "sticken" }, optZh: { A: "黏(原形)", B: "黏住的(過去分詞)", C: "錯誤拼法", D: "錯誤拼法" } },
+            { id: 277, q: "The refrigerator is full but I still ________ the milk in it.", zh: "冰箱已經滿了，但我還是把牛奶「塞/放」進去了。(過去式 stuck)", ans: "C", opts: { A: "stick", B: "staff", C: "stuck", D: "stiff" }, optZh: { A: "黏/塞(原形)", B: "員工", C: "塞進(過去式)", D: "僵硬的" } },
+            { id: 278, q: "The drawer is ________. I can't close it.", zh: "抽屜「卡住了」，我關不起來。", ans: "D", opts: { A: "stiff", B: "sniff", C: "fill", D: "stuck" }, optZh: { A: "僵硬的", B: "嗅/聞", C: "填滿", D: "卡住的" } },
+            { id: 279, q: "Just slot the coin into the ________ of the vending machine and it will dispense drinks.", zh: "只要把硬幣投進自動販賣機的「投幣口/開口」，它就會掉出飲料。", ans: "D", opts: { A: "open", B: "opened", C: "oval", D: "opening" }, optZh: { A: "打開", B: "打開的", C: "橢圓形", D: "開口/孔洞" } },
+            { id: 280, q: "I slotted coins into the vending machine. The drink ________ drop into the tray!", zh: "我把硬幣投進自動販賣機。飲料「應該要」掉進取物槽才對！(be supposed to 應該)", ans: "C", opts: { A: "suggests to", B: "suggested to", C: "is supposed to", D: "supposes to" }, optZh: { A: "建議", B: "建議(過去式)", C: "應該/理應", D: "文法錯誤" } },
+            { id: 281, q: "Turn the coin ________ of the vending machine and you will get your money back.", zh: "轉動自動販賣機的「退幣」旋鈕，你就會拿回你的錢。(coin return 退幣口)", ans: "B", opts: { A: "result", B: "return", C: "reveal", D: "retreat" }, optZh: { A: "結果", B: "退回/退幣", C: "揭露", D: "撤退" } },
+            { id: 282, q: "Bill uses a locker at the gym to keep his clothes and stuff in while he swims. A locker is a ________.", zh: "比爾游泳時用健身房的置物櫃放衣服和東西。置物櫃就是一個「小衣櫃」。", ans: "A", opts: { A: "small closet", B: "paint brush", C: "basketball", D: "briefcase" }, optZh: { A: "小衣櫃/置物櫃", B: "油漆刷", C: "籃球", D: "公事包" } },
+            { id: 283, q: "Push the bottom of the vending machine and the drinks will drop into the ________.", zh: "按下自動販賣機的按鈕，飲料就會掉進「托盤/取物槽」裡。", ans: "A", opts: { A: "tray", B: "clay", C: "grey", D: "display" }, optZh: { A: "托盤/取物槽", B: "黏土", C: "灰色", D: "展示" } },
+            { id: 284, q: "I often have some ________ and a cup of coffee to refresh myself.", zh: "我經常吃一些「糖果棒/巧克力棒」和喝一杯咖啡來提神。", ans: "B", opts: { A: "iron bar", B: "candy bar", C: "candid bar", D: "public bar" }, optZh: { A: "鐵棒", B: "糖果棒/巧克力棒", C: "坦白吧", D: "公共酒吧" } },
+            { id: 285, q: "I don't want to have lunch. Just give me a pack of potato ________.", zh: "我不想吃午餐。只要給我一包洋芋「片」就好。(potato chips)", ans: "A", opts: { A: "chips", B: "cheep", C: "chill", D: "cheese" }, optZh: { A: "洋芋片/薯條", B: "吱吱叫", C: "寒冷/放鬆", D: "起司" } },
+            { id: 286, q: "You have bad breath. You'd better brush your teeth after every meal and have some ________.", zh: "你有口臭。你最好每餐飯後刷牙，並嚼一些「口香糖」。", ans: "A", opts: { A: "chewing gum", B: "chewing gun", C: "chewing gym", D: "chewing gents" }, optZh: { A: "口香糖", B: "嚼槍(拼字錯誤)", C: "嚼健身房", D: "嚼紳士" } },
+            { id: 287, q: "The window is stuck. I can't ________ it. Can you help me?", zh: "窗戶卡住了。我沒辦法把窗戶「推上去/抬起」。你能幫我嗎？", ans: "B", opts: { A: "leave", B: "lift", C: "relief", D: "live" }, optZh: { A: "離開", B: "抬起/舉起", C: "緩解", D: "居住" } },
+            { id: 288, q: "I don't have any tools at hand. Maybe we can ________ a screwdriver from Frank.", zh: "我手邊沒有任何工具。也許我們可以向法蘭克「借入」一把螺絲起子。(borrow A from B 向B借A)", ans: "C", opts: { A: "lend", B: "own", C: "borrow", D: "sorrow" }, optZh: { A: "借出", B: "擁有", C: "借入", D: "悲傷" } },
+            { id: 289, q: "Father is going to the convenient store for ________. He smokes all the time.", zh: "父親要去便利商店買「香菸」。他一直都在抽菸。", ans: "D", opts: { A: "bacon", B: "popcorn", C: "fire", D: "cigarettes" }, optZh: { A: "培根", B: "爆米花", C: "火", D: "香菸" } },
+            { id: 290, q: "Tomato sauce, snacks, olive oil, and two packs of bacon. Your ________ is $10.56.", zh: "番茄醬、零食、橄欖油和兩包培根。您的「總金額」是 10.56 美元。", ans: "D", opts: { A: "turtle", B: "totality", C: "tofel", D: "total" }, optZh: { A: "烏龜", B: "全部", C: "托福(拼誤)", D: "總計/總額" } },
+            { id: 291, q: "Customer: Here you are. Ten ninety-nine exactly. Cashier: Thank you. We like to get the ________ amount.", zh: "顧客：給你，剛好十塊九毛九。收銀員：謝謝，我們喜歡收到「剛剛好/精確的」金額。", ans: "C", opts: { A: "extract", B: "exactly", C: "exact", D: "extraordinary" }, optZh: { A: "萃取", B: "精確地(副詞)", C: "精確的/剛好的(形容詞)", D: "非凡的" } },
+            { id: 292, q: "After all the obstacles and difficulties, the prince and the princess are ________ happy together.", zh: "歷經所有的阻礙與困難之後，王子和公主「終於」幸福地在一起了。", ans: "B", opts: { A: "finale", B: "finally", C: "eventual", D: "finely" }, optZh: { A: "結局", B: "終於/最後", C: "最終的(形容詞)", D: "精美地" } },
+            { id: 293, q: "Gary likes basketball. I like volleyball. What is your ________.", zh: "蓋瑞喜歡籃球，我喜歡排球。什麼是你的「最愛」？", ans: "A", opts: { A: "favorite", B: "flavor", C: "fever", D: "familiar" }, optZh: { A: "最喜愛的事物", B: "口味", C: "發燒", D: "熟悉的" } },
+            { id: 294, q: "Football is a very ________ sport in Europe. They play it, watch it from TV and support the team they like.", zh: "足球在歐洲是一項非常「受歡迎的」運動。他們踢足球、看電視轉播並支持喜歡的球隊。", ans: "A", opts: { A: "popular", B: "positive", C: "potential", D: "potent" }, optZh: { A: "受歡迎的/流行的", B: "正面的", C: "潛在的", D: "強有力的" } },
+            { id: 295, q: "People throw away trash here; throw away trash there. They throw trash away ________.", zh: "人們在這裡亂丟垃圾，也在那裡亂丟垃圾。他們「到處」亂丟垃圾。", ans: "B", opts: { A: "manywhere", B: "everywhere", C: "muchwhere", D: "all where" }, optZh: { A: "無此字", B: "到處/處處", C: "無此字", D: "文法錯誤" } },
+            { id: 296, q: "I need to drive home latter. I can only have some ________ drink here.", zh: "我待會需要開車回家。我在這裡只能喝一些「不含酒精的(軟性)」飲料。(soft drink 軟性飲料/汽水)", ans: "C", opts: { A: "tender", B: "popular", C: "soft", D: "gentle" }, optZh: { A: "溫柔的", B: "受歡迎的", C: "軟性的(無酒精飲料)", D: "溫和的" } },
+            { id: 297, q: "I need to lose 10 pounds. Please give me a ________ coke.", zh: "我需要減掉 10 磅。請給我一罐「健怡/無糖」可樂。(diet coke 健怡可樂)", ans: "D", opts: { A: "diary", B: "daily", C: "dairy", D: "diet" }, optZh: { A: "日記", B: "每日的", C: "乳製品", D: "低卡/健怡(diet coke)" } },
+            { id: 298, q: "Don't use that vending machine. It was ________ yesterday.", zh: "不要使用那台自動販賣機。它昨天就「故障」了。(out of order 故障)", ans: "D", opts: { A: "out of sight", B: "out of parts", C: "out of system", D: "out of order" }, optZh: { A: "看不見", B: "缺零件", C: "系統外", D: "故障/失靈" } },
+            { id: 299, q: "I don't like black coffee. Please give me a serving of ________ and sugar.", zh: "我不喜歡黑咖啡。請給我一份「奶精/鮮奶油」和糖。", ans: "A", opts: { A: "cream", B: "scream", C: "oil", D: "topping" }, optZh: { A: "奶精/奶油", B: "尖叫", C: "油", D: "配料" } },
+            { id: 300, q: "There's ________ sugar in a soda pop.", zh: "一罐汽水裡含有「很多」糖。(sugar 為不可數名詞，many 與 quite a few 只能修飾可數名詞，故選 a lot of)", ans: "B", opts: { A: "many", B: "a lot of", C: "quite a few", D: "much a few" }, optZh: { A: "許多(修飾可數)", B: "許多(可數/不可數皆可)", C: "相當多(修飾可數)", D: "錯誤用法" } }
+        ] },
+  zh: { key: 'zh', name: '國文', hasZh: false, hasTTS: false, bank: [
+  { id: 1, q: "「己欲立而立人，己欲達而達人。」這是一種", ans: "B", opts: { A: "忠道", B: "恕道", C: "孝道", D: "義理" } },
+  { id: 2, q: "「大學之道，在『明』明德」，第一個「明」字是", ans: "A", opts: { A: "動詞", B: "名詞", C: "形容詞", D: "助詞" } },
+  { id: 3, q: "「大學之道，在明『明』德」，第二個「明」字是", ans: "C", opts: { A: "動詞", B: "名詞", C: "形容詞", D: "助詞" } },
+  { id: 4, q: "「大學之道，在明明德，在親民，在止於至善」，「至善」意思是指", ans: "B", opts: { A: "善變", B: "最善、最完美", C: "和善", D: "良善" } },
+  { id: 5, q: "「大學之道」，「大學」一詞在古代有兩種含義：一是「 」的意思；二是相對於小學而言的「大人之學」。", ans: "A", opts: { A: "博學", B: "失學", C: "學校", D: "好學" } },
+  { id: 6, q: "「知止而後有定；定而後能靜」的「知止」意思是", ans: "C", opts: { A: "知道停止", B: "停止不動", C: "知道目標所在", D: "暫時停止" } },
+  { id: 7, q: "「知止而後有定」的「定」意思是", ans: "A", opts: { A: "志向堅定", B: "平定", C: "確定", D: "停止" } },
+  { id: 8, q: "「靜而後能安」的「安」意思是", ans: "C", opts: { A: "安心", B: "平安", C: "心神安定", D: "安全" } },
+  { id: 9, q: "「安而後能慮」的「慮」意思是", ans: "D", opts: { A: "思考", B: "過濾", C: "顧慮", D: "周慮" } },
+  { id: 10, q: "「慮而後能得」的「得」意思是", ans: "B", opts: { A: "得到", B: "收穫", C: "得意", D: "知道" } },
+  { id: 11, q: "「自天子以至於庶人，壹是皆以修身為本。」「壹是」意思是", ans: "A", opts: { A: "一律", B: "一定", C: "不是", D: "根本" } },
+  { id: 12, q: "「自天子以至於庶人，壹是皆以修身為本。」「本」意思是", ans: "A", opts: { A: "根本", B: "本事", C: "書本", D: "目的" } },
+  { id: 13, q: "「其本亂而末治者否矣」，「末」意思是", ans: "C", opts: { A: "本末倒置", B: "歲末", C: "指枝末、枝節", D: "結束" } },
+  { id: 14, q: "「其所厚者薄，而其所薄者厚，未之有也」，「厚者薄」意思是", ans: "B", opts: { A: "由厚變薄", B: "該重視的不重視", C: "仁厚", D: "以薄為目的" } },
+  { id: 15, q: "「其所厚者薄，而其所薄者厚，未之有也」，「薄者厚」意思是", ans: "A", opts: { A: "不該重視的卻加以重視", B: "由薄變厚", C: "厚此薄彼", D: "以厚為目的" } },
+  { id: 16, q: "《大學》經一章乃《大學》一篇綱要之所在。主旨在闡明由個人之「明明德」做起，發揮到「親民」，以達於至善之境地。所謂的「親民」，應是指：", ans: "A", opts: { A: "齊家、治國、平天下", B: "格物、致知", C: "誠意、正心、修身", D: "正心、誠意、致知、格物" } },
+  { id: 17, q: "「君子不出家，而成教於國」。以下何者不是造成此種結果的原因？", ans: "D", opts: { A: "孝者，所以事君也", B: "弟者，所以事長也", C: "慈者，所以使眾也", D: "信者，所以交友也" } },
+  { id: 18, q: "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，這是指「止於至善」的：", ans: "C", opts: { A: "原因及結果", B: "內在及表象", C: "程序及功效", D: "大綱及細則" } },
+  { id: 19, q: "「孝者，所以事君也；弟者，所以事長也；慈者，所以使眾也」，此句意謂：", ans: "B", opts: { A: "一言僨事、一人定國", B: "治國之道在於先齊其家", C: "齊家者必先修其身", D: "平天下前必先治其國" } },
+  { id: 20, q: "「視而不見，聽而不聞，食而不知其味」，這是因為：", ans: "A", opts: { A: "心不在焉", B: "正心修身", C: "格物致知", D: "有所忿懥" } },
+  { id: 21, q: "「君子不出家，而成教於國」，這句話的意思是：", ans: "A", opts: { A: "成德的人能把好的德教推廣普及到全國", B: "君子不必出家為僧，就可以報效國家", C: "成德者不必出門，在家講授經書就算盡忠了", D: "君子不必出門，就應該忘懷得失" } },
+  { id: 22, q: "「其本亂而末治者否矣」，這句話的意思是：", ans: "D", opts: { A: "修養己身，而欲國治家齊，是不可能的", B: "國治家齊之後，方能修養己身", C: "己身不修，則國不治家不齊，是不可能的", D: "己身不修，而欲國治家齊，是不可能的" } },
+  { id: 23, q: "「自天子以至於庶人，壹是皆以修身為本。其本亂而末治者否矣；其所厚者薄，而其所薄者厚，未之有也。」其中「所厚者」與「所薄者」，分別指的是：", ans: "B", opts: { A: "齊家、治國、平天下／修身", B: "修身／齊家、治國、平天下", C: "明明德／親民、止於至善", D: "親民、止於至善／明明德" } },
+  { id: 24, q: "〈康誥〉曰：「如保赤子。心誠求之，雖不中，不遠矣。」這句話可以用來說明：", ans: "D", opts: { A: "以忠事君之理", B: "以孝事親之理", C: "以弟事長之理", D: "以慈使眾之理" } },
+  { id: 25, q: "「其所令反其所好，而民不從」，意謂：", ans: "A", opts: { A: "在位者所發布的政令跟他本身的愛好相反，那麼人民便不會聽從", B: "人民不能投其(在位者)所好，國君便無法治理朝政", C: "在位者所發布的政令跟他的愛好相近，那就不會有人聽從", D: "人民違反政令，在位者得反其道而行" } },
+  { id: 26, q: "「人莫知其子之惡，莫知其苗之碩」，此句是在說明：", ans: "D", opts: { A: "心不正，不可以修其身", B: "家不齊，不可以治其國", C: "民不親，不可以止於至善", D: "身不修，不可以齊其家" } },
+  { id: 27, q: "以下「」中的字，何者不是動詞？", ans: "C", opts: { A: "大學之道，在「明」明德", B: "其所厚者「薄」，而其所薄者厚", C: "藏乎身不「恕」", D: "有所好「樂」，則不得其正" } },
+  { id: 28, q: "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，其中「安而后能慮」一句的意思是：", ans: "B", opts: { A: "慮事要安靜，然後處境才能安全", B: "安於目前的處境，然後才能慮事精詳", C: "生於憂患，死於安樂", D: "安於學問的追求，然後才能深思熟慮，得到答案" } },
+  { id: 29, q: "「大學之道，在明明德，在親民，在止於至善」。關於此句的敘述，以下何者有誤？", ans: "A", opts: { A: "上「明」字為動詞；下「明」字為名詞", B: "「親民」即使民眾能日新又新，進步不已之意", C: "「止於至善」意謂達到至善的境界", D: "三者為《大學》之「三綱領」" } },
+  { id: 30, q: "《大學》八條目的實踐順序當以哪一項為樞紐？", ans: "C", opts: { A: "格物", B: "誠意", C: "修身", D: "平天下" } },
+  { id: 31, q: "(甲)正心；(乙)治國；(丙)誠意；(丁)齊家；(戊)修身。上述五者應如何排列才合於《大學》「八目」由先而後的實踐順序？", ans: "C", opts: { A: "甲乙丙丁戊", B: "乙丁戊甲丙", C: "丙甲戊丁乙", D: "丁戊丙乙甲" } },
+  { id: 32, q: "「天作孽，猶可違；自作孽，不可活。」意謂：", ans: "C", opts: { A: "天意難違", B: "無為而治", C: "咎由自取", D: "自求多福" } },
+  { id: 33, q: "「居之安，則資之深」句中「資之深」意謂：", ans: "B", opts: { A: "藉助的道理就比較深", B: "藉助這道理來做事，便會深遠而無窮盡", C: "學問能研究至深入的境界", D: "所得到的資源很深厚" } },
+  { id: 34, q: "「堯、舜帥天下以仁，而民從之」的「帥」字的字義和下列何者相同？", ans: "B", opts: { A: "三軍可奪「帥」也，匹夫不可奪志也", B: "子「帥」以正，孰敢不正", C: "棄車保「帥」", D: "朝以正班爵之義，「帥」長幼之序" } },
+  { id: 35, q: "下列選項「」中的字，何者字義與「人之其所親愛而辟焉」的「辟」字最接近？", ans: "A", opts: { A: "君子周而不「比」", B: "與其從「辟」人之士", C: "所藏乎身不「恕」", D: "雖不「中」，不遠矣" } },
+  { id: 36, q: "下列各句前後「」內的字，何者詞性前者為動詞，後者為名詞？", ans: "C", opts: { A: "大學之道，在「明」「明」德", B: "其家不可「教」，而能「教」人者", C: "無諸己，而后「非」諸人／苟或不然，人爭「非」之", D: "一家「仁」，一國興「仁」" } },
+  { id: 37, q: "下列各組「」內的字，前後意思相異的選項是：", ans: "B", opts: { A: "意「誠」而后心正／公孫衍、張儀，豈不「誠」大丈夫哉", B: "所厚者「薄」／厚古「薄」今", C: "有所好「樂」，則不得其正／仁者「樂」山，智者樂水", D: "「君」君、臣臣、父父、子子" } },
+  { id: 38, q: "「天命之謂性」的「天命」指的是甚麼意思？", ans: "B", opts: { A: "上天安排的命運", B: "天賦", C: "聽命行事", D: "自命不凡" } },
+  { id: 39, q: "「君子之道費而隱」，這句話中的「費」意思是：", ans: "B", opts: { A: "耗費", B: "廣大", C: "費力", D: "浪費" } },
+  { id: 40, q: "「君子之道費而隱」，這句話中的「隱」意思是：", ans: "C", opts: { A: "隱藏", B: "隱約", C: "精微", D: "隱匿" } },
+  { id: 41, q: "「致中和，天地位焉，萬物育焉」，「致」指的是甚麼意思？", ans: "C", opts: { A: "致力", B: "導致", C: "達到", D: "招致" } },
+  { id: 42, q: "下列哪個選項和「仁者，人也；親親為大」的概念最為相近？", ans: "B", opts: { A: "若使天下兼相愛，愛人若愛其身，猶有不孝者乎？視父兄與君若其身，惡施不孝？猶有不慈者乎", B: "君子之於物也，愛之而弗仁；於民也，仁之而弗親。親親而仁民，仁民而愛物", C: "今小為非，則知而非之。大為非攻國，則不知非，從而譽之，謂之義。此可謂知義與不義之辯乎", D: "天地不仁，以萬物為芻狗。聖人不仁，以百姓為芻狗" } },
+  { id: 43, q: "「故君子語大，天下莫能載焉；語小，天下莫能破焉。」「破」的意思是：", ans: "A", opts: { A: "分開", B: "破洞", C: "破裂", D: "攻破" } },
+  { id: 44, q: "「天命之謂性，率性之謂道，脩道之謂教。」其中「性」的意義為何？", ans: "A", opts: { A: "天性", B: "年齡", C: "廉潔", D: "恥辱" } },
+  { id: 45, q: "「天命之謂性，率性之謂道，脩道之謂教。」其中「天命」的意義為何？", ans: "A", opts: { A: "天賦", B: "命運", C: "遺傳", D: "傳承" } },
+  { id: 46, q: "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」這裡的「回」是指孔子的哪一位學生？", ans: "B", opts: { A: "子貢", B: "顏淵", C: "子我", D: "子路" } },
+  { id: 47, q: "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「爵祿」的意義為何？", ans: "C", opts: { A: "祭祀用品", B: "酒杯", C: "官爵俸祿", D: "人民天下" } },
+  { id: 48, q: "「喜怒哀樂之未發，謂之中；發而皆中節，謂之『 』。」空格中應填入何字？", ans: "A", opts: { A: "和", B: "合", C: "禾", D: "劾" } },
+  { id: 49, q: "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「白刃」的意義為何？", ans: "C", opts: { A: "祭祀用品", B: "酒杯", C: "鋒利的刀刃", D: "人民天下" } },
+  { id: 50, q: "「君子之道，辟如行遠必自邇，辟如登高必自卑。」其中「邇」與「卑」分指為何？", ans: "B", opts: { A: "耳、杯", B: "近、低", C: "遠、高", D: "長、短" } },
+  { id: 51, q: "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家，樂爾妻帑。」其中的「兄弟既翕」指兄弟關係如何？", ans: "D", opts: { A: "緊張", B: "不睦", C: "冷漠", D: "融洽" } },
+  { id: 52, q: "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家，樂爾妻帑。」其中的「帑」是指？", ans: "A", opts: { A: "子孫", B: "朋友", C: "岳父", D: "舅舅" } },
+  { id: 53, q: "子曰：「好學近乎知，力行近乎『 』，知恥近乎勇。」『 』應填入：", ans: "C", opts: { A: "道", B: "義", C: "仁", D: "智" } },
+  { id: 54, q: "「凡為天下國家有九經，曰：脩身也，尊賢也，親親也，敬大臣也，體群臣也，子庶民也，來百工也，柔遠人也」等共九項準則。上列還缺少一項為何？", ans: "B", opts: { A: "懷天子", B: "懷諸侯", C: "懷師尊", D: "懷人民" } },
+  { id: 55, q: "「天命之謂性，率性之謂道，修道之謂『 』」，空格中應填入何字？", ans: "C", opts: { A: "較", B: "醮", C: "教", D: "覺" } },
+  { id: 56, q: "子曰：「舜其大知也與！舜好問而好察邇言，隱惡而揚善，執其兩端，用其中於民。其斯以為舜乎！」，「邇」的意思是？", ans: "D", opts: { A: "低", B: "高", C: "遠", D: "近" } },
+  { id: 57, q: "子曰：「鬼神之為德，其盛矣乎！視之而弗見，聽之而弗聞，體物而不可遺。」孔子藉對鬼神的論述說明什麼道理？", ans: "D", opts: { A: "鬼神無所不在", B: "要敬重鬼神", C: "鬼神為無稽之談", D: "道無所不在" } },
+  { id: 58, q: "子曰：「舜其大孝也與！德為聖人，尊為天子，富有四海之內。宗廟饗之，子孫保之。」此段文字在說明哪一位孝順的天子？", ans: "B", opts: { A: "堯帝", B: "舜帝", C: "顓頊", D: "黃帝" } },
+  { id: 59, q: "詩曰：「嘉樂君子，憲憲令德！宜民宜人，受祿于天；保佑命之，自天申之！」這裡的「憲憲」是指？", ans: "A", opts: { A: "興盛顯明", B: "法規", C: "道理", D: "德性" } },
+  { id: 60, q: "哀公問政。子曰：「文武之政，布在方策。其人存，則其政舉；其人亡，則其政息。」孔子舉了哪兩位君主為例？", ans: "B", opts: { A: "漢文帝、漢武帝", B: "周文王、周武王", C: "唐太宗、武則天", D: "秦始皇、秦二世" } },
+  { id: 61, q: "「天下之達道五」，指天下人共有的倫常關係有五項，下列何者為非？", ans: "D", opts: { A: "君臣", B: "父子", C: "夫婦", D: "師生" } },
+  { id: 62, q: "「君子中庸，小人反中庸。君子之中庸也，君子而時中；小人之反中庸也，小人而無『 』也。」空格中應填入：", ans: "C", opts: { A: "天命", B: "中和", C: "忌憚", D: "率性" } },
+  { id: 63, q: "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」「拳拳服膺」意思是：", ans: "B", opts: { A: "緊緊的握拳", B: "牢牢的放在心上", C: "服從", D: "以上皆非" } },
+  { id: 64, q: "「在上位，不陵下；在下位，不援上。」當中的「陵」意思是：", ans: "D", opts: { A: "墳墓", B: "丘陵", C: "超越", D: "欺壓、侵凌" } },
+  { id: 65, q: "「君子之道，辟如行遠，必自『 』；辟如登高，必自『 』。」空格中應填入何字？", ans: "A", opts: { A: "邇，卑", B: "卑，邇", C: "爾，低", D: "喜，弊" } },
+  { id: 66, q: "「愚而好自『 』，賤而好自『 』，生乎今之世，反古之道。如此者，災及其身者也。」空格中應填入何字？", ans: "B", opts: { A: "專，用", B: "用，專", C: "喜，卑", D: "樂，怒" } },
+  { id: 67, q: "「致中和，天地位焉，萬物『 』焉。」空格應填入：", ans: "A", opts: { A: "育", B: "玉", C: "欲", D: "遇" } },
+  { id: 68, q: "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「祖述」意思是：", ans: "C", opts: { A: "祖先", B: "敘述", C: "效法、遵循", D: "記述" } },
+  { id: 69, q: "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「憲章」意思是：", ans: "A", opts: { A: "遵從法度", B: "法令", C: "規章", D: "以上皆非" } },
+  { id: 70, q: "「莫見乎隱，莫顯乎微。故君子慎其獨也。」「見」的意思是？", ans: "A", opts: { A: "顯現", B: "見識", C: "淺見", D: "見賢思齊" } },
+  { id: 71, q: "「喜怒哀樂之未發，謂之中；發而皆中節，謂之和。」「節」指的是甚麼意思？", ans: "A", opts: { A: "節度法度", B: "志節", C: "節日", D: "節制" } },
+  { id: 72, q: "「君子素其位而行，不願乎其外。」這句話中的「素」意思是：", ans: "A", opts: { A: "現在（所處的地位）", B: "質樸無華", C: "白色", D: "事物的本質" } },
+  { id: 73, q: "「在上位，不陵下；在下位，不援上。」當中的「援」意思是：", ans: "C", opts: { A: "援助", B: "引用", C: "攀援（巴結）", D: "支援" } },
+  { id: 74, q: "「辟如大地之無不持載，無不覆幬。」當中的「覆幬」意思是：", ans: "A", opts: { A: "覆蓋", B: "翻覆", C: "答覆", D: "覆議" } },
+  { id: 75, q: "「辟如大地之無不持載，無不覆幬。」「幬」與哪個字的讀音相同？", ans: "A", opts: { A: "道", B: "壽", C: "巾", D: "島" } },
+  { id: 76, q: "「辟如四時之錯行，如日月之代明。」當中的「代明」意思是：", ans: "B", opts: { A: "代替", B: "交替光明，循環變化", C: "交錯運行", D: "代勞" } },
+  { id: 77, q: "「萬物並育而不『 』，道並行而不『 』，小德川流，大德敦化。此天地之所以為大也！」空格應填入：", ans: "A", opts: { A: "相害，相悖", B: "相悖，相害", C: "雜亂，交錯", D: "覆蓋，交疊" } },
+  { id: 78, q: "「遠之則有『 』，近之則不『 』。」空格應填入：", ans: "D", opts: { A: "妄，惡", B: "惡，妄", C: "厭，望", D: "望，厭" } },
+  { id: 79, q: "「大哉聖人之道！『 』乎！發育萬物，峻極於天。『 』大哉！」空格應填入：", ans: "A", opts: { A: "洋洋，優優", B: "優優，洋洋", C: "陽陽，悠悠", D: "悠悠，陽陽" } },
+  { id: 80, q: "「故天之生物，必因其材而篤焉」，「材」指的是甚麼意思？", ans: "A", opts: { A: "資質", B: "材料", C: "題材", D: "以上皆非" } },
+  { id: 81, q: "子曰：「中庸其至矣乎！民鮮能久矣！」這句中的「鮮」是甚麼意思？", ans: "A", opts: { A: "少", B: "鮮豔", C: "新奇", D: "美好" } },
+  { id: 82, q: "「天命之謂性，率性之謂道」，「率」指的是甚麼意思？", ans: "B", opts: { A: "輕率", B: "遵循", C: "坦率", D: "率領" } },
+  { id: 83, q: "「故天之生物，必因其材而篤焉」，「篤」指的是甚麼意思？", ans: "D", opts: { A: "篤實", B: "篤定", C: "篤學", D: "厚待" } },
+  { id: 84, q: "「上不怨天，下不尤人。」「尤」指的是甚麼意思？", ans: "C", opts: { A: "抱怨", B: "特別", C: "怪罪", D: "過失" } },
+  { id: 85, q: "「自反而不縮，雖褐寬博，吾不惴焉？」句中「自反而不縮」意謂：", ans: "C", opts: { A: "自我反省，一點也不畏縮", B: "自己反省，確實是義理正直", C: "自我反省而覺得理不直", D: "自我反省，沒有不對" } },
+  { id: 86, q: "「如今這樣年成，兒子不怕爹娘，百姓不怕官府的時候，虧你□□□地坐在監裡。」缺空的成語是：", ans: "D", opts: { A: "相習成風", B: "移風易俗", C: "粉飾太平", D: "心悅誠服" } },
+  { id: 87, q: "孟子所謂的「四端」乃指：", ans: "B", opts: { A: "孝悌忠信", B: "仁義禮智", C: "手足四肢", D: "禮義廉恥" } },
+  { id: 88, q: "「男女授受不親」是指：", ans: "B", opts: { A: "男女之間不做親密動作", B: "男女之間不親手遞接東西", C: "好男不吃眼前虧", D: "兩性平等" } },
+  { id: 89, q: "「天下溺，援之以道」句中「援之以道」是指：", ans: "A", opts: { A: "以王道政治來拯救天下人民", B: "接受他人援助", C: "聚集眾人來幫助窮苦人家", D: "每月定時幫助他人" } },
+  { id: 90, q: "「若於齊，則未有處也；無處而餽之，是貨之也。」意謂在齊國時：", ans: "C", opts: { A: "出處未定，而以貨財取我，是以我為奇貨可居也", B: "尚未出仕，而餽我財貨，是濟我窮困也", C: "並無事故，於義未有所處，而以財貨取我，是欲使懷惠也", D: "決心歸隱，無需財貨，而以財貨取我，是以我為貪財之人" } },
+  { id: 91, q: "「天之方蹶，無然泄泄」是指：", ans: "C", opts: { A: "上天的旨意，是沒有人可以忤逆的", B: "天地之廣大，不是我們一般可以想像的", C: "上天正要顛覆改變，不要喋喋多言", D: "大自然的變化，不是我們可以控制的" } },
+  { id: 92, q: "「天下溺，援之以道」句中的「道」指的是：", ans: "D", opts: { A: "行天下之正道", B: "生存之道", C: "求學的方法", D: "王道政治" } },
+  { id: 93, q: "下列何者不在「五音」之中？", ans: "A", opts: { A: "廷", B: "徵", C: "角", D: "羽" } },
+  { id: 94, q: "「小子聽之，清斯濯纓，濁斯濯足矣，自取之也。」此句為何人所說？", ans: "D", opts: { A: "孟子", B: "老子", C: "墨子", D: "孔子" } },
+  { id: 95, q: "「今之欲王者，猶七年之病，求三年之艾也，苟為不畜，終身不得。」句中「猶七年之病，求三年之艾」意謂？", ans: "D", opts: { A: "求仁心切", B: "好高騖遠", C: "求才若渴", D: "及時圖之，或猶可及" } },
+  { id: 96, q: "下列注音，何者為是？", ans: "B", opts: { A: "雖欲無「王」：音ㄨㄤˊ", B: "「鸇」也：音ㄓㄢ", C: "苟為不「畜」：音ㄨˋ", D: "「獺」也：音ㄊㄚˋ" } },
+  { id: 97, q: "孟子示人「君子深造之以道，欲其自得之也。」的目的，在戒人在學習上不可：", ans: "B", opts: { A: "暴飲暴食", B: "囫圇吞棗", C: "旁門左道", D: "有頭無尾" } },
+  { id: 98, q: "「居之安，則資之深。」意謂：", ans: "B", opts: { A: "心安才能理得", B: "學固才廣用", C: "有土斯有財", D: "取之不禁，用之不竭" } },
+  { id: 99, q: "「資之深，則取之左右逢其原。」句中的「左右逢其原」意謂：", ans: "A", opts: { A: "應用所學，得心應手", B: "交際廣闊，無往不利", C: "資源豐富，享受不絕", D: "資質聰敏，得天獨厚" } },
+  { id: 100, q: "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」句中「可立而待也」言：", ans: "D", opts: { A: "立之久", B: "待之急", C: "心之躁", D: "時之短" } },
+  { id: 101, q: "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」是勉人學習當：", ans: "C", opts: { A: "有耐心", B: "有恆心", C: "有根本", D: "有目標" } },
+  { id: 102, q: "「七八月之閒雨集，溝澮皆盈。」句中「溝澮皆盈」是形容：", ans: "A", opts: { A: "水溢池滿", B: "水落石出", C: "水到渠成", D: "水陸雜陳" } },
+  { id: 103, q: "「君之視臣如手足，則臣視君如腹心。」這樣的君臣對待是：", ans: "B", opts: { A: "以牙還牙", B: "肝膽相照", C: "口蜜腹劍", D: "各取所需" } },
+  { id: 104, q: "孟子認為君子之異於人者在：", ans: "A", opts: { A: "其存心", B: "其天賦", C: "其出身", D: "其努力" } },
+  { id: 105, q: "君子曰：「此亦妄人也已矣！如此，則與禽獸奚擇哉？」表示：", ans: "C", opts: { A: "妄人比禽獸不如", B: "不仁不禮之人無需與之計較", C: "無禮之人與禽獸有何分別", D: "禽獸與妄作之人無從選擇" } },
+  { id: 106, q: "君子曰：「此亦妄人也已矣！如此，則與禽獸奚擇哉？」中的「妄人」指：", ans: "A", opts: { A: "狂妄無知，言行荒唐之人", B: "知錯能改，卻不斷犯過之人", C: "妄加猜疑，心猿意馬之人", D: "行事乖離，意志不堅之人" } },
+  { id: 107, q: "「君之視臣如手足，則臣視君如腹心，君之視臣如犬馬，則臣視君如國人。」中的「視」指：", ans: "C", opts: { A: "看見", B: "視力", C: "對待", D: "觀察" } },
+  { id: 108, q: "「禹思天下有溺者，由己溺之也」，句中「由」字可以換為：", ans: "A", opts: { A: "猶", B: "尤", C: "猷", D: "悠" } },
+  { id: 109, q: "「禮，為舊君有服。」說明依據儀禮喪服：", ans: "D", opts: { A: "君臣喪服各有規定，不可躐等", B: "臣民當為亡國的國君服喪", C: "全國臣民，要為國君服喪三年", D: "離職的臣子，為舊君服三月喪" } },
+  { id: 110, q: "「其良人出，則必饜酒肉而後反。」意謂：", ans: "C", opts: { A: "良人必買酒菜回家", B: "遇良辰吉日出門必吃飽喝足而返", C: "其夫出門必飽餐而回", D: "與夫出門，必能有所得歸" } },
+  { id: 111, q: "「中也養不中，才也養不才，故人樂有賢父兄也。」意謂：", ans: "B", opts: { A: "人人樂於教育英才", B: "賢父兄包容並幫助不才子弟", C: "博施濟眾天心歸安", D: "行中庸之道者亦有才德" } },
+  { id: 112, q: "孟子曰：「禹、稷、顏回同道。」理由是：", ans: "A", opts: { A: "聖賢之道，進則救民，退而修己，同垂德化於後世", B: "禹治水，稷教民稼穡，顏回居陋巷，同守勤儉之道", C: "禹稷教化天下，顏回其心三月不達仁", D: "國有道，不變塞焉，國無道，至死不變，其心剛強不屈" } },
+  { id: 113, q: "孟子說：「君子有終身之憂」，所「憂」者為何？", ans: "D", opts: { A: "人以橫逆待我", B: "德之不脩，學之不講，聞義不能徙，不善不能改", C: "中也棄不中，才也棄不才", D: "憂不若虞舜" } },
+  { id: 114, q: "下列何者不符合孟子對「為學」的觀點？", ans: "C", opts: { A: "深造之以道", B: "原泉混混，不舍晝夜", C: "聲聞過情", D: "盈科而後進" } },
+  { id: 115, q: "孟子讚美禹、稷、顏回同道，下列何者為非？", ans: "D", opts: { A: "天下有溺者，由己溺之", B: "天下有飢者，由己飢之", C: "安貧樂道", D: "非其君不事，非其民不使" } },
+  { id: 116, q: "下列各項「」中的字義，兩兩相同者為何？", ans: "B", opts: { A: "盈科而後「放」乎四海／學問之道無他，求其「放」心而已矣", B: "患有所不「辟」也／豈若從「辟」世之士哉", C: "行「拂」亂其所為／入則無法家「拂」士", D: "「鈞」是人也，或為大人，或為小人／吾力足以舉百「鈞」，而不足以舉一羽" } },
+  { id: 117, q: "「殀壽不貳，修身以俟之，所以立命也。」說明：", ans: "A", opts: { A: "不論窮通，皆以修身為本", B: "修身可以延長壽避夭折", C: "順應命運，生死不二心", D: "命裡註定，萬般不由人" } },
+  { id: 118, q: "「中天下而立，定四海之民，君子樂之，所性不存焉。」句中「中天下而立」意謂：", ans: "B", opts: { A: "聲名如日中天", B: "居王位行大政", C: "行中庸之道", D: "立身於中原" } },
+  { id: 119, q: "孟子曾論及「不仁之患」，以下何者是他論旨的起點？", ans: "B", opts: { A: "志士仁人，無求生以害仁，有殺身以成仁", B: "三代之得天下也以仁，其失天下也以不仁", C: "仁則榮，不仁則辱；今惡辱而居不仁，是猶惡溼而居下也", D: "仁不可為眾也" } },
+  { id: 120, q: "「故觀於海者難為水，遊於聖人之門者難為言。」是因為：", ans: "D", opts: { A: "眼高手低", B: "心高氣傲", C: "百聞不如一見", D: "所見甚大" } },
+  { id: 121, q: "「遊於聖人之門者難為言」喻：", ans: "A", opts: { A: "所見既大，則其餘不足觀", B: "見異思遷，為聖人之徒所不取", C: "旁門左道者無法與聖人之門同為主流", D: "眼光遠大者不輕易與人論斷事理" } },
+  { id: 122, q: "「日月有明，容光必照焉。」說明日月光明的本體：", ans: "D", opts: { A: "相互爭輝", B: "剛健不已", C: "有容乃大", D: "無遠弗屆" } },
+  { id: 123, q: "「日月有明，容光必照焉。」句中「容光必照焉」意謂：", ans: "B", opts: { A: "凡容光之鏡，必能反照日月", B: "凡容光之隙，無所不照", C: "凡採光之處，必得日月之明", D: "凡如日月之明者，必如容光之耀眼" } },
+  { id: 124, q: "「流水之為物也，不盈科不行。」說明為學：", ans: "A", opts: { A: "當盈科而後進", B: "不登高山，不知天下之大", C: "如人飲水，冷暖自知", D: "如水有本，方能精進不已" } },
+  { id: 125, q: "「掘井九軔而不及泉，猶為棄井也。」意近於：", ans: "C", opts: { A: "功不唐捐", B: "緣木求魚", C: "功虧一簣", D: "鍥而不捨" } },
+  { id: 126, q: "「居仁由義，大人之事備矣。」句中「大人之事」指：", ans: "A", opts: { A: "公卿大人治理天下之事", B: "束帶立朝外交之事", C: "治賦率軍稅務之事", D: "成年齊家立業之事" } },
+  { id: 127, q: "「萬物皆備於我，反身而『 』，樂莫大焉。」缺空應填：", ans: "C", opts: { A: "仁", B: "恕", C: "誠", D: "義" } },
+  { id: 128, q: "「君子有三樂」下列何者不包含在其中？", ans: "B", opts: { A: "得天下英才而教育之", B: "王天下", C: "父母俱存，兄弟無故", D: "仰不愧於天，俯不怍於地" } },
+  { id: 129, q: "君子用來教育學生的方法有五，其中何者為以君子自己的德範或嘉言學說，感化影響未及時受教之人？", ans: "D", opts: { A: "有如時雨化之者", B: "有成德者", C: "有達財者", D: "有私淑艾者" } },
+  { id: 130, q: "孟子曰：「君子有三樂，而王天下不與存焉。」句中的「與」字之義是：", ans: "B", opts: { A: "存在", B: "參與", C: "贊成", D: "同時" } },
+  { id: 131, q: "「為政以德，譬如北辰，居其所，而眾星拱之。」意近於：", ans: "B", opts: { A: "鳴琴垂拱，不言而化", B: "恭己正南面而王", C: "束帶立於朝，可使與賓客言", D: "舉直錯諸枉，則民服" } },
+  { id: 132, q: "「使民敬忠以勸」意謂為政者：", ans: "D", opts: { A: "應該要態度誠懇而且多鼓勵百姓", B: "讓恭敬忠心的臣子去勸導百姓向善", C: "多勸勉百姓做到恭敬忠誠", D: "教導人民對上恭敬盡忠，又能互相勸勉向善" } },
+  { id: 133, q: "「道之以政，齊之以刑，民免而無恥」意近於：", ans: "A", opts: { A: "雖董之以嚴刑，震之以威怒，終苟免而不懷仁", B: "毀仁惡士，近於刑人", C: "若無恆產，則無恆心；若無恆心，放辟邪侈無不為矣", D: "刑罰不中，則民無所措手足" } },
+  { id: 134, q: "「先行其言而後從之」、「其言之不作，則為之也難」、「古者言之不出，恥躬之不逮也」數語，足見孔子殷殷勉人：", ans: "B", opts: { A: "當知辯才無礙的重要", B: "敏於事而慎於言", C: "當悟知易行難的道理", D: "多聽從他人意見，切勿剛愎自用" } },
+  { id: 135, q: "(甲)學而不思則罔，思而不學則殆(乙)吾嘗終日不食，終夜不寢，以思，無益，不如學也(丙)吾嘗終日而思矣，不如須臾之所學也。以上三段文字對學與思的看法，下列哪一個選項不妥當？", ans: "C", opts: { A: "丙不如「須臾」之所學，「須臾」意為片刻、短暫", B: "乙丙強調空想無益，不如實際學習", C: "學而不思則「罔」，「罔」字意為「欺罔不實在」", D: "甲強調學思並重" } },
+  { id: 136, q: "(甲)吾十「有」五而志於學(乙)「有」酒食先生饌(丙)「有」美玉於斯，韞匵而藏諸(丁)爾來二十「有」一年矣(戊)「有」清一朝，外患頻仍，國勢漸衰。以上各句中的「有」字之意義，下列哪一項正確？", ans: "A", opts: { A: "甲丁同", B: "丁戊同", C: "乙丙丁同", D: "甲戊同" } },
+  { id: 137, q: "(甲)不惑(乙)耳順(丙)知天命(丁)而立(戊)從心所欲，不踰矩。孔子自述修行為學的進程，依序是：", ans: "B", opts: { A: "甲丁乙丙戊", B: "丁甲丙乙戊", C: "乙戊丙丁甲", D: "丁乙甲戊丙" } },
+  { id: 138, q: "下列各組字音完全相同的有：", ans: "C", opts: { A: "美「饌」／「撰」寫／「巽」與之言", B: "教「誨」／「晦」暗／後「悔」", C: "危「殆」／「怠」惰／「迨」及", D: "俯「拾」／「啜」泣／「輟」學" } },
+  { id: 139, q: "「為政以德，譬如北辰，居其所，而眾星共之。」意謂以德治國，將：", ans: "B", opts: { A: "可收速效", B: "可得民心", C: "符合天命", D: "民生富樂" } },
+  { id: 140, q: "「道之以政，齊之以刑，民免而無恥。」意謂：", ans: "A", opts: { A: "政刑不是治民的根本", B: "嚴政酷刑可以使人民免於無恥", C: "逃避政刑的人民是無恥的", D: "以政刑治民，人民將免於陷入恥辱" } },
+  { id: 141, q: "「有恥且格」的「格」字，意同於：", ans: "C", opts: { A: "「格」殺勿論", B: "近體詩有一定的「格」律", C: "「格」君心之非", D: "人「格」高潔" } },
+  { id: 142, q: "下列有關年齡的代稱，何者錯誤？", ans: "D", opts: { A: "志學之年：十五歲", B: "而立之年：三十歲", C: "不惑之年：四十歲", D: "耳順之年：五十歲" } },
+  { id: 143, q: "「先行其言，而後從之。」意謂：", ans: "D", opts: { A: "先照別人的話做，然後才問原因", B: "先實踐自己諾言，而後聽從別人意見", C: "先奉行輿論，而後從長計議", D: "先做後說，不要空談" } },
+  { id: 144, q: "孔子應答孟懿子、孟武伯、子游、子夏等人之問孝，論述重點各異，這可以看出孔子的：", ans: "D", opts: { A: "擇善固執", B: "著重啟發", C: "舉一反三", D: "因材施教" } },
+  { id: 145, q: "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」此章孔子在強調何者的重要性？", ans: "A", opts: { A: "真誠", B: "力行", C: "學問", D: "教育" } },
+  { id: 146, q: "諸葛亮出師表：「親賢臣，遠小人，此先漢之所以興隆也；親小人，遠賢臣，此後漢之所以傾頹也。」其意旨與下列何句可相互佐證？", ans: "C", opts: { A: "為政以德，譬如北辰，居其所，而眾星共之", B: "道之以德，齊之以禮，有恥且格", C: "舉直錯諸枉，則民服；舉枉錯諸直，則民不服", D: "臨之以莊，則敬；孝慈則忠；舉善而教不能，則勸" } },
+  { id: 147, q: "「有事，弟子服其勞。」句中「弟子」一詞義同於下列何者？", ans: "B", opts: { A: "「弟子」執好學之禮", B: "「弟子」入則孝，出則弟", C: "師不必賢於「弟子」", D: "孔子坐，「弟子」侍" } },
+  { id: 148, q: "子夏問孝。子曰：「色難。」孔子意謂孝親要：", ans: "B", opts: { A: "注意父母的臉色", B: "和顏悅色去奉事", C: "照顧其身體健康", D: "使父母喜形於色" } },
+  { id: 149, q: "子曰：「視其所以，觀其所由，察其所安。」這是在教導我們：", ans: "D", opts: { A: "治學之道", B: "處事之方", C: "修德之訣", D: "觀人之法" } },
+  { id: 150, q: "下列通同字，何者錯誤？", ans: "D", opts: { A: "「道」之以政：導", B: "眾星「共」之：拱", C: "學而不思則「罔」：惘", D: "舉枉「錯」諸直：挫" } },
+  { id: 151, q: "下列讀音，何者正確？", ans: "A", opts: { A: "人焉「廋」哉：ㄙㄡ", B: "「諡」號：ㄧˋ", C: "十「有」五而志於學：ㄧㄡˇ", D: "有酒食，先生「饌」：ㄓㄨㄢˋ" } },
+  { id: 152, q: "「曾是以為孝乎」的「曾」字，與下列哪一句的「曾」字意義相近？", ans: "B", opts: { A: "曾經滄海難為水（元稹詩）", B: "自其變者而觀之，天地「曾」不能以一瞬（前赤壁賦）", C: "「曾」益其所不能（孟子告子篇）", D: "臨長流，望「曾」城（陶淵明遊斜川詩序）" } },
+  { id: 153, q: "下列「」中的字義，何者兩兩相同？", ans: "D", opts: { A: "上「以」此死東市／不拘於「時」", B: "著「論」準「過」秦／故山殊可「過」", C: "卒「以」吾郡之發憤一擊／學而「時」習之", D: "歲得帛千匹，亦「足」富樂／士志於道，而恥惡衣惡食者，不「足」與議也" } },
+  { id: 154, q: "下列文句中，成語使用完全正確的選項是：", ans: "D", opts: { A: "動物園中的無尾熊，一見到尤加利樹，就立刻行將就木，準備飽餐一頓", B: "現今社會流行犬馬之養，飼養寵物大行其道", C: "老高不務正業，行搶為生，兒子又克紹箕裘，擄人勒贖，終至父子同時鋃鐺下獄", D: "緋聞纏身的影星，提起自己的拍片計畫，說得頭頭是道，一詢及緋聞事件，立刻閃爍其詞，顯得諱莫如深" } },
+  { id: 155, q: "禮記祭義篇：「孝子之有深愛者，必有和氣；有和氣者，必有愉色；有愉色者，必有婉容。」這一段文字的主旨，與下列哪一項相近？", ans: "A", opts: { A: "孔子答子夏問孝，強調要能和顏悅色，承歡膝下", B: "孔子答孟武伯問孝，要多觀察父母氣色，了解其健康狀況", C: "孔子答子游問孝：「今之孝者，是謂能養。」", D: "孔子教人，為人子女應該知道父母的年齡，並表示高興" } },
+  { id: 156, q: "下列敘述，何者正確？", ans: "C", opts: { A: "「察其所安」：觀察他安的是什麼心，動機是什麼", B: "「視其所以」：看他他和哪些人共事", C: "「觀其所由」：觀察所做的事、行為表現", D: "「人焉廋哉」：這個人怎會心安理得呢" } },
+  { id: 157, q: "「君子不器」意謂君子：", ans: "D", opts: { A: "待人大方不吝嗇", B: "做事靈活，遇事不專斷", C: "知所權變", D: "不限於一才一藝" } },
+  { id: 158, q: "孔子答子貢問君子，說道：「先行其言而後從之。」孔子旨在說明君子做事的態度要：", ans: "D", opts: { A: "三思而後行", B: "先斬後奏", C: "先說再做", D: "重在力行，而非空言" } },
+  { id: 159, q: "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」下列敘述，何者正確？", ans: "A", opts: { A: "孔子強調「真知」的道理", B: "「知之為知之」意指人有生而知之者", C: "「不知為不知」意謂強不知以為知，也是真知", D: "由，就是子游" } },
+  { id: 160, q: "「舉直錯諸枉」的為政方法，與下列哪一句相近？", ans: "B", opts: { A: "親小人，遠賢臣", B: "舉善而教不能", C: "人君無諫臣則失政", D: "見賢思齊，見不賢則內自省" } },
+  { id: 161, q: "關於「人而不仁，如禮何？人而不仁，如樂何」的說明，何者有誤？", ans: "D", opts: { A: "「人」指當時的執政者", B: "「而」是「如果」之意", C: "意指禮樂制度的根本在仁心", D: "強調只要有仁心，可省去禮樂" } },
+  { id: 162, q: "子貢欲去告朔之餼羊。子曰：「賜也！爾愛其羊，我愛其禮。」孔子認為：", ans: "B", opts: { A: "行禮不可拘泥", B: "禮的節文要保存", C: "待人要依禮而行", D: "犧牲有違仁心" } },
+  { id: 163, q: "子曰：「君子無所爭，必也射乎！揖讓而升下，而飲，其爭也君子。」本章在表現君子的：", ans: "D", opts: { A: "學識淵博", B: "意志堅定", C: "體魄雄健", D: "風度雍容" } },
+  { id: 164, q: "定公問：「君使臣，臣事君，如之何？」孔子對曰：「君使臣以禮，臣事君以忠。」孔子在說明君臣相處應：", ans: "C", opts: { A: "以禮相待", B: "遵從儀禮", C: "各盡其分", D: "隨機應變" } },
+  { id: 165, q: "下列談禮的章句，何者意旨相近？", ans: "D", opts: { A: "「人而不仁，如禮何」與「子入大廟，每事問」", B: "「禮，與其奢也，寧儉」與「爾愛其羊，我愛其禮」", C: "「君子無所爭，必也射乎」與「郁郁乎文哉，吾從周」", D: "「喪，與其易也，寧戚」與「臨喪不哀，吾何以觀之哉」" } },
+  { id: 166, q: "下列讀音，何者正確？", ans: "A", opts: { A: "「鄹」人：ㄗㄡ", B: "叔梁「紇」：ㄏㄜˊ", C: "「告」朔：ㄍㄠˋ", D: "「餼」羊：ㄒㄧˋ" } },
+  { id: 167, q: "林放問禮之本。子曰：「大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。」由本章可知：", ans: "A", opts: { A: "禮宜重質不重文", B: "儉省哀戚是文", C: "奢侈周備是質", D: "奢易比儉戚較近禮的根本" } },
+  { id: 168, q: "「君子無所爭，必也射乎！揖讓而升下、而飲，其爭也君子。」意在強調：", ans: "C", opts: { A: "射箭技藝的重要性", B: "君子須文武兼修", C: "君子之爭，不失雍容風度", D: "君子學養豐富，無所不能" } },
+  { id: 169, q: "子曰：「周監於二代，郁郁乎文哉！吾從周。」下列闡釋，何者正確？", ans: "C", opts: { A: "二代指唐堯、虞舜", B: "孔子讚美周朝沿襲二代制度，無所損益", C: "孔子主張遵從周朝的禮樂制度", D: "孔子讚歎周朝文風鼎盛，文學成就十分可觀" } },
+  { id: 170, q: "子入大廟，每事問。或曰：「孰謂鄹人之子知禮乎？入大廟，每事問。」子聞之，曰：「是禮也。」此章所呈顯的孔子態度、精神，下列敘述何者無關？", ans: "D", opts: { A: "對祭祀大典的誠敬謹慎", B: "好禮", C: "好問、好求證", D: "怡然自得" } },
+  { id: 171, q: "子貢欲去告朔之餼羊。子曰：「賜也！爾愛其羊，我愛其禮。」由本章可知：", ans: "A", opts: { A: "孔子重視古禮的保存", B: "孔子認為犧牲羊有違仁德", C: "子貢盛讚告朔舊禮的莊嚴神聖", D: "孔子以為虛應故事的禮儀形式應當廢去" } },
+  { id: 172, q: "「君使臣以禮，臣事君以忠」說明：", ans: "B", opts: { A: "君臣治民須盡禮盡忠", B: "君臣相待要各盡其分", C: "君臣觀為君尊臣卑的絕對關係", D: "親賢臣遠小人，則君臣相安" } },
+  { id: 173, q: "子入大廟，每事問。或曰：「孰謂鄹人之子知禮乎？入大廟，每事問。」其中「鄹人之子」指：", ans: "A", opts: { A: "孔子", B: "子路", C: "周公", D: "顏淵" } },
+  { id: 174, q: "林放問禮之本。子曰：「大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。」可見禮的根本在：", ans: "C", opts: { A: "減少繁文縟節", B: "擴大解釋範圍", C: "實質重於形式", D: "踐履重於述說" } },
+  { id: 175, q: "「里仁為美，擇不處仁，焉得知」的主旨說明，下列何者正確？", ans: "A", opts: { A: "教人慎重選擇環境", B: "旨同於「德不孤，必有鄰」", C: "表現仁者不因環境而失其本心", D: "分辨仁者與智者的差別" } },
+  { id: 176, q: "「士志於道，而恥惡衣惡食者，未足與議也。」本章旨趣與下列何者最不相近？", ans: "A", opts: { A: "苟志於仁矣，無惡也", B: "君子食無求飽，居無求安", C: "士而懷居，不足以為士矣", D: "君子懷德，小人懷土" } },
+  { id: 177, q: "「君子之於天下也，無適也，無莫也，義之與比。」意謂君子：", ans: "D", opts: { A: "無入而不自得", B: "堅守正義，不阿附盲從", C: "不論人是非，喜與義人為鄰", D: "不固執成見，只依從合理正當的做法" } },
+  { id: 178, q: "「放於利而行，多怨。」乃孔子戒人：", ans: "A", opts: { A: "勿重利招怨", B: "勿挾怨報復", C: "勉力行善以利人", D: "勿與民爭利" } },
+  { id: 179, q: "「亂引軍勝。」「亂」係指擾亂『 』之軍事步驟。", ans: "B", opts: { A: "敵軍", B: "我軍", C: "友軍", D: "以上皆是" } },
+  { id: 180, q: "「由不『虞』之道」：", ans: "A", opts: { A: "指預料之意", B: "指掌握得道之意", C: "指疲勞之意", D: "戒備" } },
+  { id: 181, q: "「道、天、地、將、法」：「道」是？", ans: "A", opts: { A: "主義", B: "時間", C: "精神", D: "理論" } },
+  { id: 182, q: "「以虞待不虞者勝。」「虞」係指：", ans: "B", opts: { A: "勇氣", B: "戒備", C: "安逸", D: "指掌握得道之意" } },
+  { id: 183, q: "「歸師勿過。」「過」係指：", ans: "A", opts: { A: "窮追", B: "邀功", C: "責難", D: "停止" } },
+  { id: 184, q: "「鄉間」是指：", ans: "B", opts: { A: "為敵之間諜", B: "為我之間諜", C: "神算", D: "鄉下" } },
+  { id: 185, q: "「守則不足。」意指守勢將導致：", ans: "A", opts: { A: "備多力分", B: "糧草不足", C: "士氣低落", D: "力量不夠" } },
+  { id: 186, q: "其次「伐兵」係指：", ans: "B", opts: { A: "運用防禦，戰勝敵人", B: "運用野戰，戰勝敵人", C: "運用攻擊，戰勝敵人", D: "運用戰術，戰勝敵人" } },
+  { id: 187, q: "「當吾廿『鍾』」係指：", ans: "A", opts: { A: "指容量單位", B: "指重量單位", C: "指數量之意", D: "指長度單位" } },
+  { id: 188, q: "「廟算」係指：", ans: "C", opts: { A: "集結", B: "卜卦", C: "計畫", D: "神算" } },
+  { id: 189, q: "「貴陽而賤陰」中「貴陽」指的是：", ans: "B", opts: { A: "指地物而言", B: "指方向而言", C: "指四季而言", D: "指物價而言" } },
+  { id: 190, q: "「險形之地」指的是：", ans: "C", opts: { A: "一般為最短小之隘路", B: "一般為敵我各據有利之形勢", C: "一般為重要隘關口", D: "指危險的地方" } },
+  { id: 191, q: "「合軍聚眾，交和而舍。」「舍」係指：", ans: "B", opts: { A: "捨棄", B: "宿營", C: "展開", D: "房舍" } },
+  { id: 192, q: "「舉一反三」意近：", ans: "D", opts: { A: "推類引申", B: "聞一知十", C: "觸類旁通", D: "以上皆是" } },
+  { id: 193, q: "「絕水必遠水」中「絕水」指的是：", ans: "B", opts: { A: "即死地之意", B: "即渡河之意", C: "即開闊之意", D: "以上皆是" } },
+  { id: 194, q: "「卑而驕之」指的是：", ans: "B", opts: { A: "故做我軍兵力強大使敵人害怕", B: "故示卑弱，以長敵之驕恣", C: "故示軟弱將我軍實力藏匿起來", D: "以上皆是" } },
+  { id: 195, q: "「道、天、地、將、法」：「道」指的是：", ans: "A", opts: { A: "主義", B: "時間", C: "精神", D: "道義" } },
+  { id: 196, q: "「因而利之」指的是：", ans: "C", opts: { A: "告訴敵虛假之事以利誘之", B: "可以戰勝敵人就殲滅他", C: "收買而利用之", D: "因此對己方有利" } },
+  { id: 197, q: "「兵者，國之大事。」「兵」係指：", ans: "C", opts: { A: "兵士", B: "兵法", C: "戰爭", D: "兵器" } },
+  { id: 198, q: "「煙火必『素具』」指的是：", ans: "C", opts: { A: "指工具之意", B: "眾多之意", C: "平時預為準備", D: "兵器" } },
+  { id: 199, q: "「戰道」必勝指的是：", ans: "B", opts: { A: "瞭解作戰方法", B: "指戰場之狀況", C: "瞭解作戰地形", D: "戰勝的方法" } },
+  { id: 200, q: "孫子兵法中「廣狹」指的是：", ans: "B", opts: { A: "地形開闊", B: "戰場地形", C: "地形險要", D: "觀念" } }
+] },
+  pol: { key: 'pol', name: '陸戰政戰', hasZh: false, hasTTS: false, bank: [
+  { id: 1, q: "軍(士)官團政治作戰以何訓練準則為依據，建立幹部政治作戰基本概念，磨練指揮與運用能力？", ans: "D", opts: { A: "國軍政治作戰要綱", B: "海軍政治作戰教則", C: "陸戰隊各類型作戰", D: "以上皆是" } },
+  { id: 2, q: "士兵級政治作戰訓練以何為基礎，結合心戰基礎技能訓練與心理訓練課程，培養士兵基本政戰技能？", ans: "B", opts: { A: "戰場四要", B: "國軍政治作戰要綱", C: "海軍政治作戰教則", D: "以上皆非" } },
+  { id: 3, q: "軍士官心理素質訓練課程於上半年實施幾小時就「心理作戰及戰場壓力管制相關課程」授課？", ans: "B", opts: { A: "1小時", B: "2小時", C: "3小時", D: "4小時" } },
+  { id: 4, q: "軍士官心理衛生教育以「國軍心理衛生(輔導)工作」及「國軍自我傷害防治」課程為主，授課幾小時，以健全幹部心理知能？", ans: "D", opts: { A: "1小時", B: "2小時", C: "3小時", D: "4小時" } },
+  { id: 5, q: "士兵級政治作戰訓練，有關「心戰訓練」年度實施幾小時？", ans: "D", opts: { A: "1小時", B: "2小時", C: "3小時", D: "4小時" } },
+  { id: 6, q: "士兵級政治作戰訓練，有關「心理素質訓練」年度實施幾小時？", ans: "D", opts: { A: "2小時", B: "5小時", C: "6小時", D: "8小時" } },
+  { id: 7, q: "士兵級政治作戰訓練，心理衛生教育年度實施幾小時？", ans: "D", opts: { A: "1小時", B: "2小時", C: "3小時", D: "4小時" } },
+  { id: 8, q: "士兵級政治作戰訓練，愛民教育年度實施幾小時？", ans: "D", opts: { A: "2小時", B: "3小時", C: "4小時", D: "5小時" } },
+  { id: 9, q: "士兵級政治作戰訓練，保防總結教育於幾月實施？", ans: "D", opts: { A: "2月", B: "6月", C: "8月", D: "12月" } },
+  { id: 10, q: "士兵級政治作戰訓練課程由何幹部擔任授課教官？", ans: "A", opts: { A: "輔導長", B: "連長", C: "排長", D: "士督長" } },
+  { id: 11, q: "政治作戰訓練課程應協調何部門納入訓練流路，照表實施？", ans: "A", opts: { A: "訓練部門", B: "後勤部門", C: "情報部門", D: "人事部門" } },
+  { id: 12, q: "將政治作戰(含心戰、心輔)狀況及災害防救相關課題，可配合那些訓練納入演練探討，並為修訂編政治作戰準則參考？", ans: "D", opts: { A: "軍官團戰術教育", B: "戰備演訓", C: "兵棋推演", D: "以上皆是" } },
+  { id: 13, q: "士兵級政治作戰訓練於每季第幾週星期四上午實施？", ans: "B", opts: { A: "第1週", B: "第2週", C: "第3週", D: "第4週" } },
+  { id: 14, q: "士兵級心戰基礎技能訓練，以何為訓練重點？", ans: "D", opts: { A: "心戰喊話器操作", B: "心戰標語", C: "簡易心戰品製作", D: "以上皆是" } },
+  { id: 15, q: "士兵級愛民教育全年度共5小時，並於2、8、10月份第幾週星期四第3節課實施1小時？", ans: "D", opts: { A: "第1週", B: "第2週", C: "第3週", D: "第4週" } },
+  { id: 16, q: "士兵級基層保防教育年度2、4、8、10月第幾週星期四第1、2節課施教？", ans: "D", opts: { A: "第1週", B: "第2週", C: "第3週", D: "第4週" } },
+  { id: 17, q: "海軍陸戰隊基地政治作戰訓練依不同部隊類型及各基地特性，區分為何？", ans: "D", opts: { A: "連、營戰術教練", B: "兩棲作戰訓練", C: "三軍聯合作戰訓練", D: "以上皆是" } },
+  { id: 18, q: "四項整備要求，以下何者為非？", ans: "C", opts: { A: "思想", B: "組織", C: "情報", D: "安全" } },
+  { id: 19, q: "四項整備要求，以下何者為非？", ans: "A", opts: { A: "心理", B: "思想", C: "組織", D: "服務" } },
+  { id: 20, q: "基地政治作戰訓練應針對不同訓練管道性質擬定何課程，使能結合部隊訓練，達「訓練同步」之意義？", ans: "B", opts: { A: "心理教育", B: "政戰課程", C: "保防教育", D: "軍紀教育" } },
+  { id: 21, q: "兩棲基地政戰幹部訓練除參與軍事幹部各週共同科目授課外，另第幾週實施兩棲作戰參謀作業班(政戰分班)授課？", ans: "A", opts: { A: "第4週", B: "第3週", C: "第2週", D: "第1週" } },
+  { id: 22, q: "兵科基地普測項目，以驗證單位駐地及專精管道基礎訓練成果，區分為何？", ans: "D", opts: { A: "思想政治教育", B: "政戰準則測驗", C: "政戰專業筆試", D: "以上皆是" } },
+  { id: 23, q: "基地政戰專業鑑測，有關步兵部隊測驗區分為何？", ans: "D", opts: { A: "實物實作", B: "口述問答", C: "政戰專業筆試", D: "以上皆是" } },
+  { id: 24, q: "三軍聯訓基地，連政戰作為及狀況處置驗證為期幾週？", ans: "C", opts: { A: "1週", B: "2週", C: "3週", D: "4週" } },
+  { id: 25, q: "三軍聯訓基地，營政戰作為及狀況處置驗證為期幾週？", ans: "C", opts: { A: "1週", B: "2週", C: "3週", D: "4週" } },
+  { id: 26, q: "三軍聯訓基地，營指揮所政戰作為驗證為期幾週？", ans: "A", opts: { A: "1週", B: "2週", C: "3週", D: "4週" } },
+  { id: 27, q: "三軍聯訓基地，第三階段期末政戰戰力鑑測為期幾週？", ans: "B", opts: { A: "1週", B: "2週", C: "3週", D: "4週" } },
+  { id: 28, q: "政戰代理人制度區分幾級？", ans: "A", opts: { A: "5級", B: "4級", C: "2級", D: "1級" } },
+  { id: 29, q: "進訓基地各類政戰編組，除保密督導官外，可區分那些編組？", ans: "D", opts: { A: "心戰組", B: "喊話小組", C: "心戰小組", D: "以上皆是" } },
+  { id: 30, q: "心戰訓練乃指導官兵運用人性心理變化，對敵進行何種技能？", ans: "D", opts: { A: "思想困惑", B: "製造矛盾", C: "分化團結", D: "以上皆是" } },
+  { id: 31, q: "有關心戰編組，旅級政戰作業組下設何組，任務納編直屬連及配屬心戰專業部隊編成，指導各級部隊執行心戰作為？", ans: "B", opts: { A: "心戰指揮組", B: "心戰指導組", C: "心戰小組", D: "心戰喊話組" } },
+  { id: 32, q: "旅級心戰指導組由誰擔任組長，負責全般心戰指導？", ans: "C", opts: { A: "參謀主任", B: "旅長", C: "政戰主任", D: "副旅長" } },
+  { id: 33, q: "有關心戰編組，營級設何組管制所屬各連心戰任務遂行？", ans: "C", opts: { A: "心戰指導組", B: "心戰喊話組", C: "心戰管制組", D: "心戰指揮組" } },
+  { id: 34, q: "營級心戰管制組，由誰擔任組長？", ans: "D", opts: { A: "營長", B: "副營長", C: "營參謀主任", D: "營輔導長" } },
+  { id: 35, q: "營級心戰管制組，納編那些幹部管制所屬各連心戰任務遂行？", ans: "D", opts: { A: "營政戰官", B: "行政士", C: "以上皆非", D: "以上皆是" } },
+  { id: 36, q: "連級支援連心戰編組，連隊設何組，組長由輔導長兼任，納編非直接戰鬥人員2-3人任組員？", ans: "B", opts: { A: "心戰喊話組", B: "心戰組", C: "以上皆非", D: "以上皆是" } },
+  { id: 37, q: "支援連除喊話小組外並任務編成何組，依上級指導及任務管制，運用機動喊話載具，適時對敵心戰喊話？", ans: "A", opts: { A: "喊話小組", B: "心戰喊話組", C: "心戰管制組", D: "心戰指揮組" } },
+  { id: 38, q: "連級各步兵連心戰編組，連隊設「心戰組」乙組，組長由輔導長兼任外，各排設何組，排長擔任小組長？", ans: "D", opts: { A: "心戰管制組", B: "心戰喊話組", C: "心戰組", D: "心戰小組" } },
+  { id: 39, q: "步兵連心戰小組小組長由誰擔任？", ans: "A", opts: { A: "排長", B: "班長", C: "士官長", D: "伍長" } },
+  { id: 40, q: "戰車連除設「心戰組」乙組，組長由輔導長兼任，各排設何組，適時對敵心戰喊話？", ans: "B", opts: { A: "心戰管制組", B: "喊話小組", C: "心戰喊話組", D: "心戰指揮組" } },
+  { id: 41, q: "戰車連各排喊話小組，小組長由誰擔任？", ans: "C", opts: { A: "班長", B: "伍長", C: "排長", D: "士官長" } },
+  { id: 42, q: "心戰裝備配賦，人攜式喊話器配賦各連、中隊、步兵(警衛)排各幾具？", ans: "D", opts: { A: "4具", B: "3具", C: "2具", D: "1具" } },
+  { id: 43, q: "心戰裝備配賦，車載式喊話器可區分？", ans: "D", opts: { A: "AEM-BPS-5 250W喊話器", B: "WD-120戰車喊話器", C: "以上皆非", D: "以上皆是" } },
+  { id: 44, q: "戰備袋配賦於連(中隊)級單位，由誰攜行運用？", ans: "A", opts: { A: "輔導長", B: "連長", C: "副連長", D: "排長" } },
+  { id: 45, q: "文宣袋配賦各連、中隊、步兵(警衛)排，由誰攜行運用？", ans: "D", opts: { A: "駕駛兵", B: "機槍兵", C: "喊話手", D: "文宣手" } },
+  { id: 46, q: "砲宣彈初期為各型火砲基本攜行量之百分之幾？", ans: "B", opts: { A: "百分之一", B: "百分之二", C: "百分之五", D: "百分之六" } },
+  { id: 47, q: "砲宣彈爾後作戰則按彈藥撥補率百分之幾申請撥補？", ans: "D", opts: { A: "百分之五", B: "百分之六", C: "百分之一", D: "百分之二" } },
+  { id: 48, q: "105牽引榴砲榴砲彈基本攜行量為何？", ans: "B", opts: { A: "100", B: "120", C: "130", D: "140" } },
+  { id: 49, q: "105牽引榴砲砲宣彈基本攜行量為何？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 50, q: "105牽引榴砲砲宣彈傳單攜行量為何？", ans: "C", opts: { A: "200-300", B: "300-400", C: "500-600", D: "700-800" } },
+  { id: 51, q: "155牽引榴砲榴砲彈基本攜行量為何？", ans: "B", opts: { A: "70", B: "80", C: "90", D: "100" } },
+  { id: 52, q: "155牽引榴砲砲宣彈基本攜行量為何？", ans: "C", opts: { A: "5", B: "3", C: "2", D: "1" } },
+  { id: 53, q: "155牽引榴砲砲宣彈傳單攜行量為何？", ans: "B", opts: { A: "100-200", B: "800-1500", C: "700-800", D: "1600-1800" } },
+  { id: 54, q: "155自走砲榴砲彈基本攜行量為何？", ans: "A", opts: { A: "108", B: "107", C: "106", D: "105" } },
+  { id: 55, q: "155自走砲砲宣彈基本攜行量為何？", ans: "D", opts: { A: "5", B: "4", C: "2", D: "1" } },
+  { id: 56, q: "155自走砲砲宣彈傳單攜行量為何？", ans: "A", opts: { A: "800-1500", B: "300-400", C: "400-500", D: "600-800" } },
+  { id: 57, q: "心戰品散發方法包含哪些？", ans: "D", opts: { A: "留置法", B: "漂流法", C: "直接法", D: "以上皆是" } },
+  { id: 58, q: "心戰品空飄法由何單位執行？", ans: "C", opts: { A: "步兵部隊", B: "政戰專業部隊", C: "特種部隊", D: "砲兵部隊" } },
+  { id: 59, q: "心戰喊話速度應不疾不徐，每分鐘以幾字為佳？", ans: "A", opts: { A: "75至85", B: "30至40", C: "60至70", D: "90至100" } },
+  { id: 60, q: "心戰喊話麥克風與口距離要適中，通常以距離幾公分為宜？", ans: "B", opts: { A: "2至30", B: "15至20", C: "30至40", D: "5至10" } },
+  { id: 61, q: "心戰喊話戰場氣象條件以晴天、順風、風速小於(公尺/秒)為最佳？", ans: "A", opts: { A: "4~6m/s", B: "7~8m/s", C: "9~10m/s", D: "1~2m/s" } },
+  { id: 62, q: "心戰喊話戰場氣象條件以陰天、順風、風速(公尺/秒)勉可行？", ans: "D", opts: { A: "1~2m/s", B: "3~4m/s", C: "9~10m/s", D: "6~8m/s" } },
+  { id: 63, q: "喊話稿撰寫主要由誰撰寫？", ans: "A", opts: { A: "政戰主管", B: "主官", C: "副主官", D: "作戰主管" } },
+  { id: 64, q: "喊話稿撰寫字句盡量簡短清晰，通俗易懂，每句以不超過幾字為宜？", ans: "A", opts: { A: "9", B: "10", C: "11", D: "12" } },
+  { id: 65, q: "砲宣彈(適用於砲兵部隊)為海軍現役唯一傳單投射系統，計區分幾種？", ans: "D", opts: { A: "105公厘砲宣彈", B: "155公厘砲宣彈", C: "以上皆非", D: "以上皆是" } },
+  { id: 66, q: "砲宣彈射擊前、後，各單位心戰參謀均需回報作戰指揮中心何組目標位置，以利研判心戰效果？", ans: "A", opts: { A: "政戰指管小組", B: "心戰管制組", C: "心戰喊話組", D: "心戰指揮組" } },
+  { id: 67, q: "砲宣彈射擊目標選定何者為正確？", ans: "D", opts: { A: "災民蝟集區及重要城鎮", B: "敵指揮所位置", C: "敵預備隊位置", D: "以上皆是" } },
+  { id: 68, q: "砲宣彈炸高通常以幾公尺為基準？", ans: "C", opts: { A: "1000", B: "50", C: "150", D: "200" } },
+  { id: 69, q: "砲宣彈傳單散發份數災民以幾至幾人乙份為準？", ans: "A", opts: { A: "3至5人", B: "7至8人", C: "9至12人", D: "15至20人" } },
+  { id: 70, q: "戰備傳單就連級單位需印製幾份？", ans: "D", opts: { A: "300", B: "400", C: "500", D: "600" } },
+  { id: 71, q: "戰備傳單連級單位需印發各排級單位幾份？", ans: "A", opts: { A: "200", B: "300", C: "400", D: "500" } },
+  { id: 72, q: "心防工作植基於平時思想教育，從何內涵中孕育官兵中心信仰，奠定官兵心理建設之基礎？", ans: "D", opts: { A: "三大信念", B: "軍人武德", C: "以上皆非", D: "以上皆是" } },
+  { id: 73, q: "心戰心防工作由誰負成敗全責？", ans: "A", opts: { A: "各級部隊指揮官", B: "政戰主管", C: "各級幹部", D: "士官兵" } },
+  { id: 74, q: "平時在中華民國管轄所屬地區發現敵心戰宣傳品，一律繳交至何機關處理？", ans: "A", opts: { A: "警察機關", B: "調查局", C: "國安局", D: "環保局" } },
+  { id: 75, q: "戰時發現敵心戰宣傳品時，應責成何單位成員前往蒐撿，不得私藏？", ans: "D", opts: { A: "心戰管制組", B: "政戰指管小組", C: "心戰指揮組", D: "心戰喊話小組" } },
+  { id: 76, q: "收繳之敵心戰宣傳品，由心戰喊話小組長呈報上級，數量眾多者每種可抽幾份登記呈報？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 77, q: "營區內發現不妥標語、文字，發現者應保持現場完整，並立即向上級報告，另應迅即通報至何部門偵處？", ans: "D", opts: { A: "人事部門", B: "情報部門", C: "作戰部門", D: "保防部門" } },
+  { id: 78, q: "謠言耳語的防止何者為正確？", ans: "D", opts: { A: "追查防制", B: "封鎖駁斥", C: "以上皆非", D: "以上皆是" } },
+  { id: 79, q: "各級部隊年度內實施「武裝衝突法」教育幾小時？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 80, q: "「武裝衝突法」教育於幾月份施教？", ans: "D", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 81, q: "各單位心理訓練課程施教情形，應記載於何處備查？", ans: "A", opts: { A: "政戰工作紀要", B: "值星官紀錄", C: "大事記要", D: "保密工作日誌" } },
+  { id: 82, q: "心理教育訓練方法上可分為幾種？", ans: "D", opts: { A: "說服誘導", B: "示範表揚", C: "以上皆非", D: "以上皆是" } },
+  { id: 83, q: "凡在外、離島地區，如發現敵心戰宣傳品，無論團體或個人應立即繳送所屬何幹部轉呈？", ans: "C", opts: { A: "主官", B: "副主官", C: "政戰主管", D: "參謀主任" } },
+  { id: 84, q: "軍士官心防施教重點以何為施教重點？", ans: "D", opts: { A: "認清敵人宣傳手法", B: "堅定三大信念", C: "謠言耳語防制", D: "以上皆是" } },
+  { id: 85, q: "士兵級心防工作訓練與何內容要相結合？", ans: "A", opts: { A: "軍人武德", B: "戰場四要", C: "三信心", D: "兵學" } },
+  { id: 86, q: "心理訓練各項課程由誰親教施訓？", ans: "A", opts: { A: "主官", B: "副主官", C: "政戰主管", D: "參謀主任" } },
+  { id: 87, q: "心理素質訓練課程活動目的在於讓官兵經由體驗而獲得學習，各授課教官應置重點於各項課目內容為何？", ans: "D", opts: { A: "訓練目的", B: "心得分享", C: "引導討論", D: "以上皆是" } },
+  { id: 88, q: "心理調適訓練平時實施時機為何？", ans: "D", opts: { A: "配合戰備訓練實施", B: "結合愛國教育實施", C: "運用個例輔導實施", D: "以上皆是" } },
+  { id: 89, q: "心理調適訓練戰時實施時機為何？", ans: "D", opts: { A: "配合臨戰整備實施", B: "配合精神動員實施", C: "戰鬥前後適時實施", D: "以上皆是" } },
+  { id: 90, q: "心理調適訓練方式可區分？", ans: "D", opts: { A: "戰場模擬訓練法", B: "意念調整訓練法", C: "近似實戰訓練法", D: "以上皆是" } },
+  { id: 91, q: "基地警衛任務包括？", ans: "D", opts: { A: "港防作戰", B: "要港防空", C: "陸上守備", D: "以上皆是" } },
+  { id: 92, q: "陸上守備之政治作戰重點？", ans: "D", opts: { A: "強化心防措施", B: "反破壞", C: "反滲透", D: "以上皆是" } },
+  { id: 93, q: "陸上守備之政治作戰，基地指揮官應就政治作戰所需，協調地區何會報支援政戰事項？", ans: "C", opts: { A: "政戰會報", B: "動員會報", C: "戰力綜合協調會報", D: "物力動員會報" } },
+  { id: 94, q: "陸戰隊作戰以何為主要任務？", ans: "B", opts: { A: "陸上守備", B: "兩棲登陸作戰", C: "港防作戰", D: "軍官團戰術教育" } },
+  { id: 95, q: "兩棲登陸作戰之政治作戰向目標區運動階段，部隊長適時做何動作，以激勵官兵對本身所負使命之達成？", ans: "D", opts: { A: "精神動員", B: "立功效忠宣誓", C: "以上皆非", D: "以上皆是" } },
+  { id: 96, q: "濱海作戰之政治作戰主在強化？", ans: "D", opts: { A: "軍民聯合反情報", B: "反登陸作戰", C: "監偵", D: "以上皆是" } },
+  { id: 97, q: "濱海作戰之政治作戰以何為目的？", ans: "D", opts: { A: "殲敵於灘頭", B: "毀敵於水際", C: "以上皆非", D: "以上皆是" } },
+  { id: 98, q: "濱海作戰中，應協調地區何單位，動員民、物力，維護作業區運輸道路、設施、裝備之安全，防敵陰謀破壞？", ans: "C", opts: { A: "警察局", B: "兵役科", C: "戰力綜合協調中心", D: "衛生局" } },
+  { id: 99, q: "港防作戰之政治作戰區分幾階段？", ans: "D", opts: { A: "整備階段", B: "作戰階段", C: "再戰準備階段", D: "以上皆是" } },
+  { id: 100, q: "要港防空之政治作戰係反制敵何種攻擊？", ans: "D", opts: { A: "船艦攻擊", B: "水雷攻擊", C: "地面攻擊", D: "空中攻擊" } },
+  { id: 101, q: "陸上守備之政治作戰應整合何單位能力與特性，發揮精神戰力，協力殲滅犯敵？", ans: "D", opts: { A: "地面部隊", B: "基地警衛部隊", C: "基地自衛編組", D: "以上皆是" } },
+  { id: 102, q: "外島作戰之政治作戰本何決心，團結全島軍民，爭取作戰勝利？", ans: "D", opts: { A: "獨立作戰", B: "自力更生", C: "死裡求生", D: "以上皆是" } },
+  { id: 103, q: "河川防禦作戰之政治作戰，應注重為何，反制敵心戰攻勢？", ans: "D", opts: { A: "滲透與策反", B: "加強心防", C: "反制敵心戰攻勢", D: "以上皆是" } },
+  { id: 104, q: "反空(降)作戰之政戰作為，應以何為首要？", ans: "D", opts: { A: "精神戰力", B: "激發部隊攻擊銳氣", C: "以上皆非", D: "以上皆是" } },
+  { id: 105, q: "兩棲作戰裝載階段之政治作戰何者為非？", ans: "C", opts: { A: "實施精神動員", B: "官兵心防教育", C: "心戰組員之器材訓練", D: "發揮服務照顧" } },
+  { id: 106, q: "兩棲作戰裝載階段之政治作戰何者為非？", ans: "A", opts: { A: "完成空援、傳單申請作業", B: "立功宣示", C: "落實組織掌握", D: "立功宣示" } },
+  { id: 107, q: "突擊登陸階段之政治作戰，何者為正確？", ans: "D", opts: { A: "提高官兵戰志", B: "報導我軍及友軍有利戰訊", C: "展開戰地宣傳", D: "以上皆是" } },
+  { id: 108, q: "灘頭鞏固階段之政治作戰，何者為正確？", ans: "D", opts: { A: "嚴密心防工作", B: "檢整心戰編組", C: "安撫民眾", D: "以上皆是" } },
+  { id: 109, q: "災害救援政戰工作，置重點為何？", ans: "D", opts: { A: "主動報導優良事蹟", B: "綿密軍民聯繫管道", C: "新聞處理", D: "以上皆是" } },
+  { id: 110, q: "當災害肇生時，執行救災之部隊何幹部即隨主力部隊實施各項心輔工作？", ans: "B", opts: { A: "監察官", B: "心輔官", C: "保防官", D: "新聞官" } },
+  { id: 111, q: "災防整備階段，整合地區內軍、民輔導資源，運用那些科學評量工具儀器協助篩檢「重大創傷壓力」官兵輔導協處？", ans: "C", opts: { A: "壓力賀爾蒙檢測儀", B: "壓力反應觀察表", C: "情緒檢測儀(HRV)", D: "以上皆是" } },
+  { id: 112, q: "救災任務結束後，「重大災害(意外)事件心理衛生中心」就地轉換為「災後心理重建心輔工作小組」，以多久為原則？", ans: "C", opts: { A: "4個月", B: "3個月", C: "1個月", D: "2個月" } },
+  { id: 113, q: "各部隊針對災區實況，編成「機動播音小組」，播音要點為何？", ans: "D", opts: { A: "救災快訊", B: "受災戶安全注意事項", C: "執行安撫宣慰", D: "以上皆是" } },
+  { id: 114, q: "災防整備階段，軍紀維護置重點為何？", ans: "D", opts: { A: "機具租賃作業", B: "官兵生活照顧", C: "人員管理掌握", D: "以上皆是" } },
+  { id: 115, q: "災防整備階段，保防安全置重點為何？", ans: "D", opts: { A: "掌握地區預警情資適時向上級回報妥處", B: "掌握地區災損人員傷亡通報狀況", C: "掌握營內、外影響危安狀況", D: "以上皆是" } },
+  { id: 116, q: "災後復原階段，保防部門賡續運用何會報，掌握各災區地方民(社)情，官兵心緒反映及危安徵候？", ans: "A", opts: { A: "保防工作會報", B: "思源會報", C: "以上皆非", D: "以上皆是" } },
+  { id: 117, q: "災防整備階段，依據司令部指導，要求各兵力前推時，指派何幹部擔任發言人，並主動與媒體保持接觸，形塑國軍優質形象？", ans: "C", opts: { A: "新聞官", B: "政戰主任", C: "防災部隊長", D: "作戰主管" } },
+  { id: 118, q: "救災期間新聞之發布，置重點為何？", ans: "D", opts: { A: "各防災區兵力派遣", B: "機具前推地點", C: "編組整備情形", D: "以上皆是" } },
+  { id: 119, q: "為做好媒體諮詢服務，由本隊主動提供媒體何單位承辦人聯繫電話，以諮詢救災正確資訊？", ans: "D", opts: { A: "軍聞社", B: "軍種報刊", C: "青年日報", D: "以上皆是" } },
+  { id: 120, q: "兩棲作戰政治作戰實施要領(營級)計畫作為階段，依據上級政戰指導，運用營作戰會議時機轉達那些政戰重點工作？", ans: "D", opts: { A: "心戰主題", B: "政戰任務", C: "加強軍(法)紀教育", D: "以上皆是" } },
+  { id: 121, q: "兩棲作戰政治作戰實施要領(營級)戰備集運與裝載階段，政戰措施為何？", ans: "D", opts: { A: "遵守保密規定", B: "編成安全維護編組", C: "鞏固心防措施", D: "以上皆是" } },
+  { id: 122, q: "兩棲作戰政治作戰實施要領(營級)預演階段，政戰措施為何？", ans: "D", opts: { A: "驗證各連政戰戰備整備作為", B: "恪遵各項通資保密規定", C: "嚴密掌握重點人員", D: "以上皆是" } },
+  { id: 123, q: "兩棲作戰政治作戰實施要領(營級)向目標區運動階段，政戰措施為何？", ans: "D", opts: { A: "掌握危安人員", B: "行動秘匿", C: "落實燈火管制規定", D: "以上皆是" } },
+  { id: 124, q: "兩棲作戰政治作戰實施要領(營級)突擊登陸階段，區分幾階段？", ans: "D", opts: { A: "突擊階段", B: "灘頭鞏固階段", C: "以上皆非", D: "以上皆是" } },
+  { id: 125, q: "陸上作戰政治作戰實施要領(營級)行軍準備，可建請上級協調地區何單位，派遣憲、警及民防組織人員協助機動路線交管及道安，俾利部隊機動？", ans: "B", opts: { A: "調查局", B: "全民戰力綜合協調中心", C: "作戰區", D: "警察局交通隊" } },
+  { id: 126, q: "陸上作戰政治作戰實施要領(營級)行軍實施，要求前衛部隊發現敵留置心戰傳單或宣傳品，須按何規定處理？", ans: "A", opts: { A: "戰鬥間現行作業程序規定", B: "保密工作教則", C: "國軍軍風紀維護實施規定", D: "國家機密保護法" } },
+  { id: 127, q: "陸上作戰政治作戰實施要領(營級)行軍實施，發現敵留置心戰傳單或宣傳品，除留存幾份上繳，俾利上級分析運用，餘就地銷燬不得留存？", ans: "C", opts: { A: "1份", B: "3-5份", C: "6份", D: "10份" } },
+  { id: 128, q: "陸上作戰政治作戰實施要領(連級)，宿營實施應規劃何機制並要求指示各排，徹底搜索及嚴密警戒宿營地區，以防潛敵陰謀破壞或襲擾？", ans: "C", opts: { A: "盥洗區", B: "炊事區", C: "安全調查責任區", D: "野廁區" } },
+  { id: 129, q: "災害救援政治作戰實施要領(營、連級)，災害種類區分？", ans: "D", opts: { A: "人為災害", B: "天然災害", C: "重大災害", D: "以上皆是" } },
+  { id: 130, q: "人為災害何者為非？", ans: "B", opts: { A: "火災", B: "海嘯", C: "爆炸", D: "森林火災" } },
+  { id: 131, q: "天然災害何者為非？", ans: "C", opts: { A: "風災", B: "寒害", C: "礦災", D: "土石流" } },
+  { id: 132, q: "導致人員幾人以上生命陷於危急或嚴重之缺糧狀況屬重大災害？", ans: "D", opts: { A: "5人", B: "10人", C: "20人", D: "15人" } },
+  { id: 133, q: "災害救援營、連級政戰實施要領，何者非文宣心戰項目？", ans: "A", opts: { A: "軍紀要求事項", B: "簡易康樂器材檢整", C: "喊話器(車裝式及人攜式)檢整", D: "製作救災相關精神標語" } },
+  { id: 134, q: "災害救援營、連級政戰實施要領，何者非民事服務項目？", ans: "B", opts: { A: "寄發家屬聯繫函及電話聯繫", B: "精神動員大會", C: "支援巡迴福利車", D: "寄發家屬聯繫函及電話聯繫" } },
+  { id: 135, q: "災後歸建階段，政戰綜合項目為何？", ans: "D", opts: { A: "心輔官實施心理評量調查", B: "完善救災官兵補假規劃", C: "彙整執行救災有功人員呈報上級議獎", D: "以上皆是" } },
+  { id: 136, q: "災後歸建階段，文宣心戰項目為何？", ans: "D", opts: { A: "完成喊話器及視聽康樂器材清點與保養", B: "彙整救災照片與通訊稿提供上級參考", C: "借宿區容貌恢復", D: "以上皆是" } },
+  { id: 137, q: "政戰主管五級代理人名冊，目的為何？", ans: "A", opts: { A: "平、戰時政戰主管代理機制及人員職掌", B: "應付上級督導", C: "完成業務交付", D: "以上皆非" } },
+  { id: 138, q: "漢聲四式喊話器重量為幾公斤(不含電池)？", ans: "B", opts: { A: "1.85公斤", B: "2.85公斤", C: "3.85公斤", D: "4.85公斤" } },
+  { id: 139, q: "漢聲四式喊話器電池壽命僅說話可持續幾小時？", ans: "B", opts: { A: "6", B: "7", C: "8", D: "9" } },
+  { id: 140, q: "漢聲四式喊話器輸出功率為幾瓦？", ans: "C", opts: { A: "10", B: "11", C: "12", D: "13" } },
+  { id: 141, q: "漢聲四式喊話器有效音距夜間寧靜地區，順風為幾公尺？", ans: "C", opts: { A: "600", B: "700", C: "800", D: "900" } },
+  { id: 142, q: "漢聲四式喊話器民國102年構型研改性能，功率提升最大可達幾瓦？", ans: "B", opts: { A: "25", B: "35", C: "45", D: "55" } },
+  { id: 143, q: "漢聲四式喊話器快速充電器可於幾小時內完成充電？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 144, q: "ER-56喊話器，下列敘述何者為非？", ans: "C", opts: { A: "體積小", B: "重量輕", C: "不使用一般電池", D: "攜行方便" } },
+  { id: 145, q: "ER-56喊話器重量為幾公斤(不含電池)？", ans: "A", opts: { A: "1.65", B: "2.65", C: "3.65", D: "4.62" } },
+  { id: 146, q: "ER-56喊話器電源電壓使用2號電池幾個共12V？", ans: "C", opts: { A: "6", B: "7", C: "8", D: "9" } },
+  { id: 147, q: "ER-56喊話器電池壽命僅說話可持續幾小時？", ans: "C", opts: { A: "7", B: "8", C: "9", D: "10" } },
+  { id: 148, q: "ER-56喊話器輸出功率幾瓦？", ans: "A", opts: { A: "15V", B: "5V", C: "10V", D: "25V" } },
+  { id: 149, q: "ER-56喊話器有效音距：500至1000公尺，一般市區有效距離幾公尺？", ans: "A", opts: { A: "500", B: "100", C: "200", D: "600" } },
+  { id: 150, q: "ER-57喊話器，下列敘述何者為非？", ans: "A", opts: { A: "點菸器插座不可接車用使用", B: "電池安裝直接放入更換容易", C: "喇叭口鋁合金材質耐用性強", D: "體積、重量適中、攜行方便" } },
+  { id: 151, q: "ER-57喊話器重量幾公斤(不含電池)？", ans: "D", opts: { A: "4.5", B: "1.5", C: "3.5", D: "2.5" } },
+  { id: 152, q: "ER-57喊話器電源電壓使用2號電池幾個？", ans: "A", opts: { A: "8", B: "6", C: "7", D: "5" } },
+  { id: 153, q: "ER-57喊話器可外接幾V電池？", ans: "A", opts: { A: "12V", B: "14V", C: "13V", D: "15V" } },
+  { id: 154, q: "ER-57喊話器可外接直流電幾V(可接點煙器插座)？", ans: "B", opts: { A: "9V", B: "10-14V", C: "16V", D: "20V" } },
+  { id: 155, q: "ER-57喊話器電池壽命可持續幾小時？", ans: "D", opts: { A: "4", B: "5", C: "6", D: "7" } },
+  { id: 156, q: "ER-57喊話器輸出功率為幾瓦？", ans: "C", opts: { A: "35", B: "25", C: "15", D: "5" } },
+  { id: 157, q: "ER-57喊話器有效音距為幾公尺？", ans: "C", opts: { A: "600至1810", B: "400", C: "300", D: "100" } },
+  { id: 158, q: "喊話器攜帶法區分為何？", ans: "D", opts: { A: "背喊話器", B: "肩喊話器", C: "持喊話器", D: "以上皆是" } },
+  { id: 159, q: "何者非手冊內律定喊話姿勢？", ans: "B", opts: { A: "臥姿", B: "趴姿", C: "立姿", D: "跪姿" } },
+  { id: 160, q: "喊話姿勢立姿何者敘述正確？", ans: "D", opts: { A: "用於安撫性喊話", B: "適用於複雜地形", C: "面對群眾喊話", D: "風強弱順逆喊話" } },
+  { id: 161, q: "喊話姿勢臥姿何者敘述正確？", ans: "C", opts: { A: "多用於泥濘地帶", B: "用於安撫性喊話", C: "強弱順逆喊話", D: "多用於泥濘地帶" } },
+  { id: 162, q: "喊話姿勢跪姿何者敘述正確？", ans: "C", opts: { A: "適用於複雜地形", B: "強弱順逆喊話", C: "面對群眾喊話", D: "用於一般性喊話" } },
+  { id: 163, q: "喊話姿勢蹲姿何者敘述正確？", ans: "B", opts: { A: "強弱順逆喊話", B: "多用於泥濘地帶", C: "面對群眾喊話", D: "用於一般性喊話" } },
+  { id: 164, q: "心戰編組人員，均需完成簽證，簽證期程為納編任務編組幾個月內？", ans: "D", opts: { A: "2", B: "3", C: "4", D: "1" } },
+  { id: 165, q: "心戰編組人員合格簽證，屬連(中隊)輔導長由誰完成簽證事宜？", ans: "A", opts: { A: "旅政戰主任", B: "旅政戰官", C: "旅政綜科長", D: "旅心輔官" } },
+  { id: 166, q: "連級以下心戰編組人員實施簽證由誰完成簽證事宜？", ans: "C", opts: { A: "連輔導長", B: "副連長", C: "連長", D: "營輔導長" } },
+  { id: 167, q: "WD-120戰車喊話器(LVT車裝擴大器)，喊話距離順風可達幾公尺？", ans: "A", opts: { A: "4000", B: "1800", C: "3000", D: "5000" } },
+  { id: 168, q: "WD-120戰車喊話器(LVT車裝擴大器)，喊話距離無風可達幾公尺？", ans: "B", opts: { A: "1400", B: "2000", C: "1200", D: "2500" } },
+  { id: 169, q: "WD-120戰車喊話器(LVT車裝擴大器)，喊話距離逆風可達幾公尺？", ans: "D", opts: { A: "2000", B: "1500", C: "1000", D: "800" } },
+  { id: 170, q: "WD-120戰車喊話器(LVT車裝擴大器)，悍馬車裝四孔揚聲器幾公斤？", ans: "A", opts: { A: "10", B: "15", C: "20", D: "25" } },
+  { id: 171, q: "WD-120戰車喊話器(LVT車裝擴大器)，戰車用號角揚聲器幾公斤？", ans: "B", opts: { A: "4.5", B: "2.5", C: "3.5", D: "5.5" } },
+  { id: 172, q: "悍馬車裝四孔揚聲器(喇叭)可輸出幾瓦？", ans: "D", opts: { A: "200", B: "220", C: "210", D: "240" } },
+  { id: 173, q: "戰車用號角揚聲器(喇叭)可輸出幾瓦？", ans: "A", opts: { A: "120", B: "160", C: "140", D: "180" } },
+  { id: 174, q: "以下何者非WD-120戰車喊話器(LVT車裝擴大器)六種警報音？", ans: "C", opts: { A: "空降", B: "砲擊", C: "颱風警報", D: "解除警報" } },
+  { id: 175, q: "WD-120戰車喊話器(LVT車裝擴大器)，以下何者敘述錯誤？", ans: "A", opts: { A: "不可使用於野外", B: "採用新型IC模組化電路板", C: "輸出功率大", D: "戰術運用方便" } },
+  { id: 176, q: "WD-120戰車喊話器(LVT車裝擴大器)操作說明，何者敘述正確？", ans: "D", opts: { A: "主電源開啟後應預熱15秒", B: "注意對正凹槽及極性不可接反", C: "電源開關向上為警報及喊話", D: "以上皆是" } },
+  { id: 177, q: "WD-120戰車喊話器(LVT車裝擴大器)操作程序，何者敘述正確？", ans: "D", opts: { A: "檢查零附件有無短缺", B: "電源開關向下開啟光碟播放器", C: "注意對正凹槽及極性不可接反", D: "以上皆是" } },
+  { id: 178, q: "WD-120戰車喊話器(LVT車裝擴大器)操作程序，何者敘述錯誤？", ans: "A", opts: { A: "檢查主機外殼及電源線接頭有無變形", B: "音量旋鈕全部置於最小音量位置", C: "音量旋鈕全部置於最小音量位置", D: "關閉音量，並將電源關至OFF的位置" } },
+  { id: 179, q: "WD-120戰車喊話器(LVT車裝擴大器)使用前保養，何者敘述錯誤？", ans: "D", opts: { A: "檢查零附件有無短缺", B: "以防水套裝妥避免烈日曝曬", C: "應注意防潮設施", D: "詳閱喊話器訓練教材" } },
+  { id: 180, q: "WD-120戰車喊話器(LVT車裝擴大器)使用中保養，何者敘述正確？", ans: "D", opts: { A: "應注意防潮設施", B: "後勤業管負責督導管理", C: "拆卸或裝上時應避免撞擊", D: "以上皆是" } },
+  { id: 181, q: "WD-120戰車喊話器(LVT車裝擴大器)使用後保養，何者敘述正確？", ans: "D", opts: { A: "主機及發話器應避免撞擊雨淋", B: "電源關掉前音量控制旋鈕歸零", C: "光碟播放器磁頭必須保持清潔", D: "以上皆是" } },
+  { id: 182, q: "WD-120戰車喊話器(LVT車裝擴大器)使用後保養，何者敘述錯誤？", ans: "C", opts: { A: "注意外觀是否脫漆", B: "如有損壞，應循保修體系檢修", C: "喊話器如有損壞可私自拆裝", D: "操作後即實施保養" } },
+  { id: 183, q: "WD-120戰車喊話器(LVT車裝擴大器)故障檢查與排除，何者敘述正確？", ans: "D", opts: { A: "光碟播放器磁頭必須保持清潔", B: "電源關掉前音量控制旋鈕歸零", C: "操作人員對裝備步驟熟悉程度", D: "以上皆是" } },
+  { id: 184, q: "WD-120戰車喊話器(LVT車裝擴大器)故障排除步驟，何者敘述正確？", ans: "D", opts: { A: "檢查麥克風端子是否旋緊", B: "檢查警報器旋鈕是否損壞", C: "檢查音量旋鈕是否開啟", D: "以上皆是" } },
+  { id: 185, q: "WD-120戰車喊話器(LVT車裝擴大器)電源開關無動作，原因為何？", ans: "D", opts: { A: "主電路板與電源電路板連接線插錯", B: "內部電路板電子元件損壞", C: "電源開關損壞", D: "以上皆是" } },
+  { id: 186, q: "WD-120戰車喊話器(LVT車裝擴大器)電源開關無動作排除方法？", ans: "D", opts: { A: "如仍無作用逕依送修程序辦理", B: "尋檢排線有無錯插情形並即修正", C: "更換電源開關", D: "以上皆是" } },
+  { id: 187, q: "WD-120戰車喊話器(LVT車裝擴大器)在使用播放器時有警報聲，排除方法？", ans: "D", opts: { A: "檢查警報音量旋鈕是否歸零", B: "檢查警報開關是否正常", C: "檢查警報開關是否關閉", D: "以上皆是" } },
+  { id: 188, q: "WD-120戰車喊話器(LVT車裝擴大器)警報器無動作原因？", ans: "D", opts: { A: "內部線路錯接", B: "警報器開關損壞", C: "警報開關不良", D: "以上皆是" } },
+  { id: 189, q: "WD-120戰車喊話器(LVT車裝擴大器)警報器無動作排除方法？", ans: "D", opts: { A: "查看警報器開關導線接觸是否良好", B: "如仍無動作逕依送修程序辦理", C: "檢查警報器旋鈕是否正常", D: "以上皆是" } },
+  { id: 190, q: "WD-120戰車喊話器(LVT車裝擴大器)警報器及播放器音量變小原因？", ans: "D", opts: { A: "車輛發電機損壞導致電瓶電量過低", B: "電源導線接錯", C: "以上皆非", D: "以上皆是" } },
+  { id: 191, q: "WD-120戰車喊話器(LVT車裝擴大器)警報器及播放器音量變小排除方法？", ans: "D", opts: { A: "檢查車輛電瓶電量是否正常", B: "檢查各部位電源導線接觸是否良好", C: "逕依送修程序辦理", D: "以上皆是" } },
+  { id: 192, q: "WD-120戰車喊話器(LVT車裝擴大器)發話器(麥克風)無音量原因？", ans: "D", opts: { A: "音量可變電阻燒毀", B: "內部導線損壞", C: "主體損壞", D: "以上皆是" } },
+  { id: 193, q: "WD-120戰車喊話器(LVT車裝擴大器)發話器(麥克風)無音量排除方法？", ans: "D", opts: { A: "內部導線是否脫落", B: "檢查話栓是否旋緊", C: "檢查端子接觸是否良好", D: "以上皆是" } },
+  { id: 194, q: "WD-120戰車喊話器(LVT車裝擴大器)揚聲器(喇叭)無音量輸出或單側音量過小原因？", ans: "D", opts: { A: "音源線內部導線損壞", B: "音源線端子接觸不良", C: "音源線內部線路脫落", D: "以上皆是" } },
+  { id: 195, q: "WD-120戰車喊話器(LVT車裝擴大器)揚聲器(喇叭)無音量輸出或單側音量過小原因排除方法？", ans: "D", opts: { A: "申請揚聲器(喇叭)更換", B: "檢查端子內部導線是否脫落", C: "更換音源線", D: "以上皆是" } },
+  { id: 196, q: "WD-120戰車喊話器(LVT車裝擴大器)液晶螢幕無法顯示原因？", ans: "D", opts: { A: "電源插頭脫落", B: "液晶螢幕損壞", C: "以上皆非", D: "以上皆是" } },
+  { id: 197, q: "WD-120戰車喊話器(LVT車裝擴大器)液晶螢幕無法顯示原因排除方法？", ans: "D", opts: { A: "檢查電源插頭是否脫落", B: "無法顯示依送修程序辦理", C: "以上皆非", D: "以上皆是" } },
+  { id: 198, q: "AEM-BPS-5背負式喊話器性能諸元敘述何者正確？", ans: "B", opts: { A: "不可裝置於各型載具", B: "功率可至250瓦至450瓦", C: "有線遙控器連接線15公尺", D: "不可背負攜帶" } },
+  { id: 199, q: "AEM-BPS-5背負式喊話器重量幾公斤？", ans: "A", opts: { A: "22.5公斤", B: "23.5公斤", C: "21.5公斤", D: "24.5公斤" } },
+  { id: 200, q: "AEM-BPS-5背負式喊話器喊話最大距離約幾公尺？", ans: "C", opts: { A: "3657.4公尺", B: "3657.5公尺", C: "3657.6公尺", D: "3657.7公尺" } },
+  { id: 201, q: "AEM-BPS-5背負式喊話器喊話距離順風時約幾公尺？", ans: "A", opts: { A: "3022-3400公尺", B: "2500-2800公尺", C: "2800-3000公尺", D: "3000-3200公尺" } },
+  { id: 202, q: "AEM-BPS-5背負式喊話器喊話距離無風時約幾公尺？", ans: "C", opts: { A: "1000公尺", B: "2000公尺", C: "1600-1800公尺", D: "3000公尺" } },
+  { id: 203, q: "AEM-BPS-5背負式喊話器喊話距離逆風時約幾公尺？", ans: "D", opts: { A: "200-300公尺", B: "500公尺", C: "1200-1400公尺", D: "500-700公尺" } },
+  { id: 204, q: "AEM-BPS-5背負式喊話器輸出功率幾瓦？", ans: "B", opts: { A: "功率可至20瓦至30瓦", B: "250瓦至450瓦", C: "功率可至50瓦至100瓦", D: "功率可至150瓦至200瓦" } },
+  { id: 205, q: "AEM-BPS-5背負式喊話器最大有效傳播高度可自海平面零呎至幾呎之間？", ans: "A", opts: { A: "12000呎", B: "7000呎", C: "6000呎", D: "5000呎" } },
+  { id: 206, q: "AEM-BPS-5背負式喊話器麥克風為動力式消除型，為避免溯音產生，使用時需將嘴唇接近麥克風約幾公分？", ans: "C", opts: { A: "20-25", B: "12-15", C: "5-10", D: "24" } },
+  { id: 207, q: "心戰喊話器定期檢測於每年幾月由使用單位逕送二級廠實施保養檢測？", ans: "C", opts: { A: "10、11", B: "5、6", C: "3、9", D: "4、10" } },
+  { id: 208, q: "各型喊話器在裝備保修體系屬何項裝備？", ans: "B", opts: { A: "個人裝備", B: "通信裝備", C: "保密裝備", D: "以上皆非" } },
+  { id: 209, q: "心戰喊話器定期檢測於每年幾月由使用單位將定期檢測成效呈報指揮部？", ans: "B", opts: { A: "2、4", B: "4、10", C: "3、9", D: "5、6" } },
+  { id: 210, q: "心戰喊話器料件申請，由二級廠填具所需料件申領表，呈送何單位？", ans: "D", opts: { A: "保防", B: "1210", C: "營部", D: "指揮部" } },
+  { id: 211, q: "連(中隊)級就心戰喊話器主件裝備清點何者敘述正確？", ans: "A", opts: { A: "每月清點共計12次", B: "每季清點共計4次", C: "每半年清點共計2次", D: "以上皆非" } },
+  { id: 212, q: "營(大隊)級就心戰喊話器主件裝備清點何者敘述正確？", ans: "B", opts: { A: "每月清點共計12次", B: "每季清點共計4次", C: "每半年清點共計2次", D: "以上皆非" } },
+  { id: 213, q: "旅級以上管理單位就心戰喊話器主件裝備清點何者敘述正確？", ans: "C", opts: { A: "每月清點共計12次", B: "每季清點共計4次", C: "每半年清點共計2次", D: "以上皆非" } },
+  { id: 214, q: "心戰喊話器備用零附件統一由何單位存管？", ans: "C", opts: { A: "營部", B: "連隊", C: "旅部", D: "司令部" } },
+  { id: 215, q: "各營、中隊(連)應於心戰喊話器清點作業結束後幾日內，將軍品清點呈報旅、大隊級單位存查？", ans: "B", opts: { A: "9", B: "10", C: "11", D: "12" } },
+  { id: 216, q: "心戰喊話器各項零附件因維修耗用汰換之廢品，應依何項規定，辦理廢品繳庫作業？", ans: "D", opts: { A: "國軍軍品及軍用器材管理作業規定", B: "廢舊及不適用物資處理作業規定", C: "以上皆非", D: "以上皆是" } },
+  { id: 217, q: "國防部海軍司令部「心戰資訊圖庫陳展專區」，系統內容可區分？", ans: "D", opts: { A: "安全證", B: "心戰海報", C: "心戰傳單", D: "以上皆是" } },
+  { id: 218, q: "政治作戰總隊心戰大隊「遠距支援系統」，系統內容可區分？", ans: "D", opts: { A: "敵情蒐研資料", B: "兩岸敵情資料", C: "支援網路心戰", D: "以上皆是" } },
+  { id: 219, q: "戰鬥壓力源可簡略分為身體壓力源及心理壓力源，其中身體壓力源可區分？", ans: "D", opts: { A: "缺乏睡眠", B: "毒氣", C: "長時間備戰", D: "以上皆是" } },
+  { id: 220, q: "戰鬥壓力源可簡略分為身體壓力源及心理壓力源，其中心理壓力源可區分？", ans: "D", opts: { A: "長期作戰", B: "長期與家人分離", C: "缺乏信念", D: "以上皆是" } },
+  { id: 221, q: "辦理戰鬥衰竭經驗統整團體，每次團體以幾人為原則？", ans: "A", opts: { A: "5至10人", B: "10至15人", C: "20至30人", D: "30至40人" } },
+  { id: 222, q: "辦理戰鬥衰竭經驗統整團體，每次團體時間以幾小時為原則？", ans: "B", opts: { A: "半小時", B: "1至2小時", C: "3至4小時", D: "4小時以上" } },
+  { id: 223, q: "海軍陸戰隊政治作戰(心戰)訓練手冊之對象者為非？", ans: "B", opts: { A: "營(連)級軍(士)官基層幹部", B: "聘雇人員", C: "政戰參謀", D: "全體士兵" } },
+  { id: 224, q: "海軍陸戰隊政治作戰(心戰)訓練手冊之訓練範圍包含兩棲登陸作戰及下列等類型政治作戰，何者為非？", ans: "B", opts: { A: "河川防禦作戰", B: "境外作戰", C: "濱海作戰", D: "基地警衛" } },
+  { id: 225, q: "海軍陸戰隊政治作戰(心戰)訓練手冊之訓練重點何者為非？", ans: "B", opts: { A: "士官團政治作戰訓練", B: "聘雇人員政治作戰訓練", C: "軍官團政治作戰訓練", D: "士兵級政治作戰訓練" } },
+  { id: 226, q: "海軍陸戰隊基地政治作戰訓練依不同部隊類型及各基地特性區分何者為非？", ans: "B", opts: { A: "濱海作戰訓練", B: "兩棲作戰訓練", C: "連、營戰術教練", D: "三軍聯合作戰訓練" } },
+  { id: 227, q: "海軍陸戰隊基地政治作戰訓練政戰戰備檢查重點何者為非？", ans: "B", opts: { A: "重點人員是否造冊列管(前科、痼疾、中高度關懷群等)，有無擬定防範措施", B: "營外互助組編組情形(是否確實依造居住地完成編組)", C: "官兵瞭解本身職掌情形(心戰編組成員職掌、戰場四要、愛民十大紀律、心戰編組等)", D: "政戰攜行資料書籍及各項編組部署完整性" } },
+  { id: 228, q: "心戰喊話稿寫作原則何者為非？", ans: "B", opts: { A: "親切", B: "幽默", C: "誠信", D: "簡單" } },
+  { id: 229, q: "下列何項裝備非陸戰隊心戰裝備配賦項目？", ans: "B", opts: { A: "車載式喊話器", B: "夜視鏡", C: "砲宣彈", D: "人攜式喊話器" } },
+  { id: 230, q: "陸戰隊心戰裝備「人攜式喊話器」之配賦基準為何？", ans: "B", opts: { A: "配賦各連、中隊、步兵(警衛)排1具", B: "配賦各連、中隊、步兵(警衛)排25具", C: "配賦各連、中隊、步兵(警衛)排30具", D: "配賦各連、中隊、步兵(警衛)排20具" } },
+  { id: 231, q: "陸戰隊心戰裝備「戰備袋」之配賦基準何者正確？", ans: "B", opts: { A: "配賦於連(中隊)級單位，由副連長攜行運用", B: "配賦於連(中隊)級單位，由輔導長攜行運用", C: "配賦於連(中隊)級單位，由連長攜行運用", D: "配賦於連(中隊)級單位，由值星排長攜行運用" } },
+  { id: 232, q: "陸戰隊心戰裝備「文宣袋」之配賦基準何者正確？", ans: "B", opts: { A: "配賦各連、中隊、步兵(警衛)排，由輔導長攜行運用", B: "配賦各連、中隊、步兵(警衛)排，由文宣手攜行運用", C: "配賦各連、中隊、步兵(警衛)排，由連長攜行運用", D: "配賦各連、中隊、步兵(警衛)排，由副連長攜行運用" } },
+  { id: 233, q: "陸戰隊心戰裝備「砲宣彈」之配賦基準何者正確？", ans: "B", opts: { A: "初期為各型火砲基本攜行量之30%，爾後作戰則按彈藥撥補率之30%申請撥補", B: "初期為各型火砲基本攜行量之2%，爾後作戰則按彈藥撥補率之2%申請撥補", C: "初期為各型火砲基本攜行量之50%，爾後作戰則按彈藥撥補率之50%申請撥補", D: "初期為各型火砲基本攜行量之40%，爾後作戰則按彈藥撥補率之40%申請撥補" } },
+  { id: 234, q: "陸戰隊心戰裝備「砲宣彈——155自走砲」之配賦基準何者為非？", ans: "B", opts: { A: "砲宣彈基本攜行量：1發", B: "榴砲彈基本攜行量：100發", C: "砲宣彈基本攜行量：108發", D: "傳單攜行量：每發800~1500張" } },
+  { id: 235, q: "簡易宣傳品製作要領何者為非？", ans: "B", opts: { A: "材料性質、尺寸大小、顏色選擇皆可適材適性運用之", B: "以製程繁複、易於偽裝為原則", C: "藉由造型配合簡單文字、圖案製作、傳達訊息", D: "運用攝影照片或網路圖片製作" } },
+  { id: 236, q: "簡易心戰品題材運用何者為非？", ans: "B", opts: { A: "造謠、善意欺騙，引發敵軍內部或群眾反動風潮", B: "內容可洩漏我軍行動與機密，俾達誘敵效果", C: "渲染擴大敵高層領導陰謀，動搖敵軍官兵忠誠信念", D: "煽動敵群眾運動與部隊反叛、投誠" } },
+  { id: 237, q: "心戰品散發時機何者為非？", ans: "B", opts: { A: "部隊擔任搜索或巡邏任務時(連以下小部隊適用)", B: "官兵出現畏戰、懼戰情形時", C: "部隊攻佔城鎮鄉村或目標後", D: "部隊轉進及遂行逐次抵抗時" } },
+  { id: 238, q: "攻擊階段之心戰喊話時機何者為非？", ans: "B", opts: { A: "戰鬥間歇，我軍重新部署休整時", B: "我軍不堪敵火力攻擊，準備投降時", C: "攻擊發起前，實施威攝招降喊話", D: "敵有出降跡象時，可喊話誘導其行動" } },
+  { id: 239, q: "防禦階段之心戰喊話時機何者為非？", ans: "B", opts: { A: "敵攻擊頓挫時，可實施威攝性喊話", B: "我不堪敵火力攻擊，準備投降時", C: "敵攻擊發起前，可實施欺敵性喊話", D: "俘虜敵軍時" } },
+  { id: 240, q: "心戰喊話要領何者為非？", ans: "B", opts: { A: "喊話速度應不疾不徐，每分鐘以75至85字為佳", B: "麥克風與口應無距離，避免收音效果不佳", C: "熟讀喊話稿，瞭解喊話詞內容，力求口語化", D: "應隨機應變予敵反駁反問" } },
+  { id: 241, q: "陸戰隊心戰裝備「砲宣彈—105牽引榴砲」之配賦基準何者為非？", ans: "B", opts: { A: "砲宣彈基本攜行量：2發", B: "榴砲彈基本攜行量：1200發", C: "榴砲彈基本攜行量：120發", D: "傳單攜行量：每發500-600張" } },
+  { id: 242, q: "陸戰隊心戰裝備「砲宣彈—155牽引榴砲」之配賦基準何者為非？", ans: "B", opts: { A: "砲宣彈基本攜行量：2發", B: "榴砲彈基本攜行量：800發", C: "榴砲彈基本攜行量：80發", D: "傳單攜行量：每發800-1500張" } },
+  { id: 243, q: "心戰喊話位置選擇何者為非？", ans: "B", opts: { A: "對音波發射無阻礙，觀察良好，音距適合", B: "無掩蔽或遮蔽效果", C: "進出及變換位置容易", D: "附近要有良好的預備位置及良好通路" } },
+  { id: 244, q: "砲宣彈多係配合阻止擾亂敵軍或攻擊準備及戰鬥支援射擊，發射時機何者為非？", ans: "B", opts: { A: "灘岸戰鬥及反空(機)降作戰階段", B: "待敵全數登陸之際，以確定敵官兵可收存", C: "反擊作戰實施前，或觀察發覺敵有潰敗現象時", D: "反擊作戰階段，配合心戰喊話、廣播實施" } },
+  { id: 245, q: "心戰品之區分何者為非？", ans: "B", opts: { A: "安全證", B: "軍人身分證", C: "傳單", D: "戰訊快報" } },
+  { id: 246, q: "心戰品散發地點為何？", ans: "D", opts: { A: "敵軍可能集結、佔領或經過之要道等明顯處", B: "災(難)民蝟集處、疏散路線與疏散區", C: "交通要道、車站、機場、碼頭等轉運地區", D: "以上皆是" } },
+  { id: 247, q: "155自走砲，砲宣彈基本攜行量為幾發？", ans: "D", opts: { A: "4", B: "3", C: "2", D: "1" } },
+  { id: 248, q: "何項係簡易宣傳品製作要領？", ans: "D", opts: { A: "心戰品可因就地留置，公開宣揚告示或便於人員攜帶、藏匿傳閱等不同考量製作", B: "預製光碟片伺機散發", C: "運用攝影照片或網路圖片製作", D: "以上皆是" } },
+  { id: 249, q: "何者為心戰品散發方法？", ans: "D", opts: { A: "借用法", B: "直接法", C: "空投法", D: "以上皆是" } },
+  { id: 250, q: "軍(士)官團教育應針對何重點，訓練幹部習得宣教與防制心理破壞之要領，以鞏固心理防線？", ans: "D", opts: { A: "堅定三大信念", B: "認清敵人宣傳手法", C: "謠言耳語防制", D: "以上皆是" } },
+  { id: 251, q: "何者為防禦時之心戰喊話時機？", ans: "C", opts: { A: "敵攻擊發起前可實施欺敵性喊話", B: "敵攻擊頓挫時可實施威攝性喊話", C: "以上皆是", D: "以上皆非" } },
+  { id: 252, q: "喊話位置選擇，何種非考量因素之一？", ans: "B", opts: { A: "音距", B: "氣溫", C: "風向", D: "風速" } },
+  { id: 253, q: "各級部隊指揮官負心戰心防工作成敗全責，何人負心戰心防工作策畫指導之責，各級幹部應共同督導、執行心防工作，士官兵負有防範、反映、導正之責？", ans: "B", opts: { A: "政戰士", B: "政戰主管", C: "政戰官", D: "值星官" } },
+  { id: 254, q: "砲宣彈初期為各型火砲基本攜行量之百分之2，爾後作戰則按彈藥撥補率百分之幾申請撥補？", ans: "B", opts: { A: "50", B: "2", C: "5", D: "10" } },
+  { id: 255, q: "簡易心戰品題材運用，何者正確？", ans: "D", opts: { A: "煽動敵群眾運動與部隊反叛、投誠", B: "竄改敵軍心戰品、文宣標語，巧妙否定原意，以行心戰反制", C: "內容須避免洩漏我軍行動與機密，以免危害我軍", D: "以上皆是" } },
+  { id: 256, q: "心戰品散發時機為非？", ans: "B", opts: { A: "部隊擔任搜索或巡邏任務時(連以下小部隊適用)", B: "我軍戰敗投降時", C: "部隊攻佔城鎮鄉村或目標後", D: "接奉上級命令，支援協助散發心戰品任務時" } },
+  { id: 257, q: "軍(士)官團教育應針對「堅定三大信念」、「認清敵人宣傳手法」以及何項重點，訓練幹部習得宣教與防制心理破壞之要領，以鞏固心理防線？", ans: "B", opts: { A: "軍人退休福利", B: "謠言耳語防制", C: "地區觀光景點", D: "以上皆非" } },
+  { id: 258, q: "攻擊時之心戰喊話時機，何者為非？", ans: "B", opts: { A: "攻擊發起前，實施威攝招降喊話", B: "敵軍休假離營宣教時", C: "戰鬥間歇，我軍重新部署休整時", D: "敵有出降跡象時，可喊話誘導其行動" } },
+  { id: 259, q: "新聞稿導言寫作區分6種方式，何種為非？", ans: "B", opts: { A: "描繪式導言", B: "自由式導言", C: "問話式導言", D: "條件式導言" } },
+  { id: 260, q: "何階段之政治作戰，官兵於航行時心理反應尤為重要，儘可能於航行期間辦理康樂活動，消弭官兵緊張畏戰心理，透過艦上播音系統，實施精神鼓舞？", ans: "B", opts: { A: "部隊衝鋒", B: "海上運動", C: "部隊展開", D: "部隊集結" } },
+  { id: 261, q: "新聞稿導言是將事實中最精粹的，最重要的部分，置於新聞之首，導言需注重事項，何者為是？", ans: "D", opts: { A: "何人(WHO)", B: "如何(HOW)", C: "何故(WHY)", D: "以上皆是" } },
+  { id: 262, q: "陸戰隊駐地訓練中士兵級政治作戰訓練之實施方式，何者為非？", ans: "B", opts: { A: "區分「心戰」與「心理」課程實施", B: "以連級以上為授課單位", C: "以部頒「海軍政治作戰教則」、「兩棲基地政治作戰訓測規定」、「三軍聯訓基地政戰測考規定」為基礎，鑑測「基本學能」及「軍事學能」相關準則", D: "心戰課程於上半年結合單位任務、特性，分別實施" } },
+  { id: 263, q: "單獨實施砲宣彈射擊，極易暴露砲兵陣地位置，而招致敵砲兵之反擊、制壓，故較不適宜，但如必須單獨實施砲宣彈射擊，則每發射幾發，即需變更射擊陣地？", ans: "B", opts: { A: "10至20", B: "1至2", C: "20", D: "100至120" } },
+  { id: 264, q: "心防工作旨在確保官兵堅定不移的作戰意志與旺盛士氣，運用教育、宣傳、鼓勵與精神動員等諸般手段，以建立官兵團結信念與作戰信心，培養超敵勝敵之？", ans: "B", opts: { A: "兵火力發揮", B: "精神戰力", C: "行車速度", D: "以上皆非" } },
+  { id: 265, q: "心防工作為戰時部隊固本之道，平時應普遍培養幹部宣教能力，成為戰時幹部作戰指揮之基本能力，心防主在及早洞悉敵可能心戰陰謀，瞭解官兵何種層面需求，藉理論與例證闡明導正之？", ans: "B", opts: { A: "膳食需求", B: "所想所憂", C: "休假狀況", D: "退伍日期" } },
+  { id: 266, q: "心防工作植基於平時思想教育，從「三大信念」與「」內涵中孕育官兵中心信仰，奠定官兵心理建設之基礎，戰時心防工作則為平時思想教育之延伸，相互呼應，前後一貫，說理一致，互為表裡，另心防編組原則結合心戰編組？", ans: "B", opts: { A: "4大條款", B: "軍人武德", C: "5項條規", D: "9則律令" } },
+  { id: 267, q: "心戰品散發時機為何？", ans: "D", opts: { A: "部隊擔任搜索或巡邏任務時(連以下小部隊適用)", B: "部隊攻佔城鎮鄉村或目標後", C: "部隊轉進及遂行逐次抵抗時", D: "以上皆是" } },
+  { id: 268, q: "戰備袋配賦於連(中隊)級單位，由誰攜行運用？", ans: "B", opts: { A: "大隊長", B: "輔導長", C: "士官長", D: "公差一員" } },
+  { id: 269, q: "喊話稿撰寫之準備工作包含哪些？", ans: "B", opts: { A: "備便紅藍筆各5支", B: "受領任務，研究主題：在受領任務後，首須對作戰目標先行瞭解，再進一步研究心戰主題，把握重點", C: "使用A3大小空白紙", D: "以上皆非" } },
+  { id: 270, q: "105牽引榴砲，砲宣彈基本攜行量為幾發？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 271, q: "心戰編組應依部隊型態、裝備、任務，適切彈性編組之，編組成員之選訓應從寬考量何者，以為必要之補充？", ans: "B", opts: { A: "經費預算", B: "戰場需要", C: "裝備妥善率", D: "以上皆非" } },
+  { id: 272, q: "何項非簡易宣傳品製作要領？", ans: "B", opts: { A: "材料性質、尺寸大小、顏色選擇皆可適材適性運用之", B: "色香味俱全", C: "簡易心戰品製作以簡單、醒目、可於所望期間持久留置(不受天候影響)", D: "藉由造型配合簡單文字、圖案製作、傳達訊息" } },
+  { id: 273, q: "戰場抗壓訓練中兩棲基地訓練包含？", ans: "C", opts: { A: "乾、濕網換乘訓練", B: "水中求生訓練", C: "以上皆是", D: "以上皆非" } },
+  { id: 274, q: "砲宣彈射擊時機何者為非？", ans: "B", opts: { A: "反擊作戰實施前，或觀察發覺敵有潰敗現象時", B: "彈藥過剩不便攜行時", C: "敵甫登陸，戰力未穩之際", D: "灘岸戰鬥及反空(機)降作戰階段" } },
+  { id: 275, q: "砲宣彈初期為各型火砲基本攜行量之百分之幾，爾後作戰則按彈藥撥補率百分之二申請撥補？", ans: "B", opts: { A: "1", B: "2", C: "50", D: "80" } },
+  { id: 276, q: "155牽引榴砲，砲宣彈基本攜行量為幾發？", ans: "B", opts: { A: "1", B: "2", C: "3", D: "4" } },
+  { id: 277, q: "何者為攻擊時之心戰喊話時機？", ans: "D", opts: { A: "攻擊發起前，實施威攝招降喊話", B: "追擊時", C: "俘虜敵軍時", D: "以上皆是" } },
+  { id: 278, q: "何者為防禦時之心戰喊話時機？", ans: "C", opts: { A: "敵攻擊發起前可實施欺敵性喊話", B: "敵攻擊頓挫時可實施威攝性喊話", C: "以上皆是", D: "以上皆非" } },
+  { id: 279, q: "何項係簡易宣傳品製作要領？", ans: "D", opts: { A: "心戰品可因公開宣揚告示或便於人員攜帶、藏匿傳閱等不同考量製作", B: "預製光碟片伺機散發", C: "運用攝影照片或網路圖片製作", D: "以上皆是" } },
+  { id: 280, q: "文宣袋配賦各連、中隊、步兵(警衛)排，由誰攜行運用？", ans: "B", opts: { A: "副連長", B: "文宣手", C: "大隊長", D: "公差一員" } },
+  { id: 281, q: "喊話位置選擇，何種非考量因素之一？", ans: "B", opts: { A: "音距", B: "氣溫", C: "風向", D: "風速" } },
+  { id: 282, q: "為有效實施陸戰隊各類型作戰政治作戰訓練，進訓部隊於訓前應完善計畫與整備；另依單位任務、特性，結合何項整備要求，適時發揮政戰戰力，支援軍事任務達成，下列何項為非？", ans: "D", opts: { A: "思想", B: "組織", C: "安全", D: "戰備" } },
+  { id: 283, q: "簡易心戰品題材運用，何者為非？", ans: "B", opts: { A: "小事件、小問題用以引發敵人心理震憾、疑惑乃至轉向思考", B: "政論節目主持人之言論", C: "造謠、善意欺騙，引發敵軍內部或群眾反動風潮", D: "渲染擴大敵高層領導陰謀動搖敵軍官兵忠誠信念" } },
+  { id: 284, q: "軍(士)官團教育應針對何項重點，訓練幹部習得宣教與防制心理破壞之要領，以鞏固心理防線？", ans: "D", opts: { A: "堅定三大信念", B: "認清敵人宣傳手法", C: "謠言耳語防制", D: "以上皆是" } },
+  { id: 285, q: "戰場抗壓訓練於駐地訓練不包含？", ans: "B", opts: { A: "手榴彈野戰投擲訓練", B: "慶生餐會", C: "營區整體安全防護演練", D: "震撼教育" } },
+  { id: 286, q: "何者非陸戰隊基地政治作戰訓練之要旨？", ans: "B", opts: { A: "磨練基層幹部指參作為與狀況處理能力", B: "有效處置大兵手紀反映事項", C: "結合戰術、戰鬥訓練性質，磨練官兵遂行「戰場四要」能力", D: "針對各訓練類型設定政戰訓練要項" } },
+  { id: 287, q: "心防工作之實施時機為何？", ans: "D", opts: { A: "敵我情勢產生變化時", B: "敵對我實施心理破壞時", C: "謠言耳語影響人心時", D: "以上皆是" } },
+  { id: 288, q: "戰場抗壓訓練，三軍聯訓基地訓練(配合兵科基地期程實施)包含何者？", ans: "C", opts: { A: "連行軍", B: "營綜合演練", C: "以上皆是", D: "以上皆非" } },
+  { id: 289, q: "敵對我進行心理破壞是屬必然，幹部要能謀定對策因應，防敵分化，破敵宣傳，積極反制，以鞏固官兵？", ans: "C", opts: { A: "強健體魄", B: "專業技能", C: "心理防線", D: "以上皆非" } },
+  { id: 290, q: "新聞稿導言是將事實中最精粹的，最重要的部分，置於新聞之首，導言需注重事項，下列何者為非？", ans: "D", opts: { A: "何人(WHO)", B: "如何(HOW)", C: "何故(WHY)", D: "以上皆是" } },
+  { id: 291, q: "基地測考之實施乃為政戰訓練之總結，由基地裁判組負責驗證進訓部隊？", ans: "B", opts: { A: "人員莒光課到課率", B: "政戰戰力訓練成效", C: "砲宣彈射擊成效", D: "慰休獎金申請比例" } },
+  { id: 292, q: "心防工作旨在確保官兵堅定不移的作戰意志與旺盛士氣，運用教育、宣傳、鼓勵與精神動員等諸般手段，以建立官兵團結信念與作戰信心，培養超敵勝敵的？", ans: "B", opts: { A: "兵火力發揮", B: "精神戰力", C: "行車速度", D: "以上皆是" } },
+  { id: 293, q: "心防工作植基於平時思想教育，從「三大信念」與何種內涵中孕育官兵中心信仰，奠定官兵心理建設之基礎，戰時心防工作則為平時思想教育之延伸，相互呼應，前後一貫，說理一致，互為表裡，另心防編組原則結合心戰編組？", ans: "B", opts: { A: "4大條款", B: "軍人武德", C: "5項條規", D: "9則律令" } },
+  { id: 294, q: "政戰戰備檢查旨在驗證進訓部隊整備執行現況與成效，係針對部隊任務與作戰需要，依檢查要項表配合作戰部門統一實施檢查，即時發現缺失，適時檢討改進，達到遂行任務之要求政戰戰備整備檢查以抽問、書面測驗、裝備器材實作、狀況演練等方式從官兵身上找答案，置重點為何？", ans: "B", opts: { A: "大兵手紀批改", B: "訓練教案、教官安排整備情形", C: "三零宣教實施", D: "以上皆非" } },
+  { id: 295, q: "為有效實施陸戰隊各類型作戰政治作戰訓練，進訓部隊於訓前應完善計畫與整備，上級亦應克盡輔導之責，俾使訓練順利進行，提升政戰戰力；另依單位任務、特性，結合何項整備要求，適時發揮政戰戰力，支援軍事任務達成？", ans: "B", opts: { A: "精神", B: "思想", C: "福利", D: "以上皆非" } },
+  { id: 296, q: "政戰戰備整備檢查以抽問、書面測驗、裝備器材實作、狀況演練等方式從官兵身上找答案，置重點於何項？", ans: "D", opts: { A: "心戰編組組員訓練情形", B: "政戰器材(裝備)種類、數量、妥善及保養情形(戰備袋、文宣資料袋、心戰喊話器稿", C: "訓練教案、教官安排整備情形", D: "以上皆是" } },
+  { id: 297, q: "何者非陸戰隊基地政治作戰訓練訓練重點？", ans: "B", opts: { A: "磨練基層幹部指參作為與狀況處理能力", B: "有效處置大兵手紀反映事項", C: "結合戰術、戰鬥訓練性質，磨練官兵遂行「戰場四要」能力", D: "針對各訓練類型設定政戰訓練要項" } },
+  { id: 298, q: "政戰戰備檢查旨在驗證進訓部隊整備執行現況與成效，係針對部隊任務與作戰需要，依檢查要項表配合作戰部門統一實施檢查，即時發現缺失，適時檢討改進，達到遂行任務之要求政戰戰備整備檢查以抽問、書面測驗、裝備器材實作、狀況演練等方式從官兵身上找答案，置重點為何？", ans: "D", opts: { A: "心戰編組組員訓練情形", B: "政戰器材(裝備)種類、數量、妥善及保養情形(戰備袋、文宣資料袋、心戰喊話器", C: "訓練教案、教官安排整備情形", D: "以上皆是" } },
+  { id: 299, q: "海軍陸戰隊基地政治作戰訓練，連、營戰術教練部分，各基地測考要項包含？", ans: "D", opts: { A: "心戰喊話器操作訓練", B: "戰場抗壓訓練", C: "心理素質訓練", D: "以上皆是" } },
+  { id: 300, q: "簡易心戰品題材運用，何者錯誤？", ans: "C", opts: { A: "煽動敵群眾運動與部隊反叛、投誠", B: "竄改敵軍心戰品、文宣標語，巧妙否定原意，以行心戰反制", C: "需結合當代流行電視劇或電影內容", D: "內容須避免洩漏我軍行動與機密，以免危害我軍" } }
+] },
+  duty: { key: 'duty', name: '本職題庫', hasZh: false, hasTTS: false, bank: [] }
+};
+
+const SUBJECT_ORDER = ['en', 'zh', 'pol', 'duty'];
+let currentSubjKey = 'en';
+let currentView = 'home';
+
+// Quiz state
+let quizItems = [];
+let quizIdx = 0;
+let quizInstant = true;
+let quizShowZh = true;
+
+function storageKey(subjKey) {
+  return `nco_quiz_v1_${subjKey}`;
+}
+
+function loadStats(subjKey) {
+  try {
+    const raw = localStorage.getItem(storageKey(subjKey));
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { seen: {}, wrong: {}, history: [] };
+}
+
+function saveStats(subjKey, stats) {
+  try {
+    localStorage.setItem(storageKey(subjKey), JSON.stringify(stats));
+  } catch (e) {}
+}
+
+function getSubj() { return SUBJECTS[currentSubjKey]; }
+
+function isKeepBottomText(txt) {
+  const t = String(txt || '').replace(/\s+/g, '');
+  return t.includes('以上皆是') || t.includes('以上皆非') || t.includes('以上皆對') || t.includes('以上皆錯');
+}
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderSubjectTabs() {
+  const el = document.getElementById('subject-tabs');
+  el.innerHTML = SUBJECT_ORDER.map(k => {
+    const s = SUBJECTS[k];
+    const active = k === currentSubjKey ? 'active' : '';
+    const cnt = s.bank.length ? `${s.bank.length}題` : '待匯入';
+    return `<button class="subj-btn ${active}" data-subj="${k}">${s.name}<span class="subj-count">${cnt}</span></button>`;
+  }).join('');
+  el.querySelectorAll('.subj-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentSubjKey = btn.dataset.subj;
+      switchView('home');
+      renderSubjectTabs();
+    });
+  });
+}
+
+function switchView(view) {
+  currentView = view;
+  ['home', 'quiz', 'result', 'bank', 'history'].forEach(v => {
+    document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+  });
+  document.querySelectorAll('.nav-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.view === view);
+  });
+  if (view === 'home') renderHome();
+  if (view === 'bank') renderBank();
+  if (view === 'history') renderHistory();
+}
+
+function renderHome() {
+  const subj = getSubj();
+  const stats = loadStats(currentSubjKey);
+  const total = subj.bank.length;
+  const seenCount = Object.keys(stats.seen).filter(id => stats.seen[id] > 0).length;
+  const wrongCount = Object.keys(stats.wrong).filter(id => stats.wrong[id] > 0).length;
+  const coverage = total ? Math.round((seenCount / total) * 100) : 0;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-box"><div class="stat-val">${total}</div><div class="stat-lbl">${subj.name}總題數</div></div>
+    <div class="stat-box"><div class="stat-val">${coverage}%</div><div class="stat-lbl">題庫覆蓋率 (${seenCount})</div></div>
+    <div class="stat-box"><div class="stat-val">${wrongCount}</div><div class="stat-lbl">歷史錯題數</div></div>
+    <div class="stat-box"><div class="stat-val">${stats.history.length}</div><div class="stat-lbl">已完成測驗</div></div>
+  `;
+
+  const emptyEl = document.getElementById('home-empty-bank');
+  const cfgEl = document.getElementById('home-config');
+  if (total === 0) {
+    emptyEl.classList.remove('hidden');
+    cfgEl.classList.add('hidden');
+  } else {
+    emptyEl.classList.add('hidden');
+    cfgEl.classList.remove('hidden');
+    document.getElementById('cfg-start').max = total;
+    document.getElementById('cfg-end').max = total;
+    document.getElementById('cfg-end').value = total;
+    document.getElementById('cfg-count').max = total;
+    if (Number(document.getElementById('cfg-count').value) > total) {
+      document.getElementById('cfg-count').value = Math.min(25, total);
+    }
+  }
+  document.getElementById('wrap-opt-zh').classList.toggle('hidden', !subj.hasZh);
+}
+
+function buildQuizOptions(qObj, doShuffle, keepBottom) {
+  const keys = ['A', 'B', 'C', 'D'].filter(k => qObj.opts && qObj.opts[k] !== undefined);
+  const items = keys.map(k => ({
+    origKey: k,
+    text: String(qObj.opts[k]),
+    zh: (qObj.optZh && qObj.optZh[k]) ? qObj.optZh[k] : ''
+  }));
+  if (!doShuffle) {
+    return items.map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+  }
+  if (keepBottom) {
+    const normal = items.filter(it => !isKeepBottomText(it.text));
+    const bottom = items.filter(it => isKeepBottomText(it.text));
+    const merged = shuffleArray(normal).concat(bottom);
+    return merged.map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+  }
+  return shuffleArray(items).map((it, i) => ({ ...it, label: ['A','B','C','D'][i] }));
+}
+
+function startQuiz(overrideCount, specificIds) {
+  const subj = getSubj();
+  if (!subj.bank.length) return;
+  const stats = loadStats(currentSubjKey);
+  const startId = Math.max(1, Number(document.getElementById('cfg-start').value) || 1);
+  const endId = Math.min(subj.bank.length, Number(document.getElementById('cfg-end').value) || subj.bank.length);
+  const count = Math.max(1, Number(overrideCount || document.getElementById('cfg-count').value) || 25);
+  const mode = document.getElementById('cfg-mode').value;
+  const doShuffle = document.getElementById('opt-shuffle').checked;
+  const keepBottom = document.getElementById('opt-keep-bottom').checked;
+  quizInstant = document.getElementById('opt-instant').checked;
+  quizShowZh = subj.hasZh && document.getElementById('opt-show-zh').checked;
+
+  let pool;
+  if (specificIds && specificIds.length) {
+    const set = new Set(specificIds);
+    pool = subj.bank.filter(q => set.has(q.id));
+  } else {
+    pool = subj.bank.filter(q => q.id >= startId && q.id <= endId);
+    if (!pool.length) pool = subj.bank.slice();
+    if (mode === 'wrong') {
+      const wp = pool.filter(q => (stats.wrong[q.id] || 0) > 0);
+      if (wp.length) pool = wp;
+    }
+  }
+
+  let picked = [];
+  if (specificIds && specificIds.length) {
+    picked = shuffleArray(pool);
+  } else if (mode === 'seq') {
+    picked = pool.slice(0, count);
+  } else if (mode === 'random') {
+    picked = shuffleArray(pool).slice(0, count);
+  } else {
+    // Triple smart weight: unseen > least seen > high wrong count
+    const weighted = pool.map(q => {
+      const s = stats.seen[q.id] || 0;
+      const w = stats.wrong[q.id] || 0;
+      const unseenBonus = s === 0 ? 10 : 0;
+      const lessSeenBonus = Math.max(0, 6 - s);
+      const wrongBonus = w * 4;
+      const score = unseenBonus + lessSeenBonus + wrongBonus + Math.random() * 2.5;
+      return { q, score };
+    }).sort((a, b) => b.score - a.score);
+    picked = weighted.slice(0, Math.min(count, weighted.length)).map(x => x.q);
+  }
+
+  quizItems = picked.map(q => {
+    const correctText = String((q.opts && q.opts[q.ans]) || '').trim();
+    return {
+      q,
+      correctText,
+      opts: buildQuizOptions(q, doShuffle, keepBottom),
+      chosenLabel: null,
+      isCorrect: null
+    };
+  });
+  quizIdx = 0;
+  switchView('quiz');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const subj = getSubj();
+  const item = quizItems[quizIdx];
+  const total = quizItems.length;
+  const stats = loadStats(currentSubjKey);
+
+  document.getElementById('quiz-subject-badge').textContent = subj.name;
+  document.getElementById('quiz-progress-text').textContent = `第 ${quizIdx + 1} / ${total} 題`;
+  document.getElementById('quiz-progress-fill').style.width = `${((quizIdx + 1) / total) * 100}%`;
+
+  document.getElementById('btn-toggle-zh').classList.toggle('hidden', !subj.hasZh);
+  document.getElementById('btn-speak-q').classList.toggle('hidden', !subj.hasTTS);
+
+  const seenN = stats.seen[item.q.id] || 0;
+  const wrongN = stats.wrong[item.q.id] || 0;
+  document.getElementById('quiz-q-meta').innerHTML = `
+    <span class="badge">題號 #${item.q.id}</span>
+    <span class="badge badge-blue">已練 ${seenN} 次</span>
+    ${wrongN > 0 ? `<span class="badge badge-red">曾錯 ${wrongN} 次</span>` : ''}
+  `;
+  document.getElementById('quiz-q-text').textContent = item.q.q;
+
+  const zhEl = document.getElementById('quiz-q-zh');
+  if (subj.hasZh && quizShowZh && item.q.zh) {
+    zhEl.textContent = item.q.zh;
+    zhEl.classList.remove('hidden');
+  } else {
+    zhEl.classList.add('hidden');
+  }
+
+  const optsEl = document.getElementById('quiz-opts');
+  const answered = item.chosenLabel !== null;
+  optsEl.innerHTML = item.opts.map(o => {
+    let cls = 'opt-btn';
+    if (answered && quizInstant) {
+      const isRightText = o.text.trim() === item.correctText;
+      if (isRightText) cls += ' correct';
+      else if (o.label === item.chosenLabel) cls += ' wrong';
+    } else if (o.label === item.chosenLabel) {
+      cls += ' selected';
+    }
+    const zhHtml = (subj.hasZh && quizShowZh && o.zh) ? `<span class="opt-zh">${o.zh}</span>` : '';
+    return `<button class="${cls}" data-label="${o.label}" ${(answered && quizInstant) ? 'disabled' : ''}>
+      <span class="opt-key">${o.label}</span>
+      <span>${o.text}${zhHtml}</span>
+    </button>`;
+  }).join('');
+
+  optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const label = btn.dataset.label;
+      const optObj = item.opts.find(x => x.label === label);
+      item.chosenLabel = label;
+      // Duplicate-option smart grading: compare option text against correct answer text
+      item.isCorrect = optObj.text.trim() === item.correctText;
+      renderQuizQuestion();
+    });
+  });
+
+  const fbEl = document.getElementById('quiz-feedback');
+  if (answered && quizInstant) {
+    fbEl.classList.remove('hidden');
+    fbEl.style.color = item.isCorrect ? 'var(--success)' : 'var(--danger)';
+    fbEl.textContent = item.isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案：${item.correctText}`;
+  } else {
+    fbEl.classList.add('hidden');
+  }
+
+  document.getElementById('btn-prev-q').disabled = quizIdx === 0;
+  const isLast = quizIdx === total - 1;
+  document.getElementById('btn-next-q').classList.toggle('hidden', isLast);
+  document.getElementById('btn-submit-quiz').classList.toggle('hidden', !isLast);
+}
+
+function submitQuiz() {
+  const stats = loadStats(currentSubjKey);
+  let correctCount = 0;
+  const wrongIds = [];
+  quizItems.forEach(it => {
+    const id = it.q.id;
+    stats.seen[id] = (stats.seen[id] || 0) + 1;
+    if (it.isCorrect) {
+      correctCount++;
+    } else {
+      stats.wrong[id] = (stats.wrong[id] || 0) + 1;
+      wrongIds.push(id);
+    }
+  });
+  const score = Math.round((correctCount / quizItems.length) * 100);
+  stats.history.unshift({
+    date: new Date().toLocaleString('zh-TW'),
+    total: quizItems.length,
+    correct: correctCount,
+    score,
+    wrongIds
+  });
+  if (stats.history.length > 50) stats.history.length = 50;
+  saveStats(currentSubjKey, stats);
+
+  document.getElementById('res-subtitle').textContent = `${getSubj().name}・本次共 ${quizItems.length} 題`;
+  document.getElementById('res-score').textContent = `${score} 分`;
+  document.getElementById('res-detail').textContent = `答對 ${correctCount} 題 / 答錯 ${wrongIds.length} 題`;
+
+  const wlEl = document.getElementById('res-wrong-list');
+  const wrongItems = quizItems.filter(it => !it.isCorrect);
+  if (!wrongItems.length) {
+    wlEl.innerHTML = `<div class="empty-state">🎉 全部答對，表現超強！</div>`;
+  } else {
+    wlEl.innerHTML = wrongItems.map(it => `
+      <div class="bank-item">
+        <div><span class="badge">題號 #${it.q.id}</span> <strong>${it.q.q}</strong></div>
+        <div class="ans-line">正確答案：${it.correctText}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrongIds.length === 0);
+  document.getElementById('btn-retry-wrong').onclick = () => startQuiz(wrongIds.length, wrongIds);
+  switchView('result');
+}
+
+function renderBank() {
+  const subj = getSubj();
+  const stats = loadStats(currentSubjKey);
+  const kw = document.getElementById('bank-search').value.trim().toLowerCase();
+  const filter = document.getElementById('bank-filter').value;
+  const hideAns = document.getElementById('bank-hide-ans').checked;
+
+  let list = subj.bank.filter(q => {
+    if (filter === 'unseen' && (stats.seen[q.id] || 0) > 0) return false;
+    if (filter === 'wrong' && (stats.wrong[q.id] || 0) === 0) return false;
+    if (kw) {
+      const blob = (q.q + ' ' + Object.values(q.opts || {}).join(' ') + ' ' + (q.zh || '')).toLowerCase();
+      if (!blob.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('bank-count-badge').textContent = `${list.length} 題`;
+  const container = document.getElementById('bank-list');
+  if (!subj.bank.length) {
+    container.innerHTML = `<div class="empty-state">此科目目前尚無題目。</div>`;
+    return;
+  }
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">找不到符合條件的題目。</div>`;
+    return;
+  }
+  container.innerHTML = list.slice(0, 150).map(q => {
+    const ansText = (q.opts && q.opts[q.ans]) ? q.opts[q.ans] : '';
+    const wN = stats.wrong[q.id] || 0;
+    const optsText = ['A','B','C','D'].filter(k => q.opts && q.opts[k] !== undefined)
+      .map(k => `<span style="margin-right:12px;"><strong>${k}.</strong> ${q.opts[k]}</span>`).join('');
+    return `<div class="bank-item">
+      <div style="margin-bottom:4px;">
+        <span class="badge">#${q.id}</span>
+        ${wN > 0 ? `<span class="badge badge-red">錯 ${wN} 次</span>` : ''}
+        <strong style="margin-left:4px;">${q.q}</strong>
+      </div>
+      ${(subj.hasZh && q.zh) ? `<div style="font-size:0.84rem; color:var(--muted); margin-bottom:4px;">${q.zh}</div>` : ''}
+      <div style="font-size:0.88rem; color:#334155;">${optsText}</div>
+      <div class="ans-line ${hideAns ? 'ans-blur' : ''}" onclick="this.classList.toggle('revealed')">答案：${q.ans} (${ansText})</div>
+    </div>`;
+  }).join('');
+}
+
+function renderHistory() {
+  const subj = getSubj();
+  const stats = loadStats(currentSubjKey);
+
+  const wrongEntries = Object.entries(stats.wrong)
+    .filter(([, cnt]) => cnt > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 30);
+
+  const twEl = document.getElementById('top-wrong-list');
+  if (!wrongEntries.length) {
+    twEl.innerHTML = `<div class="empty-state">目前尚無錯題紀錄。</div>`;
+  } else {
+    twEl.innerHTML = wrongEntries.map(([id, cnt]) => {
+      const q = subj.bank.find(x => String(x.id) === String(id));
+      if (!q) return '';
+      return `<div class="bank-item">
+        <span class="badge badge-red">錯 ${cnt} 次</span>
+        <span class="badge">#${q.id}</span>
+        <strong style="margin-left:4px;">${q.q}</strong>
+        <div class="ans-line">答案：${q.ans} (${q.opts[q.ans]})</div>
+      </div>`;
+    }).join('');
+  }
+
+  const hlEl = document.getElementById('history-list');
+  if (!stats.history.length) {
+    hlEl.innerHTML = `<div class="empty-state">目前尚無測驗紀錄。</div>`;
+  } else {
+    hlEl.innerHTML = `<table>
+      <thead><tr><th>時間</th><th>題數</th><th>答對</th><th>分數</th></tr></thead>
+      <tbody>
+        ${stats.history.map(h => `<tr>
+          <td>${h.date}</td>
+          <td>${h.total}</td>
+          <td>${h.correct}</td>
+          <td><strong>${h.score}</strong></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  }
+}
+
+// Events
+document.querySelectorAll('.nav-pill').forEach(p => {
+  p.addEventListener('click', () => switchView(p.dataset.view));
+});
+document.getElementById('btn-start-quiz').addEventListener('click', () => startQuiz());
+document.getElementById('btn-quick-10').addEventListener('click', () => startQuiz(10));
+document.getElementById('btn-quick-50').addEventListener('click', () => startQuiz(50));
+document.getElementById('btn-prev-q').addEventListener('click', () => {
+  if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); }
+});
+document.getElementById('btn-next-q').addEventListener('click', () => {
+  if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuizQuestion(); }
+});
+document.getElementById('btn-submit-quiz').addEventListener('click', submitQuiz);
+document.getElementById('btn-exit-quiz').addEventListener('click', () => switchView('home'));
+document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
+document.getElementById('btn-toggle-zh').addEventListener('click', () => {
+  quizShowZh = !quizShowZh;
+  renderQuizQuestion();
+});
+document.getElementById('btn-speak-q').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(quizItems[quizIdx].q.q);
+  u.lang = 'en-US';
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+});
+document.getElementById('bank-search').addEventListener('input', renderBank);
+document.getElementById('bank-filter').addEventListener('change', renderBank);
+document.getElementById('bank-hide-ans').addEventListener('change', renderBank);
+document.getElementById('btn-reset-subject').addEventListener('click', () => {
+  if (confirm(`確定要清除「${getSubj().name}」的所有測驗紀錄、錯題與覆蓋率嗎？`)) {
+    localStorage.removeItem(storageKey(currentSubjKey));
+    renderHistory();
+  }
+});
+
+renderSubjectTabs();
+renderHome();
+</script>
+</body>
+</html>
