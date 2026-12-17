@@ -707,13 +707,7 @@
             <div class="check-sub">避免「以上皆是」出現在選項 A 造成語意不自然。</div>
           </div>
         </label>
-        <label class="check-item">
-          <input type="checkbox" id="opt-instant" checked>
-          <div>
-            <div class="check-title">作答後即時對答案</div>
-            <div class="check-sub">取消勾選則為模擬考模式，需於最後一題交卷後統一批改。</div>
-          </div>
-        </label>
+
         <div class="info-green-box">
           ✔ <strong>已啟用重複選項智能判別：</strong>若同一題中出現兩個相同文字的選項，只要選到與正解文字相符的任一選項，系統皆自動判為答對！
         </div>
@@ -725,27 +719,20 @@
 
   <!-- Quiz View -->
   <section id="view-quiz" class="hidden">
-    <div class="panel">
-      <div class="quiz-topbar">
+    <div class="panel" style="position:sticky; top:118px; z-index:20; padding:12px 16px; margin-bottom:14px;">
+      <div class="quiz-topbar" style="margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong id="q-progress">第 1 / 50 題</strong>
-          <span class="badge" id="q-diff"></span>
-          <span class="badge badge-amber" id="q-cat"></span>
+          <strong id="q-progress">已作答 0 / 50 題</strong>
+          <span class="badge badge-amber" id="q-unanswered">尚餘 50 題未作答</span>
         </div>
         <button class="btn-sec" id="btn-exit-quiz" style="padding:6px 12px; font-size:0.84rem;">結束返回</button>
       </div>
-      <div class="stat-bar" style="margin-bottom:12px;"><div class="stat-bar-fill" id="q-bar"></div></div>
-      <div id="q-meta" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
-      <div class="q-text" id="q-text"></div>
-      <div class="opts" id="q-opts"></div>
-      <div id="q-feedback" class="hidden" style="margin-top:12px; font-weight:800; font-size:0.95rem;"></div>
-      <div class="quiz-nav-row">
-        <button class="btn-sec" id="btn-prev">← 上一題</button>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-pri" id="btn-next">下一題 →</button>
-          <button class="btn-pri hidden" id="btn-submit">✅ 交卷批改</button>
-        </div>
-      </div>
+      <div class="stat-bar" style="margin:0;"><div class="stat-bar-fill" id="q-bar"></div></div>
+    </div>
+    <div id="quiz-list"></div>
+    <div class="panel" style="text-align:center;">
+      <div id="quiz-bottom-status" style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;"></div>
+      <button class="btn-cta" id="btn-submit" style="margin-top:0;">✅ 送出考卷並批改</button>
     </div>
   </section>
 
@@ -897,8 +884,6 @@ function renderStats() {
 
 // Quiz state
 let quizItems = [];
-let quizIdx = 0;
-let quizInstant = true;
 
 function getRangePool() {
   const rv = document.getElementById('cfg-range').value;
@@ -926,7 +911,6 @@ function startQuiz(overrideMode, specificIds) {
   const mode = overrideMode || document.getElementById('cfg-mode').value;
   const doShuffle = document.getElementById('opt-shuffle').checked;
   const keepBottom = document.getElementById('opt-keep-bottom').checked;
-  quizInstant = document.getElementById('opt-instant').checked;
 
   let pool = specificIds ? BANK.filter(q => specificIds.includes(q.id)) : getRangePool();
   if (mode === 'unseen' && !specificIds) {
@@ -961,72 +945,87 @@ function startQuiz(overrideMode, specificIds) {
     chosen: null,
     isCorrect: null
   }));
-  quizIdx = 0;
   switchView('quiz');
   renderQuiz();
 }
 
+function updateQuizProgress() {
+  const total = quizItems.length;
+  const answered = quizItems.filter(it => it.chosen !== null).length;
+  const left = total - answered;
+  document.getElementById('q-progress').textContent = `已作答 ${answered} / ${total} 題`;
+  document.getElementById('q-bar').style.width = `${total ? (answered / total) * 100 : 0}%`;
+  const unBadge = document.getElementById('q-unanswered');
+  const bottomStatus = document.getElementById('quiz-bottom-status');
+  if (left === 0) {
+    unBadge.textContent = '已全部作答';
+    unBadge.className = 'badge badge-green';
+    bottomStatus.textContent = `已完成全部 ${total} 題作答，可以送出考卷批改。`;
+    bottomStatus.style.color = 'var(--green)';
+  } else {
+    unBadge.textContent = `尚餘 ${left} 題未作答`;
+    unBadge.className = 'badge badge-amber';
+    bottomStatus.textContent = `目前已作答 ${answered} / ${total} 題（尚有 ${left} 題未作答）。`;
+    bottomStatus.style.color = 'var(--muted)';
+  }
+}
+
 function renderQuiz() {
   const st = loadStats();
-  const it = quizItems[quizIdx];
-  const total = quizItems.length;
-  document.getElementById('q-progress').textContent = `第 ${quizIdx + 1} / ${total} 題`;
-  const diffEl = document.getElementById('q-diff');
-  diffEl.textContent = `難度：${it.q.diff}`;
-  diffEl.className = `badge ${diffBadgeClass(it.q.diff)}`;
-  document.getElementById('q-cat').textContent = it.q.cat;
-  document.getElementById('q-bar').style.width = `${((quizIdx + 1) / total) * 100}%`;
-
-  const sN = st.seen[it.q.id] || 0;
-  const wN = st.wrong[it.q.id] || 0;
-  document.getElementById('q-meta').innerHTML = `
-    <span class="badge">題號 #${it.q.id}</span>
-    <span class="badge">已練 ${sN} 次</span>
-    ${wN > 0 ? `<span class="badge badge-red">曾錯 ${wN} 次</span>` : ''}
-  `;
-  document.getElementById('q-text').textContent = it.q.q;
-
-  const optsEl = document.getElementById('q-opts');
-  const answered = it.chosen !== null;
-  optsEl.innerHTML = it.opts.map(o => {
-    let cls = 'opt-btn';
-    if (answered && quizInstant) {
-      if (o.text.trim() === it.correctText) cls += ' correct';
-      else if (o.label === it.chosen) cls += ' wrong';
-    } else if (o.label === it.chosen) {
-      cls += ' selected';
-    }
-    return `<button class="${cls}" data-label="${o.label}" ${(answered && quizInstant) ? 'disabled' : ''}>
-      <span class="opt-key">${o.label}</span><span>${o.text}</span>
-    </button>`;
+  const listEl = document.getElementById('quiz-list');
+  listEl.innerHTML = quizItems.map((it, idx) => {
+    const sN = st.seen[it.q.id] || 0;
+    const wN = st.wrong[it.q.id] || 0;
+    const optsHtml = it.opts.map(o => {
+      const cls = o.label === it.chosen ? 'opt-btn selected' : 'opt-btn';
+      return `<button type="button" class="${cls}" data-qidx="${idx}" data-label="${o.label}">
+        <span class="opt-key">${o.label}</span><span>${o.text}</span>
+      </button>`;
+    }).join('');
+    return `<div class="panel" id="q-card-${idx}">
+      <div class="quiz-topbar" style="margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <strong>第 ${idx + 1} 題</strong>
+          <span class="badge ${diffBadgeClass(it.q.diff)}">難度：${it.q.diff}</span>
+          <span class="badge badge-amber">${it.q.cat}</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge">題號 #${it.q.id}</span>
+          <span class="badge">已練 ${sN} 次</span>
+          ${wN > 0 ? `<span class="badge badge-red">曾錯 ${wN} 次</span>` : ''}
+        </div>
+      </div>
+      <div class="q-text" style="margin:10px 0 14px;">${it.q.q}</div>
+      <div class="opts">${optsHtml}</div>
+    </div>`;
   }).join('');
 
-  optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+  listEl.querySelectorAll('.opt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const qIdx = Number(btn.dataset.qidx);
       const label = btn.dataset.label;
+      const it = quizItems[qIdx];
       const obj = it.opts.find(x => x.label === label);
       it.chosen = label;
       it.isCorrect = obj.text.trim() === it.correctText;
-      renderQuiz();
+      const card = document.getElementById(`q-card-${qIdx}`);
+      card.querySelectorAll('.opt-btn').forEach(b => {
+        b.classList.toggle('selected', b.dataset.label === label);
+      });
+      updateQuizProgress();
     });
   });
 
-  const fb = document.getElementById('q-feedback');
-  if (answered && quizInstant) {
-    fb.classList.remove('hidden');
-    fb.style.color = it.isCorrect ? 'var(--green)' : 'var(--danger)';
-    fb.textContent = it.isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案：${it.correctText}`;
-  } else {
-    fb.classList.add('hidden');
-  }
-
-  document.getElementById('btn-prev').disabled = quizIdx === 0;
-  const isLast = quizIdx === total - 1;
-  document.getElementById('btn-next').classList.toggle('hidden', isLast);
-  document.getElementById('btn-submit').classList.toggle('hidden', !isLast);
+  updateQuizProgress();
 }
 
 function submitQuiz() {
+  const unanswered = quizItems.filter(it => it.chosen === null).length;
+  if (unanswered > 0) {
+    if (!confirm(`您尚有 ${unanswered} 題未作答，未作答題目將計為答錯，確定仍要送出考卷並批改嗎？`)) {
+      return;
+    }
+  }
   const st = loadStats();
   let ok = 0;
   const wrongIds = [];
@@ -1140,8 +1139,6 @@ document.getElementById('cfg-count').addEventListener('input', (e) => {
 document.getElementById('btn-start').addEventListener('click', () => startQuiz());
 document.getElementById('btn-quick-unseen').addEventListener('click', () => startQuiz('unseen'));
 document.getElementById('btn-quick-wrong').addEventListener('click', () => startQuiz('wrong'));
-document.getElementById('btn-prev').addEventListener('click', () => { if (quizIdx > 0) { quizIdx--; renderQuiz(); } });
-document.getElementById('btn-next').addEventListener('click', () => { if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuiz(); } });
 document.getElementById('btn-submit').addEventListener('click', submitQuiz);
 document.getElementById('btn-exit-quiz').addEventListener('click', () => switchView('home'));
 document.getElementById('btn-res-home').addEventListener('click', () => switchView('home'));
